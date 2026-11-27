@@ -20,12 +20,25 @@ module game_loop (
 	localparam signed [31:0] GRAVITY 	= 	32'b0000_0000_0000_0000_0100_0000_0000_0000;
     localparam signed [31:0] JUMP_SPEED = 	32'b0000_0000_0000_0001_1000_0000_0000_0000;
 
-    frame_clock frameClock (.CLOCK_50(CLOCK_50), .reset(), .tick(clk_en));
+    localparam [3:0] JUMP_FRAMES = 4'd12;
+
+    localparam GROUNDED = 2'd0, FALLING = 2'd1, JUMPING = 2'd2, DASHING = 2'd3;
+
+    reg [1:0] player_state;
+    reg [3:0] counter;
+
+    frame_clock frameClock (.CLOCK_50(CLOCK_50), .reset(keyboard[7]), .tick(clk_en));
 
     always @ (posedge CLOCK_50) begin
+        last_keyboard <= keyboard;
+
         if (keyboard[7]) begin
             x <= (32'd160 << 16);
 			y <= 32'b0;
+            vx <= 0;
+            vy <= 0;
+            player_state <= FALLING;
+            counter <= 0;
 			player_x <= (32'd160 << 16);
 			player_y <= 32'b0;
         end
@@ -37,6 +50,37 @@ module game_loop (
 			else
 				vx <= 0;
 
+            case (player_state)
+                GROUNDED: begin
+                    vy <= 0;
+
+                    if (keyboard[4] && !last_keyboard[4]) begin
+                        player_state <= JUMPING;
+                        vy <= -JUMP_SPEED;
+                        counter <= JUMP_FRAMES - 1'b1;
+                    end
+                end
+
+                JUMPING: begin
+                    if (!keyboard[4] || counter == 0) begin
+                        player_state <= FALLING;
+                        vy <= vy + GRAVITY;
+                    end
+                    else begin
+                        vy <= -JUMP_SPEED;
+                        counter <= counter - 1'b1;
+                    end
+                end
+
+                FALLING: begin
+                    vy <= vy + GRAVITY;
+                end
+
+                default: begin
+                    player_state <= FALLING;
+                end
+            endcase
+
 			if (x+vx < 0)
 				x <= 0;
 			else if (x+vx > (32'd304 << 16))
@@ -44,19 +88,21 @@ module game_loop (
 			else
 				x <= x + vx;
 
-            if (~last_keyboard[4] && keyboard[4])
-                vy <= -JUMP_SPEED;
-			else
-                vy <= vy + GRAVITY;
-
-            if (y+vy > (32'd224 << 16))
+            if (y+vy >= (32'd224 << 16) && vy > 0) begin
                 y <= (32'd224 << 16);
+                vy <= 0;
+                player_state <= GROUNDED;
+            end
+            else if (y + vy < 0) begin
+                y <= 0;
+                vy <= 0;
+                player_state <= FALLING;
+            end
             else
                 y <= y + vy;
 			
 			player_x <= x;
 			player_y <= y;
-            last_keyboard <= keyboard;
 		end
         
     end
