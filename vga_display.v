@@ -214,6 +214,10 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
             obj_Y <= player_y;
         end
     end
+
+    wire position_changed;
+
+    assign position_changed = (obj_X != player_x) || (obj_Y != player_y);
 	
 	// generate (x, y) coords to read object pixels (i think your code may go here)
     counter_ud U3 ({SPRITE_X_BITS{1'd0}}, Clock, Resetn, pixel_X_load, pixel_X_enable, 1'b1, obj_XC); // object column counter
@@ -232,9 +236,8 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 	// FSM state table (this will be changed depending on your code since it uses ps2)
     always @ (*)
         case (y_Q)
-            A:  Y_D = B;                        // load (x,y) location counters
-            B:  if (go) Y_D = F;                // pushbutton KEY pressed to show object
-                else if (ps2_rec) Y_D = C;      // PS2 key received to move object
+            A:  Y_D = E;                        // load (x,y) location counters
+            B:  if (position_changed) Y_D = C;   // PS2 key received to move object
                 else Y_D = B;                   // wait
             C:  if (obj_XC != SPRITE_WIDTH-1) Y_D = C;    // erase row of object
                 else Y_D = D;
@@ -245,8 +248,7 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
                 else Y_D = G;
             G:  if (obj_YC != SPRITE_HEIGHT-1) Y_D = F;    // next row of object to draw
                 else Y_D = H;                   // done draw cycle
-            H:  if (go) Y_D = H;                // wait for KEY press
-                else Y_D = B;
+            H:  Y_D = B;
             default: Y_D = A;
         endcase
     // FSM outputs
