@@ -120,7 +120,8 @@ module frame_clock (
     input CLOCK_50, reset;
     output reg tick;
 
-    localparam [19:0] CLOCKS_PER_TICK = 20'd833333;
+    //localparam [19:0] CLOCKS_PER_TICK = 20'd833333;
+	 localparam [19:0] CLOCKS_PER_TICK = 20'd100;
 
     reg [19:0] counter;
 
