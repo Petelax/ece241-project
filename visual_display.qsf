@@ -883,28 +883,23 @@ set_instance_assignment -name PACKAGE_SKEW_COMPENSATION OFF -to HPS_DDR3_CK_P -e
 set_instance_assignment -name PACKAGE_SKEW_COMPENSATION OFF -to HPS_DDR3_CK_N -entity DE1_SoC
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name QIP_FILE rom1024x4_bb.qip
+set_global_assignment -name QIP_FILE rom1024x4.qip
+set_global_assignment -name VERILOG_FILE top.v
+set_global_assignment -name VERILOG_FILE seg7.v
+set_global_assignment -name VERILOG_FILE KB_Handler.v
+set_global_assignment -name VERILOG_FILE game_loop.v
 set_global_assignment -name VERILOG_FILE vga_adapter/vga_pll.v
 set_global_assignment -name VERILOG_FILE vga_adapter/vga_controller.v
 set_global_assignment -name VERILOG_FILE vga_adapter/vga_address_translator.v
 set_global_assignment -name VERILOG_FILE vga_adapter/vga_adapter.v
 set_global_assignment -name VERILOG_FILE background_mem.v
-set_global_assignment -name VERILOG_FILE //VSRV2/D.Homes\$/pansabr2/Desktop/ece241/project/visual_display/vga_adapter/vga_pll.v
-set_global_assignment -name VERILOG_FILE //VSRV2/D.Homes\$/pansabr2/Desktop/ece241/project/visual_display/vga_adapter/vga_controller.v
-set_global_assignment -name VERILOG_FILE //VSRV2/D.Homes\$/pansabr2/Desktop/ece241/project/visual_display/vga_adapter/vga_address_translator.v
-set_global_assignment -name VERILOG_FILE //VSRV2/D.Homes\$/pansabr2/Desktop/ece241/project/visual_display/vga_adapter/vga_adapter.v
 set_global_assignment -name VERILOG_FILE object_mem.v
-set_global_assignment -name VERILOG_FILE //VSRV2/D.Homes\$/pansabr2/Desktop/ece241/project/visual_display/background_mem.v
 set_global_assignment -name VERILOG_FILE vga_display.v
 set_global_assignment -name VERILOG_FILE tile_map.v
 set_global_assignment -name VERILOG_FILE tileset_mem.v
 set_global_assignment -name VERILOG_FILE tile_render.v
-set_global_assignment -name VERILOG_FILE "//VSRV2/D.Homes\$/pansabr2/Desktop/ECE241-Project/visual_display/vga_display.v"
-set_global_assignment -name VERILOG_FILE "//VSRV2/D.Homes\$/pansabr2/Desktop/ECE241-Project/visual_display/tileset_mem.v"
-set_global_assignment -name VERILOG_FILE "//VSRV2/D.Homes\$/pansabr2/Desktop/ECE241-Project/visual_display/tile_map.v"
-set_global_assignment -name VERILOG_FILE "//VSRV2/D.Homes\$/pansabr2/Desktop/ECE241-Project/visual_display/tile_render.v"
-set_global_assignment -name QIP_FILE "//VSRV2/D.Homes\$/pansabr2/Desktop/ECE241-Project/visual_display/rom1024x4.qip"
-set_global_assignment -name VERILOG_FILE "//VSRV2/D.Homes\$/pansabr2/Desktop/ECE241-Project/visual_display/top.v"
-set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
-set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
-set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
