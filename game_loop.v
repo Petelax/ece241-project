@@ -39,8 +39,8 @@ module game_loop (
 
 			if (x+vx < 0)
 				x <= 0;
-			else if (x+vx > (32'd320 << 16))
-				x <= (32'd320 << 16);
+			else if (x+vx > (32'd304 << 16))
+				x <= (32'd304 << 16);
 			else
 				x <= x + vx;
 
@@ -49,8 +49,8 @@ module game_loop (
 			else
                 vy <= vy + GRAVITY;
 
-            if (y+vy > (32'd240 << 16))
-                y <= (32'd240 << 16);
+            if (y+vy > (32'd224 << 16))
+                y <= (32'd224 << 16);
             else
                 y <= y + vy;
 			
