@@ -20,7 +20,7 @@ module game_loop (
 
     localparam signed [31:0] WALK_SPEED = 	32'b0000_0000_0000_0001_0100_0000_0000_0000;
 	localparam signed [31:0] GRAVITY 	= 	32'b0000_0000_0000_0000_0100_0000_0000_0000;
-    localparam signed [31:0] JUMP_SPEED = 	32'b0000_0000_0000_0001_1000_0000_0000_0000;
+    localparam signed [31:0] JUMP_SPEED = 	32'b0000_0000_0000_0010_0010_0000_0000_0000;
 
     localparam signed [31:0] MAX_X = 32'sd304 <<< 16;
     localparam signed [31:0] MAX_Y = 32'sd224 <<< 16;
