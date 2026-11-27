@@ -3,7 +3,7 @@
 // 320 x 240 display, 9-bit RGB colour.
 // KEY[0]: reset. KEY[1]: draw sprite at its starting position.
 // no keyboard yet
-module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK, tile_map_address, tile_map_id);
+module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK, tile_map_address, tile_map_id, player_x, player_y);
 					
 	input wire CLOCK_50;
 	input wire [3:0] KEY;
@@ -17,6 +17,9 @@ module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLAN
 	// TILE MAP
 	output wire [8:0] tile_map_address;
 	input wire [3:0] tile_map_id;
+
+    // PLAYER
+    input wire [8:0] player_x, player_y;
 	
 	// object
 	wire [8:0] O1_x, O1_y;
@@ -59,7 +62,9 @@ module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLAN
         .VGA_color(O1_color),
         .VGA_write(O1_write),
         .done_write(O1_done), 
-        .ps2_rec(1'b0)
+        .ps2_rec(1'b0),
+        .player_x(player_x),
+        .player_y(player_y)
     );
 		
 	// connect to VGA controller
@@ -170,10 +175,12 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 	output wire VGA_write;
 	output reg done_write;
 	input wire [1:0] dir;
+
+    input wire [8:0] player_x, player_y;
 	
 	// -- objects
 	wire [8:0] X_initial, Y_initial;
-	wire [8:0] obj_X, obj_Y; // starting location
+	// wire [8:0] obj_X, obj_Y; // starting location
 	wire [SPRITE_X_BITS-1:0] obj_XC;
 	wire [SPRITE_Y_BITS-1:0] obj_YC; // access object memory (counters)
 	wire Left, Right, Up, Down;
@@ -191,13 +198,23 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 	// Initialize locations
 	assign X_initial = OFFSET_X;
 	assign Y_initial = OFFSET_Y;
-	
-	counter_ud UX (X_initial, Clock, Resetn, obj_x_load, obj_x_enable, Right, obj_X);
-        defparam UX.n = 9;
-    counter_ud UY (Y_initial, Clock, Resetn, obj_y_load, obj_y_enable, Down, obj_Y);
-        defparam UY.n = 9;
 
-		
+    // assign obj_X = player_x;
+    // assign obj_Y = player_y;
+
+    reg [8:0] obj_X, obj_Y;
+
+    always @(posedge Clock) begin
+        if (!Resetn) begin
+            obj_X <= 9'd160;
+            obj_Y <= 9'd120;
+        end
+        else if (y_Q == E) begin
+            obj_X <= player_x;
+            obj_Y <= player_y;
+        end
+    end
+	
 	// generate (x, y) coords to read object pixels (i think your code may go here)
     counter_ud U3 ({SPRITE_X_BITS{1'd0}}, Clock, Resetn, pixel_X_load, pixel_X_enable, 1'b1, obj_XC); // object column counter
         defparam U3.n = SPRITE_X_BITS;

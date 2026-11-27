@@ -71,7 +71,9 @@ module top (
         .VGA_SYNC_N(VGA_SYNC_N), 
         .VGA_CLK(VGA_CLK),
         .tile_map_address(tile_map_render_address), 
-        .tile_map_id(tile_map_render_id)
+        .tile_map_id(tile_map_render_id),
+        .player_x(player_x[24:16]),
+        .player_y(player_y[24:16])
     );
 
     seg7 h0 (.s(player_y[19:16]), .display(HEX0));
