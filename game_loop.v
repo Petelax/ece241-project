@@ -86,13 +86,13 @@ module game_loop (
 
 			if (x+vx < 0)
 				x <= 0;
-			else if (x+vx > (MAX_X << 16))
-				x <= (MAX_X << 16);
+			else if (x+vx > MAX_X)
+				x <= MAX_X;
 			else
 				x <= x + vx;
 
-            if (y+vy >= (MAX_Y << 16) && vy > 0) begin
-                y <= (MAX_Y << 16);
+            if (y+vy >= MAX_Y && vy > 0) begin
+                y <= MAX_Y;
                 vy <= 0;
                 player_state <= GROUNDED;
             end
