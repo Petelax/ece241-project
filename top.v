@@ -31,7 +31,7 @@ module top (
         .CLOCK_50(CLOCK_50),
         .PS2_CLK(PS2_CLK),
         .PS2_DAT(PS2_DAT),
-        .KEY(),
+        .KEY(4'b1111),
         .HEX1(),
         .HEX0(),
         .LEDR(LEDR),

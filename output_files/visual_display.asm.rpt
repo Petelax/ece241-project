@@ -1,5 +1,5 @@
 Assembler report for visual_display
-Thu Nov 26 17:31:45 2026
+Thu Nov 26 19:11:39 2026
 Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 
 
@@ -10,7 +10,7 @@ Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
   2. Assembler Summary
   3. Assembler Settings
   4. Assembler Generated Files
-  5. Assembler Device Options: //VSRV2/D.Homes$/pansabr2/Desktop/ECE241-Project/visual_display/output_files/visual_display.sof
+  5. Assembler Device Options: C:/Users/xiongpet/ece241-project/output_files/visual_display.sof
   6. Assembler Messages
 
 
@@ -38,7 +38,7 @@ https://fpgasoftware.intel.com/eula.
 +---------------------------------------------------------------+
 ; Assembler Summary                                             ;
 +-----------------------+---------------------------------------+
-; Assembler Status      ; Successful - Thu Nov 26 17:31:45 2026 ;
+; Assembler Status      ; Successful - Thu Nov 26 19:11:39 2026 ;
 ; Revision Name         ; visual_display                        ;
 ; Top-level Entity Name ; top                                   ;
 ; Family                ; Cyclone V                             ;
@@ -53,23 +53,23 @@ https://fpgasoftware.intel.com/eula.
 +--------+---------+---------------+
 
 
-+-------------------------------------------------------------------------------------------------+
-; Assembler Generated Files                                                                       ;
-+-------------------------------------------------------------------------------------------------+
-; File Name                                                                                       ;
-+-------------------------------------------------------------------------------------------------+
-; //VSRV2/D.Homes$/pansabr2/Desktop/ECE241-Project/visual_display/output_files/visual_display.sof ;
-+-------------------------------------------------------------------------------------------------+
++------------------------------------------------------------------+
+; Assembler Generated Files                                        ;
++------------------------------------------------------------------+
+; File Name                                                        ;
++------------------------------------------------------------------+
+; C:/Users/xiongpet/ece241-project/output_files/visual_display.sof ;
++------------------------------------------------------------------+
 
 
-+---------------------------------------------------------------------------------------------------------------------------+
-; Assembler Device Options: //VSRV2/D.Homes$/pansabr2/Desktop/ECE241-Project/visual_display/output_files/visual_display.sof ;
-+----------------+----------------------------------------------------------------------------------------------------------+
-; Option         ; Setting                                                                                                  ;
-+----------------+----------------------------------------------------------------------------------------------------------+
-; JTAG usercode  ; 0x0275EBEB                                                                                               ;
-; Checksum       ; 0x0275EBEB                                                                                               ;
-+----------------+----------------------------------------------------------------------------------------------------------+
++--------------------------------------------------------------------------------------------+
+; Assembler Device Options: C:/Users/xiongpet/ece241-project/output_files/visual_display.sof ;
++----------------+---------------------------------------------------------------------------+
+; Option         ; Setting                                                                   ;
++----------------+---------------------------------------------------------------------------+
+; JTAG usercode  ; 0x0278E46F                                                                ;
+; Checksum       ; 0x0278E46F                                                                ;
++----------------+---------------------------------------------------------------------------+
 
 
 +--------------------+
@@ -78,14 +78,14 @@ https://fpgasoftware.intel.com/eula.
 Info: *******************************************************************
 Info: Running Quartus Prime Assembler
     Info: Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
-    Info: Processing started: Thu Nov 26 17:31:35 2026
+    Info: Processing started: Thu Nov 26 19:11:32 2026
 Info: Command: quartus_asm --read_settings_files=off --write_settings_files=off visual_display -c visual_display
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (115030): Assembler is generating device programming files
 Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
-    Info: Peak virtual memory: 5252 megabytes
-    Info: Processing ended: Thu Nov 26 17:31:46 2026
-    Info: Elapsed time: 00:00:11
-    Info: Total CPU time (on all processors): 00:00:07
+    Info: Peak virtual memory: 5242 megabytes
+    Info: Processing ended: Thu Nov 26 19:11:39 2026
+    Info: Elapsed time: 00:00:07
+    Info: Total CPU time (on all processors): 00:00:06
 
 
