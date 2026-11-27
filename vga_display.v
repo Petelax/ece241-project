@@ -149,7 +149,7 @@ module counter_ud (R, Clock, Resetn, L, Enable, Direction, Q);
 endmodule
 
 // only needs the updated object coordinates
-module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_write, ps2_rec);
+module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_write, ps2_rec, player_x, player_y);
 	
 	// -- parameters 
 	parameter OFFSET_X = 160;
