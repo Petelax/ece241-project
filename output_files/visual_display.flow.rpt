@@ -1,5 +1,5 @@
 Flow report for visual_display
-Thu Nov 26 20:01:51 2026
+Thu Nov 26 21:02:05 2026
 Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 
 
@@ -41,15 +41,15 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Flow Summary                                                                     ;
 +---------------------------------+------------------------------------------------+
-; Flow Status                     ; Successful - Thu Nov 26 20:01:42 2026          ;
+; Flow Status                     ; Successful - Thu Nov 26 21:01:57 2026          ;
 ; Quartus Prime Version           ; 23.1std.0 Build 991 11/28/2023 SC Lite Edition ;
 ; Revision Name                   ; visual_display                                 ;
 ; Top-level Entity Name           ; top                                            ;
 ; Family                          ; Cyclone V                                      ;
 ; Device                          ; 5CSEMA5F31C6                                   ;
 ; Timing Models                   ; Final                                          ;
-; Logic utilization (in ALMs)     ; 288 / 32,070 ( < 1 % )                         ;
-; Total registers                 ; 272                                            ;
+; Logic utilization (in ALMs)     ; 341 / 32,070 ( 1 % )                           ;
+; Total registers                 ; 300                                            ;
 ; Total pins                      ; 98 / 457 ( 21 % )                              ;
 ; Total virtual pins              ; 0                                              ;
 ; Total block memory bits         ; 1,423,616 / 4,065,280 ( 35 % )                 ;
@@ -68,7 +68,7 @@ https://fpgasoftware.intel.com/eula.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 11/26/2026 20:00:24 ;
+; Start date & time ; 11/26/2026 21:00:28 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; visual_display      ;
 +-------------------+---------------------+
@@ -79,7 +79,7 @@ https://fpgasoftware.intel.com/eula.
 +-------------------------------------+----------------------------------------+----------------+-------------+-----------------------------------+
 ; Assignment Name                     ; Value                                  ; Default Value  ; Entity Name ; Section Id                        ;
 +-------------------------------------+----------------------------------------+----------------+-------------+-----------------------------------+
-; COMPILER_SIGNATURE_ID               ; 93181000663277.179574122413528         ; --             ; --          ; --                                ;
+; COMPILER_SIGNATURE_ID               ; 93181000663277.179574482813412         ; --             ; --          ; --                                ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --             ; --          ; eda_board_design_timing           ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --             ; --          ; eda_board_design_boundary_scan    ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --             ; --          ; eda_board_design_signal_integrity ;
@@ -102,11 +102,11 @@ https://fpgasoftware.intel.com/eula.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:08     ; 1.0                     ; 4907 MB             ; 00:00:16                           ;
-; Fitter               ; 00:01:00     ; 1.1                     ; 7007 MB             ; 00:03:11                           ;
+; Analysis & Synthesis ; 00:00:08     ; 1.0                     ; 4923 MB             ; 00:00:17                           ;
+; Fitter               ; 00:01:11     ; 1.1                     ; 6927 MB             ; 00:03:53                           ;
 ; Assembler            ; 00:00:07     ; 1.0                     ; 5257 MB             ; 00:00:07                           ;
-; Timing Analyzer      ; 00:00:08     ; 1.8                     ; 5426 MB             ; 00:00:12                           ;
-; Total                ; 00:01:23     ; --                      ; --                  ; 00:03:46                           ;
+; Timing Analyzer      ; 00:00:08     ; 1.8                     ; 5426 MB             ; 00:00:13                           ;
+; Total                ; 00:01:34     ; --                      ; --                  ; 00:04:30                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 
