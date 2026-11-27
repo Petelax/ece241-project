@@ -91,7 +91,7 @@ module top (
 endmodule
 
 module sync_vblank(CLOCK_50, vblank, tick);
-    input vblank;
+    input CLOCK_50, vblank;
     output tick;
 
     reg [2:0] vb;
