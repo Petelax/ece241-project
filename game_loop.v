@@ -4,13 +4,15 @@ module game_loop (
     keyboard,
 
     player_x,
-    player_y
+    player_y,
+    clk_en
 );
     input CLOCK_50;
     input [7:0] keyboard;
     output reg [31:0] player_x, player_y;
+    input clk_en;
 
-    wire clk_en;
+    // wire clk_en;
 
     reg signed [31:0] x, y, vx, vy; // fixed point with n[16] = 2^0
 
@@ -30,7 +32,7 @@ module game_loop (
     reg [1:0] player_state;
     reg [3:0] counter;
 
-    frame_clock frameClock (.CLOCK_50(CLOCK_50), .reset(keyboard[7]), .tick(clk_en));
+    // frame_clock frameClock (.CLOCK_50(CLOCK_50), .reset(keyboard[7]), .tick(clk_en));
 
     always @ (posedge CLOCK_50) begin
 

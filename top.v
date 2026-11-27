@@ -39,14 +39,15 @@ module top (
     );
 
     wire [31:0] player_x, player_y;
+    wire vblank, frame_tick;
 
     game_loop gl (
         .CLOCK_50(CLOCK_50),
         .keyboard(keyboard),
         .player_x(player_x),
-        .player_y(player_y)
+        .player_y(player_y),
+        .clk_en(frame_tick)
     );
-	 
 	 
     wire [8:0] tile_map_render_address, tile_map_logic_address;
     wire [3:0] tile_map_render_id, tile_map_logic_id;
@@ -73,8 +74,11 @@ module top (
         .tile_map_address(tile_map_render_address), 
         .tile_map_id(tile_map_render_id),
         .player_x(player_x[24:16]),
-        .player_y(player_y[24:16])
+        .player_y(player_y[24:16]),
+        .vblank(vblank)
     );
+
+    sync_vblank svb (.CLOCK_50(CLOCK_50), .vblank(vblank), .tick(frame_tick));
 
     seg7 h0 (.s(player_y[19:16]), .display(HEX0));
     seg7 h1 (.s(player_y[23:20]), .display(HEX1));
@@ -83,5 +87,19 @@ module top (
     seg7 h3 (.s(player_x[19:16]), .display(HEX3));
     seg7 h4 (.s(player_x[23:20]), .display(HEX4));
     seg7 h5 (.s(player_x[27:24]), .display(HEX5));
+
+endmodule
+
+module sync_vblank(CLOCK_50, vblank, tick);
+    input vblank;
+    output tick;
+
+    reg [2:0] vb;
+
+    always @ (posedge CLOCK_50) begin
+        vb <= {vb[1:0], vblank};
+    end
+
+    assign tick = vb[1] & ~vb[2];
 
 endmodule

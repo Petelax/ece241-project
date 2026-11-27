@@ -40,7 +40,7 @@
  */
 
 module vga_adapter( resetn, clock, color, x, y, write,
-                    VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK);
+                    VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK, vblank);
  
     // The VGA resolution, which can be set to "640x480", "320x240", and "160x120"
     parameter RESOLUTION = "640x480";
@@ -89,6 +89,7 @@ module vga_adapter( resetn, clock, color, x, y, write,
     output wire VGA_BLANK_N; // used by video DAC to blank the display
     output wire VGA_SYNC_N;  // video DAC signal that is not used for VGA applications
     output wire VGA_CLK;     // video DAC clock signals
+    output wire vblank;
 
     /*****************************************************************************/
     /* Declare local signals here.                                               */
@@ -184,7 +185,8 @@ module vga_adapter( resetn, clock, color, x, y, write,
             .VGA_VS(VGA_VS),                 // VGA vertical sync
             .VGA_BLANK_N(VGA_BLANK_N),       // VGA DAC blanking signal
             .VGA_SYNC_N(VGA_SYNC_N),         // Not used for VGA mode
-            .VGA_CLK(VGA_CLK)                // VGA clock output
+            .VGA_CLK(VGA_CLK),               // VGA clock output
+            .vblank(vblank)
         );
         defparam controller.RESOLUTION  = RESOLUTION ;
         defparam controller.COLOR_DEPTH  = COLOR_DEPTH ;

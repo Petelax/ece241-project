@@ -3,7 +3,7 @@
 // 320 x 240 display, 9-bit RGB colour.
 // KEY[0]: reset. KEY[1]: draw sprite at its starting position.
 // no keyboard yet
-module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK, tile_map_address, tile_map_id, player_x, player_y);
+module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK, tile_map_address, tile_map_id, player_x, player_y, vblank);
 					
 	input wire CLOCK_50;
 	input wire [3:0] KEY;
@@ -20,6 +20,8 @@ module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLAN
 
     // PLAYER
     input wire [8:0] player_x, player_y;
+
+    output wire vblank;
 	
 	// object
 	wire [8:0] O1_x, O1_y;
@@ -82,7 +84,8 @@ module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLAN
 		.VGA_VS(VGA_VS),
 		.VGA_BLANK_N(VGA_BLANK_N),
 		.VGA_SYNC_N(VGA_SYNC_N),
-		.VGA_CLK(VGA_CLK)
+		.VGA_CLK(VGA_CLK),
+        .vblank(vblank)
 	);
 			
 	// background

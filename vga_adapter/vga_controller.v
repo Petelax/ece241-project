@@ -8,7 +8,7 @@
 module vga_controller(vga_clock, resetn, pixel_color, memory_address, 
 		VGA_R, VGA_G, VGA_B,
 		VGA_HS, VGA_VS, VGA_BLANK_N,
-		VGA_SYNC_N, VGA_CLK);
+		VGA_SYNC_N, VGA_CLK, vblank);
 	
     // The VGA resolution, which can be set to "640x480", "320x240", and "160x120"
     parameter RESOLUTION = "160x120";
@@ -45,6 +45,7 @@ module vga_controller(vga_clock, resetn, pixel_color, memory_address,
 	output reg VGA_VS;
 	output reg VGA_BLANK_N;
 	output wire VGA_SYNC_N, VGA_CLK;
+    output wire vblank;
 	
 	/*****************************************************************************/
 	/* Local Signals.                                                            */
@@ -93,6 +94,9 @@ module vga_controller(vga_clock, resetn, pixel_color, memory_address,
 			yCounter <= yCounter + 1'b1;
 	end
 	assign yCounter_clear = (yCounter == (C_VERT_TOTAL_COUNT-1)); 
+
+    // define vblank for scheming
+    assign vblank = (yCounter >= C_VERT_NUM_PIXELS);
 	
 	/* Convert the xCounter/yCounter location from screen pixels (640x480) to our
 	 * local dots (320x240 or 160x120). Here we effectively divide x/y coordinate by 2 or 4,
