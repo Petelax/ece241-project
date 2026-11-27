@@ -20,6 +20,9 @@ module game_loop (
 	localparam signed [31:0] GRAVITY 	= 	32'b0000_0000_0000_0000_0100_0000_0000_0000;
     localparam signed [31:0] JUMP_SPEED = 	32'b0000_0000_0000_0001_1000_0000_0000_0000;
 
+    localparam signed [31:0] MAX_X = 32'sd304 <<< 16;
+    localparam signed [31:0] MAX_Y = 32'sd224 <<< 16;
+
     localparam [3:0] JUMP_FRAMES = 4'd12;
 
     localparam GROUNDED = 2'd0, FALLING = 2'd1, JUMPING = 2'd2, DASHING = 2'd3;
@@ -30,7 +33,6 @@ module game_loop (
     frame_clock frameClock (.CLOCK_50(CLOCK_50), .reset(keyboard[7]), .tick(clk_en));
 
     always @ (posedge CLOCK_50) begin
-        last_keyboard <= keyboard;
 
         if (keyboard[7]) begin
             x <= (32'd160 << 16);
@@ -43,6 +45,7 @@ module game_loop (
 			player_y <= 32'b0;
         end
 		else if (clk_en) begin
+            last_keyboard <= keyboard;
 			if (keyboard[0] && !keyboard[1])
 				vx <= -WALK_SPEED;
 			else if (!keyboard[0] && keyboard[1])
@@ -83,13 +86,13 @@ module game_loop (
 
 			if (x+vx < 0)
 				x <= 0;
-			else if (x+vx > (32'd304 << 16))
-				x <= (32'd304 << 16);
+			else if (x+vx > (MAX_X << 16))
+				x <= (MAX_X << 16);
 			else
 				x <= x + vx;
 
-            if (y+vy >= (32'd224 << 16) && vy > 0) begin
-                y <= (32'd224 << 16);
+            if (y+vy >= (MAX_Y << 16) && vy > 0) begin
+                y <= (MAX_Y << 16);
                 vy <= 0;
                 player_state <= GROUNDED;
             end
