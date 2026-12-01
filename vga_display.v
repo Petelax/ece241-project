@@ -160,7 +160,9 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 	parameter SPRITE_X_BITS = 4, SPRITE_Y_BITS = 4; 
 	parameter obj_address = SPRITE_X_BITS + SPRITE_Y_BITS;
 	parameter INIT_FILE = "./MIF/test_sprite2.mif";
+	parameter SPRITE_FLIP = 1'b1;
 	
+	// Can be deleted?
 	parameter LEFT  = 2'b00;
 	parameter RIGHT = 2'b11;
 	parameter UP    = 2'b01;
@@ -201,11 +203,14 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 	// Initialize locations
 	assign X_initial = OFFSET_X;
 	assign Y_initial = OFFSET_Y;
-
-    // assign obj_X = player_x;
-    // assign obj_Y = player_y;
-
     reg [8:0] obj_X, obj_Y;
+	
+	// flipping sprite (change which pixel is returned by ROM)
+	reg facing_left;
+	wire [SPRITE_X_BITS-1:0] sprite_rom_x;
+	
+	// reverse the ROM column acrosss sprite's row
+	assign sprite_rom_x = (facing_left == SPRITE_FLIP) ? obj_XC : ~obj_XC;
 
     always @(posedge Clock) begin
         if (!Resetn) begin
@@ -215,6 +220,10 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
         else if (y_Q == E) begin
             obj_X <= player_x;
             obj_Y <= player_y;
+			facing_left <= 1'b0;   
+			
+			if (player_x !- obj_X)
+				facing_left <= (player_x < obj_X);
         end
     end
 
@@ -327,10 +336,12 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
             y_Q <= 3'b0;
         else
             y_Q <= Y_D;
+			
+	
 	
 	
 	// reads pixel color from object memory
-	object_mem U6 ({obj_YC, obj_XC}, Clock, obj_color);
+	object_mem U6 ({obj_YC, sprite_rom_x}, Clock, obj_color);
 		defparam U6.n = 9;
 		defparam U6.Mn = SPRITE_X_BITS + SPRITE_Y_BITS;
 		defparam U6.INIT_FILE = INIT_FILE;
