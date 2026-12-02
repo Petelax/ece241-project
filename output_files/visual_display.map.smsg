@@ -1,4 +1,4 @@
-Info (10281): Verilog HDL Declaration information at vga_display.v(161): object "LEFT" differs only in case from object "Left" in the same scope File: C:/Users/xiongpet/ece241-project/vga_display.v Line: 161
-Info (10281): Verilog HDL Declaration information at vga_display.v(162): object "RIGHT" differs only in case from object "Right" in the same scope File: C:/Users/xiongpet/ece241-project/vga_display.v Line: 162
-Info (10281): Verilog HDL Declaration information at vga_display.v(163): object "UP" differs only in case from object "Up" in the same scope File: C:/Users/xiongpet/ece241-project/vga_display.v Line: 163
-Info (10281): Verilog HDL Declaration information at vga_display.v(164): object "DOWN" differs only in case from object "Down" in the same scope File: C:/Users/xiongpet/ece241-project/vga_display.v Line: 164
+Info (10281): Verilog HDL Declaration information at vga_display.v(169): object "LEFT" differs only in case from object "Left" in the same scope File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 169
+Info (10281): Verilog HDL Declaration information at vga_display.v(170): object "RIGHT" differs only in case from object "Right" in the same scope File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 170
+Info (10281): Verilog HDL Declaration information at vga_display.v(171): object "UP" differs only in case from object "Up" in the same scope File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 171
+Info (10281): Verilog HDL Declaration information at vga_display.v(172): object "DOWN" differs only in case from object "Down" in the same scope File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 172

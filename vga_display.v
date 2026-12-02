@@ -3,7 +3,7 @@
 // 320 x 240 display, 9-bit RGB colour.
 // KEY[0]: reset. KEY[1]: draw sprite at its starting position.
 // no keyboard yet
-module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK, tile_map_address, tile_map_id, player_x, player_y, vblank);
+module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK, tile_map_address, tile_map_id, player_x, player_y, vblank, moving, in_air);
 					
 	input wire CLOCK_50;
 	input wire [3:0] KEY;
@@ -20,6 +20,7 @@ module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLAN
 
     // PLAYER
     input wire [8:0] player_x, player_y;
+	input wire moving, in_air;
 
     output wire vblank;
 	
@@ -66,7 +67,9 @@ module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLAN
         .done_write(O1_done), 
         .ps2_rec(1'b0),
         .player_x(player_x),
-        .player_y(player_y)
+        .player_y(player_y),
+		.moving(moving), 
+		.in_air(in_air)
     );
 		
 	// connect to VGA controller
@@ -152,7 +155,7 @@ module counter_ud (R, Clock, Resetn, L, Enable, Direction, Q);
 endmodule
 
 // only needs the updated object coordinates
-module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_write, ps2_rec, player_x, player_y);
+module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_write, ps2_rec, player_x, player_y, moving, in_air);
 	
 	// -- parameters 
 	parameter OFFSET_X = 160;
@@ -182,6 +185,7 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 	input wire [1:0] dir;
 
     input wire [8:0] player_x, player_y;
+	input wire moving, in_air;
 	
 	// -- objects
 	wire [8:0] X_initial, Y_initial;
@@ -194,10 +198,7 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 	reg erase; // erase/draw object
 	reg write, pixel_X_load, pixel_Y_load, pixel_X_enable, pixel_Y_enable; // advances pixels inside sprite
 	localparam SPRITE_WIDTH  = 16;
-	localparam SPRITE_HEIGHT = 16;
-	
-	// FSM
-	reg [2:0] y_Q, Y_D;			  
+	localparam SPRITE_HEIGHT = 16;  
 	
 	
 	// Initialize locations
@@ -222,7 +223,7 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
             obj_Y <= player_y;
 			facing_left <= 1'b0;   
 			
-			if (player_x !- obj_X)
+			if (player_x != obj_X)
 				facing_left <= (player_x < obj_X);
         end
     end
@@ -242,25 +243,49 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
     assign Up = (dir == UP);
     assign Down = (dir == DOWN);
 	
+	// FSM
+	reg [2:0] y_Q, Y_D;		
+	reg [1:0] draw_frame, movement_frame;
+	reg walk_frame;
+	reg [23:0] walk_timer;
 	
-	// signals to enable 
 	
-	// FSM state table (this will be changed depending on your code since it uses ps2)
+	// FSM for drawing the sprite while it is moving
     always @ (*)
         case (y_Q)
-            A:  Y_D = E;                        // load (x,y) location counters
-            B:  if (position_changed) Y_D = C;   // PS2 key received to move object
-                else Y_D = B;                   // wait
-            C:  if (obj_XC != SPRITE_WIDTH-1) Y_D = C;    // erase row of object
-                else Y_D = D;
-            D:  if (obj_YC != SPRITE_HEIGHT-1) Y_D = C;    // next row of object to erase
-                else Y_D = E;                   // done erase cycle
-            E:  Y_D = F;                        // +/- (x,y)
-            F:  if (obj_XC != SPRITE_WIDTH-1) Y_D = F;    // draw row of object
-                else Y_D = G;
-            G:  if (obj_YC != SPRITE_HEIGHT-1) Y_D = F;    // next row of object to draw
-                else Y_D = H;                   // done draw cycle
+            A:  Y_D = E;       // load (x,y) location counters
+			
+            B:  if (position_changed) 
+					Y_D = C;   // PS2 key received to move object
+				else if (movement_frame != draw_frame)	
+					Y_D = F;   // draw next pose at the same spot
+                else 
+					Y_D = B;   // wait
+					
+            C:  if (obj_XC != SPRITE_WIDTH-1) 
+					Y_D = C;    // erase row of object
+                else 
+					Y_D = D;
+					
+            D:  if (obj_YC != SPRITE_HEIGHT-1) 
+					Y_D = C;    // next row of object to erase
+                else 
+					Y_D = E;    // done erase cycle
+				
+            E:  Y_D = F;        // +/- (x,y)
+			
+            F:  if (obj_XC != SPRITE_WIDTH-1) 
+					Y_D = F;    // draw row of object
+                else 
+					Y_D = G;
+					
+            G:  if (obj_YC != SPRITE_HEIGHT-1) 
+					Y_D = F;    // next row of object to draw
+                else 
+					Y_D = H;    // done draw cycle
+					
             H:  Y_D = B;
+			
             default: Y_D = A;
         endcase
     // FSM outputs
@@ -279,6 +304,7 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 		pixel_Y_enable = 1'b0;
 		erase = 1'b0;
 		done_write = 1'b0;
+		
 		
 		case (y_Q) 
 			A: begin
@@ -337,14 +363,64 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
         else
             y_Q <= Y_D;
 			
-	
-	
+			
+	// -- ANIMATION -- 
 	
 	// reads pixel color from object memory
-	object_mem U6 ({obj_YC, sprite_rom_x}, Clock, obj_color);
-		defparam U6.n = 9;
-		defparam U6.Mn = SPRITE_X_BITS + SPRITE_Y_BITS;
-		defparam U6.INIT_FILE = INIT_FILE;
+	wire [8:0] default_color, walk_color, jump_color;
+	
+	// default
+	object_mem Default ({obj_YC, sprite_rom_x}, Clock, default_color);
+		defparam Default.n = 9;
+		defparam Default.Mn = SPRITE_X_BITS + SPRITE_Y_BITS;
+		defparam Default.INIT_FILE = "./MIF/sprite_default.mif";
+		
+	// walk
+	object_mem Walk ({obj_YC, sprite_rom_x}, Clock, walk_color);
+		defparam Walk.n = 9;
+		defparam Walk.Mn = SPRITE_X_BITS + SPRITE_Y_BITS;
+		defparam Walk.INIT_FILE = "./MIF/sprite_cross.mif";
+		
+	// jump
+	object_mem Jump ({obj_YC, sprite_rom_x}, Clock, jump_color);
+		defparam Jump.n = 9;
+		defparam Jump.Mn = SPRITE_X_BITS + SPRITE_Y_BITS;
+		defparam Jump.INIT_FILE = "./MIF/sprite_jump.mif";
+		
+	assign obj_color = (draw_frame == 2'b01) ? walk_color :
+					   (draw_frame == 2'b10) ? jump_color : default_color;
+					   
+	// walking animation counter
+	always @(posedge Clock) begin
+		if (!Resetn || !moving || in_air) begin
+			walk_timer <= 0;
+			walk_frame <= 1'b0;
+		end 
+		else if (walk_timer == 24'd9_999_999) begin
+			walk_timer <= 0;
+			walk_frame <= ~walk_frame;
+		end			
+		else 
+			walk_timer <= walk_timer + 1'b1;
+	end
+	
+	// Frame FSM
+	always @(*) begin 
+		if (in_air)
+			movement_frame = 2'b10;
+		else if (moving && walk_frame)
+			movement_frame = 2'b01;
+		else 
+			movement_frame = 2'b00;
+	end
+					   
+	// FSM for sprite 
+	always @(posedge Clock) begin
+		if (!Resetn)
+			draw_frame <= 2'b00;
+		else if (Y_D == F && (y_Q == E || y_Q == B)) // if about to draw and currently processing movement or stops moving
+			draw_frame <= movement_frame;
+	end
 	
 	
 	// find (x, y) of current pixel to be drawn or erased

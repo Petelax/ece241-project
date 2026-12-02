@@ -40,6 +40,7 @@ module top (
 
     wire [31:0] player_x, player_y;
     wire vblank, frame_tick;
+	wire moving, in_air;
 
     game_loop gl (
         .CLOCK_50(CLOCK_50),
@@ -75,7 +76,9 @@ module top (
         .tile_map_id(tile_map_render_id),
         .player_x(player_x[24:16]),
         .player_y(player_y[24:16]),
-        .vblank(vblank)
+        .vblank(vblank),
+		.moving(moving), 
+		.in_air(in_air)
     );
 
     sync_vblank svb (.CLOCK_50(CLOCK_50), .vblank(vblank), .tick(frame_tick));

@@ -1,10 +1,10 @@
-Analysis & Synthesis Status : Successful - Thu Nov 26 21:00:36 2026
-Quartus Prime Version : 23.1std.0 Build 991 11/28/2023 SC Lite Edition
+Analysis & Synthesis Status : Successful - Wed Dec 02 06:48:44 2026
+Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 Revision Name : visual_display
 Top-level Entity Name : top
 Family : Cyclone V
 Logic utilization (in ALMs) : N/A
-Total registers : 281
+Total registers : 265
 Total pins : 98
 Total virtual pins : 0
 Total block memory bits : 1,423,616
