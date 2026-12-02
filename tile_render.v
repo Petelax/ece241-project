@@ -3,7 +3,7 @@
 module tile_render (Clock, Resetn, pixel_x, pixel_y, pixel_color, pixel_write, done, tile_map_address, tile_map_id);
 
 	// FSM parameters
-	parameter A = 2'b00, B = 2'b01, C = 2'b10;
+	parameter A = 2'b00, B = 2'b01, C = 2'b10, WAIT = 2'b11;
 	
 	input wire Clock, Resetn;
 
@@ -62,7 +62,8 @@ module tile_render (Clock, Resetn, pixel_x, pixel_y, pixel_color, pixel_write, d
 	always @(*) begin
 		case(y_Q)
 			A: Y_D = B; // map reads tile id 
-			B: Y_D = C; // tileset reads the pixel color 
+			B: Y_D = WAIT; // tileset reads the pixel color 
+			WAIT: Y_D = C; // clock wait
 			C: Y_D = A; // writes the pixel and moves to next pixel
 			default: Y_D = A;
 		endcase

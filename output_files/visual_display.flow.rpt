@@ -1,5 +1,5 @@
 Flow report for visual_display
-Thu Nov 26 21:02:05 2026
+Tue Dec  1 19:40:35 2026
 Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 
 
@@ -41,15 +41,15 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Flow Summary                                                                     ;
 +---------------------------------+------------------------------------------------+
-; Flow Status                     ; Successful - Thu Nov 26 21:01:57 2026          ;
+; Flow Status                     ; Successful - Tue Dec  1 19:40:12 2026          ;
 ; Quartus Prime Version           ; 23.1std.0 Build 991 11/28/2023 SC Lite Edition ;
 ; Revision Name                   ; visual_display                                 ;
 ; Top-level Entity Name           ; top                                            ;
 ; Family                          ; Cyclone V                                      ;
 ; Device                          ; 5CSEMA5F31C6                                   ;
 ; Timing Models                   ; Final                                          ;
-; Logic utilization (in ALMs)     ; 341 / 32,070 ( 1 % )                           ;
-; Total registers                 ; 300                                            ;
+; Logic utilization (in ALMs)     ; 333 / 32,070 ( 1 % )                           ;
+; Total registers                 ; 291                                            ;
 ; Total pins                      ; 98 / 457 ( 21 % )                              ;
 ; Total virtual pins              ; 0                                              ;
 ; Total block memory bits         ; 1,423,616 / 4,065,280 ( 35 % )                 ;
@@ -68,7 +68,7 @@ https://fpgasoftware.intel.com/eula.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 11/26/2026 21:00:28 ;
+; Start date & time ; 12/01/2026 19:37:56 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; visual_display      ;
 +-------------------+---------------------+
@@ -79,7 +79,7 @@ https://fpgasoftware.intel.com/eula.
 +-------------------------------------+----------------------------------------+----------------+-------------+-----------------------------------+
 ; Assignment Name                     ; Value                                  ; Default Value  ; Entity Name ; Section Id                        ;
 +-------------------------------------+----------------------------------------+----------------+-------------+-----------------------------------+
-; COMPILER_SIGNATURE_ID               ; 93181000663277.179574482813412         ; --             ; --          ; --                                ;
+; COMPILER_SIGNATURE_ID               ; 93181000662379.179617187610952         ; --             ; --          ; --                                ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --             ; --          ; eda_board_design_timing           ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --             ; --          ; eda_board_design_boundary_scan    ;
 ; EDA_GENERATE_FUNCTIONAL_NETLIST     ; Off                                    ; --             ; --          ; eda_board_design_signal_integrity ;
@@ -102,11 +102,11 @@ https://fpgasoftware.intel.com/eula.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:08     ; 1.0                     ; 4923 MB             ; 00:00:17                           ;
-; Fitter               ; 00:01:11     ; 1.1                     ; 6927 MB             ; 00:03:53                           ;
-; Assembler            ; 00:00:07     ; 1.0                     ; 5257 MB             ; 00:00:07                           ;
-; Timing Analyzer      ; 00:00:08     ; 1.8                     ; 5426 MB             ; 00:00:13                           ;
-; Total                ; 00:01:34     ; --                      ; --                  ; 00:04:30                           ;
+; Analysis & Synthesis ; 00:00:27     ; 1.0                     ; 4950 MB             ; 00:00:21                           ;
+; Fitter               ; 00:01:24     ; 1.1                     ; 6937 MB             ; 00:04:16                           ;
+; Assembler            ; 00:00:12     ; 1.0                     ; 5268 MB             ; 00:00:07                           ;
+; Timing Analyzer      ; 00:00:22     ; 1.4                     ; 5436 MB             ; 00:00:14                           ;
+; Total                ; 00:02:25     ; --                      ; --                  ; 00:04:58                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 
@@ -115,10 +115,10 @@ https://fpgasoftware.intel.com/eula.
 +----------------------+------------------+------------+------------+----------------+
 ; Module Name          ; Machine Hostname ; OS Name    ; OS Version ; Processor type ;
 +----------------------+------------------+------------+------------+----------------+
-; Analysis & Synthesis ; BA3135WS06       ; Windows 10 ; 10.0       ; x86_64         ;
-; Fitter               ; BA3135WS06       ; Windows 10 ; 10.0       ; x86_64         ;
-; Assembler            ; BA3135WS06       ; Windows 10 ; 10.0       ; x86_64         ;
-; Timing Analyzer      ; BA3135WS06       ; Windows 10 ; 10.0       ; x86_64         ;
+; Analysis & Synthesis ; BA3135WS24       ; Windows 10 ; 10.0       ; x86_64         ;
+; Fitter               ; BA3135WS24       ; Windows 10 ; 10.0       ; x86_64         ;
+; Assembler            ; BA3135WS24       ; Windows 10 ; 10.0       ; x86_64         ;
+; Timing Analyzer      ; BA3135WS24       ; Windows 10 ; 10.0       ; x86_64         ;
 +----------------------+------------------+------------+------------+----------------+
 
 

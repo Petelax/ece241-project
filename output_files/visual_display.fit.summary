@@ -1,12 +1,12 @@
-Fitter Status : Successful - Thu Nov 26 21:01:48 2026
+Fitter Status : Successful - Tue Dec  1 19:39:50 2026
 Quartus Prime Version : 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 Revision Name : visual_display
 Top-level Entity Name : top
 Family : Cyclone V
 Device : 5CSEMA5F31C6
 Timing Models : Final
-Logic utilization (in ALMs) : 341 / 32,070 ( 1 % )
-Total registers : 300
+Logic utilization (in ALMs) : 333 / 32,070 ( 1 % )
+Total registers : 291
 Total pins : 98 / 457 ( 21 % )
 Total virtual pins : 0
 Total block memory bits : 1,423,616 / 4,065,280 ( 35 % )

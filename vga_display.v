@@ -222,7 +222,7 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
             obj_Y <= player_y;
 			facing_left <= 1'b0;   
 			
-			if (player_x !- obj_X)
+			if (player_x != obj_X)
 				facing_left <= (player_x < obj_X);
         end
     end
