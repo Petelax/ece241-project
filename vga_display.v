@@ -447,7 +447,7 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 	wire [8:0] background_color;
 	// select color for the pixel stored in the ROM	 
 	wire transparent_pixel;
-	assign transparent_pixel = (obj_color == 9'b111000111);
+	assign transparent_pixel = (obj_color == 9'b111000111) || (obj_color == 9'h186);;
 	 
 	assign VGA_color = (erase_delay || transparent_pixel) ? background_color : obj_color;
 	 
