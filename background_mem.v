@@ -1,7 +1,7 @@
 module background_mem (address, clock, q);
     parameter n = 9;    // memory width
     parameter Mn = 17;   // address bits
-    parameter INIT_FILE = "./MIF/mountain_bg.mif";
+    parameter INIT_FILE = "./MIF/forest_bg.mif";
 
 	input wire [Mn-1:0] address;
 	input wire clock;
