@@ -21,16 +21,39 @@ module game_loop (
     localparam signed [31:0] WALK_SPEED = 	32'b0000_0000_0000_0001_0100_0000_0000_0000;
 	localparam signed [31:0] GRAVITY 	= 	32'b0000_0000_0000_0000_0100_0000_0000_0000;
     localparam signed [31:0] JUMP_SPEED = 	32'b0000_0000_0000_0010_0010_0000_0000_0000;
+    localparam signed [31:0] DASH_SPEED = 	32'b0000_0000_0000_0100_0000_0000_0000_0000;
+    localparam signed [31:0] DASH_SPEED_DIAG =  32'b0000_0000_0000_0010_1101_0100_0001_0100;
 
     localparam signed [31:0] MAX_X = 32'sd304 <<< 16;
     localparam signed [31:0] MAX_Y = 32'sd224 <<< 16;
 
     localparam [3:0] JUMP_FRAMES = 4'd12;
+    localparam [3:0] DASH_FRAMES = 4'd12;
+
+    localparam [1:0] MAX_DASHES = 2'd1;
 
     localparam GROUNDED = 2'd0, FALLING = 2'd1, JUMPING = 2'd2, DASHING = 2'd3;
 
     reg [1:0] player_state;
     reg [3:0] counter;
+    reg [1:0] dashes_left;
+
+    wire left, right, up, down;
+
+    reg last_x_direction = 1'b1;
+
+    wire left_pressed, right_pressed;
+
+    assign left_pressed = keyboard[0] && !last_keyboard[0];
+    assign right_pressed = keyboard[1] && !last_keyboard[1];
+
+    assign left = keyboard[0] && 
+        (!keyboard[1] || left_pressed || (!right_pressed && !last_x_direction));
+
+    assign right = keyboard[1] && !left;
+
+    assign up = keyboard[2];
+    assign down = keyboard[3] && !keyboard[2];
 
     // frame_clock frameClock (.CLOCK_50(CLOCK_50), .reset(keyboard[7]), .tick(clk_en));
 
@@ -41,23 +64,35 @@ module game_loop (
 			y <= 32'b0;
             vx <= 0;
             vy <= 0;
+            last_x_direction <= 1'b1;
+            last_keyboard <= keyboard;
             player_state <= FALLING;
             counter <= 0;
 			player_x <= (32'd160 << 16);
 			player_y <= 32'b0;
+            dashes_left <= MAX_DASHES;
         end
 		else if (clk_en) begin
+            if (left)
+                last_x_direction <= 1'b0;
+            else if (right)
+                last_x_direction <= 1'b1;
+
             last_keyboard <= keyboard;
-			if (keyboard[0] && !keyboard[1])
-				vx <= -WALK_SPEED;
-			else if (!keyboard[0] && keyboard[1])
-				vx <= WALK_SPEED;
-			else
-				vx <= 0;
+
+            if (player_state != DASHING) begin
+                if (left)
+                    vx <= -WALK_SPEED;
+                else if (right)
+                    vx <= WALK_SPEED;
+                else
+                    vx <= 0;
+            end
 
             case (player_state)
                 GROUNDED: begin
                     vy <= 0;
+                    dashes_left <= MAX_DASHES;
 
                     if (keyboard[4] && !last_keyboard[4]) begin
                         player_state <= JUMPING;
@@ -81,10 +116,49 @@ module game_loop (
                     vy <= vy + GRAVITY;
                 end
 
+                DASHING: begin
+                    if (counter == 0) begin
+                        player_state <= FALLING;
+                        vy <= vy + GRAVITY;
+                    end
+                    else begin
+                        counter <= counter - 1'b1;
+                    end
+                    
+                end
+
                 default: begin
                     player_state <= FALLING;
                 end
             endcase
+
+            if (player_state != DASHING 
+                && (keyboard[5] && !last_keyboard[5]) 
+                && dashes_left != 0) 
+            begin
+                player_state <= DASHING;
+                counter <= DASH_FRAMES - 1'b1;
+                dashes_left <= dashes_left - 1'b1;
+
+                if ((left || right) && (up || down)) begin
+                    vx <= left ? -DASH_SPEED_DIAG : DASH_SPEED_DIAG;
+                    vy <= up ? -DASH_SPEED_DIAG : DASH_SPEED_DIAG;
+                end
+                else if (left || right) begin
+                    vx <= left ? -DASH_SPEED : DASH_SPEED;
+                    vy <= 32'b0;
+                end
+                else if (up || down) begin
+                    vx <= 32'b0;
+                    vy <= up ? -DASH_SPEED : DASH_SPEED;
+                end
+                else begin
+                    vx <= last_x_direction ? DASH_SPEED : -DASH_SPEED;
+                    vy <= 32'b0;
+                end
+
+            end
+
 
 			if (x+vx < 0)
 				x <= 0;
@@ -97,6 +171,7 @@ module game_loop (
                 y <= MAX_Y;
                 vy <= 0;
                 player_state <= GROUNDED;
+                dashes_left <= MAX_DASHES;
             end
             else if (y + vy < 0) begin
                 y <= 0;
