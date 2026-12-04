@@ -56,8 +56,8 @@ module collision (
     localparam signed [31:0] H = 32'd16 << 16;
     localparam signed [31:0] TILE_SIZE = 32'd16 << 16;
     localparam signed [31:0] MIN_X = (32'd2 << 16);
-    localparam signed [31:0] MAX_X = (32'd320 << 16) - W + 2;
-    localparam signed [31:0] MAX_Y = (32'd240 << 16) - H;
+    localparam signed [31:0] MAX_X = (32'd320 << 16) - W;
+    localparam signed [31:0] MAX_Y = (32'd240 << 16);
     
     localparam IDLE = 3'd0, 
         CHECK_X = 3'd1, 
@@ -175,7 +175,8 @@ module collision (
                         end
                         CHECK_Y: begin
                             hit_up <= next_y < 0 || (blocked && dy < 0);
-                            hit_down <= (next_y >= MAX_Y && dy > 0) || (blocked && dy > 0);
+                            // hit_down <= (next_y >= MAX_Y && dy > 0) || (blocked && dy > 0);
+                            hit_down <= blocked && dy > 0;
 
                             if (blocked && dy > 0)
                                 resolved_y <= ty - H;
@@ -183,10 +184,13 @@ module collision (
                                 resolved_y <= ty + TILE_SIZE;
                             else
                                 resolved_y <= clamped_y;
+
+                            if (next_y >= MAX_Y && !blocked)
+                                dying <= 1'b1;
                             
                         end
                         CHECK_GROUND: begin
-                            grounded <= (resolved_y == MAX_Y) || (blocked && probe_y[19:0] == 0);
+                            grounded <= blocked && probe_y[19:0] == 0;
                             
                         end
                     default: begin
