@@ -43,6 +43,9 @@ module game_loop (
     localparam [3:0] DASH_FRAMES = 4'd12;
 
     localparam [1:0] MAX_DASHES = 2'd1;
+    
+    localparam signed [31:0] SPAWN_X = 32'sd2 <<< 20;
+    localparam signed [31:0] SPAWN_Y = 32'sd10 <<< 20;
 
     localparam GROUNDED = 2'd0, FALLING = 2'd1, JUMPING = 2'd2, DASHING = 2'd3;
 
@@ -111,8 +114,8 @@ module game_loop (
 
 always @(posedge CLOCK_50) begin
     if (keyboard[7]) begin
-        x <= 32'd160 << 16;
-        y <= 0;
+        x <= SPAWN_X;
+        y <= SPAWN_Y;
         vx <= 0;
         vy <= 0;
 
@@ -125,8 +128,8 @@ always @(posedge CLOCK_50) begin
         counter <= 0;
         dashes_left <= MAX_DASHES;
 
-        player_x <= 32'd160 << 16;
-        player_y <= 0;
+        player_x <= SPAWN_X;
+        player_y <= SPAWN_Y;
     end
     else begin
         case (game_state)
@@ -245,13 +248,13 @@ always @(posedge CLOCK_50) begin
 
                     if (dying) begin
                         // Respawn
-                        x <= 32'd160 << 16;
-                        y <= 0;
+                        x <= SPAWN_X;
+                        y <= SPAWN_Y;
                         vx <= 0;
                         vy <= 0;
 
-                        player_x <= 32'd160 << 16;
-                        player_y <= 0;
+                        player_x <= SPAWN_X;
+                        player_y <= SPAWN_Y;
 
                         player_state <= FALLING;
                         dashes_left <= MAX_DASHES;
