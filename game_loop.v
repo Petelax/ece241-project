@@ -15,10 +15,10 @@ module game_loop (
     output reg [31:0] player_x, player_y;
     input clk_en;
 	
-	output wire moving, in_air;
+    output wire moving, in_air;
 	
-	assign moving = (vx != 32'sd0);
-	assign in_air = (player_state == JUMPING) || (player_state == FALLING);
+    assign moving = (vx != 32'sd0);
+    assign in_air = (player_state == JUMPING) || (player_state == FALLING);
 
     // wire clk_en;
 
@@ -27,7 +27,7 @@ module game_loop (
     reg [7:0] last_keyboard;
 
     localparam signed [31:0] WALK_SPEED = 	32'b0000_0000_0000_0001_0100_0000_0000_0000;
-	localparam signed [31:0] GRAVITY 	= 	32'b0000_0000_0000_0000_0100_0000_0000_0000;
+	 localparam signed [31:0] GRAVITY 	= 	32'b0000_0000_0000_0000_0100_0000_0000_0000;
     localparam signed [31:0] JUMP_SPEED = 	32'b0000_0000_0000_0001_1000_0000_0000_0000;
 
     localparam signed [31:0] MAX_X = 32'sd304 <<< 16;

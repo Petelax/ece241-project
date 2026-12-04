@@ -94,7 +94,7 @@ module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLAN
 	// background
 	defparam VGA.RESOLUTION = "320x240";
 	defparam VGA.COLOR_DEPTH = 9;
-	defparam VGA.BACKGROUND_IMAGE = "./MIF/forest_bg.mif";
+	defparam VGA.BACKGROUND_IMAGE = "./MIF/mushrooms_bg.mif";
 
 
 endmodule 
@@ -211,7 +211,7 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 	reg facing_left;
 	wire [SPRITE_X_BITS-1:0] sprite_rom_x;
 	
-	// reverse the ROM column acrosss sprite's row
+	// reverse the ROM column across sprite's row
 	assign sprite_rom_x = (facing_left == SPRITE_FLIP) ? obj_XC : ~obj_XC;
 
     always @(posedge Clock) begin

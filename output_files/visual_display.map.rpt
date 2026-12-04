@@ -1,5 +1,5 @@
 Analysis & Synthesis report for visual_display
-Thu Dec  3 18:41:07 2026
+Thu Dec  3 21:03:51 2026
 Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 
 
@@ -31,8 +31,8 @@ Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
  23. Source assignments for vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component|altsyncram_9eh1:auto_generated
  24. Source assignments for vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component|altsyncram_e8h1:auto_generated
  25. Source assignments for vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component|altsyncram_05h1:auto_generated
- 26. Source assignments for vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_12h1:auto_generated
- 27. Source assignments for vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated
+ 26. Source assignments for vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_rch1:auto_generated
+ 27. Source assignments for vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_oen1:auto_generated
  28. Parameter Settings for User Entity Instance: KB_Handler:kb|PS2_Controller:ps2
  29. Parameter Settings for User Entity Instance: KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out
  30. Parameter Settings for User Entity Instance: tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component
@@ -103,7 +103,7 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +---------------------------------+------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Thu Dec  3 18:41:06 2026          ;
+; Analysis & Synthesis Status     ; Successful - Thu Dec  3 21:03:51 2026          ;
 ; Quartus Prime Version           ; 23.1std.0 Build 991 11/28/2023 SC Lite Edition ;
 ; Revision Name                   ; visual_display                                 ;
 ; Top-level Entity Name           ; top                                            ;
@@ -226,8 +226,7 @@ https://fpgasoftware.intel.com/eula.
 ;     Processor 2            ;   0.0%      ;
 ;     Processor 3            ;   0.0%      ;
 ;     Processor 4            ;   0.0%      ;
-;     Processor 5            ;   0.0%      ;
-;     Processor 6            ;   0.0%      ;
+;     Processors 5-6         ;   0.0%      ;
 +----------------------------+-------------+
 
 
@@ -273,11 +272,11 @@ https://fpgasoftware.intel.com/eula.
 ; mif/sprite_cross.mif                                                                        ; yes             ; Auto-Found Memory Initialization File  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/mif/sprite_cross.mif                       ;         ;
 ; altsyncram_05h1.tdf                                                                         ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_05h1.tdf                     ;         ;
 ; mif/sprite_jump.mif                                                                         ; yes             ; Auto-Found Memory Initialization File  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/mif/sprite_jump.mif                        ;         ;
-; altsyncram_12h1.tdf                                                                         ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_12h1.tdf                     ;         ;
-; ./MIF/forest_bg.mif                                                                         ; yes             ; Auto-Found Memory Initialization File  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/MIF/forest_bg.mif                          ;         ;
+; altsyncram_rch1.tdf                                                                         ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_rch1.tdf                     ;         ;
+; ./MIF/mushrooms_bg.mif                                                                      ; yes             ; Auto-Found Memory Initialization File  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/MIF/mushrooms_bg.mif                       ;         ;
 ; decode_g2a.tdf                                                                              ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/decode_g2a.tdf                          ;         ;
 ; mux_8hb.tdf                                                                                 ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/mux_8hb.tdf                             ;         ;
-; altsyncram_u3n1.tdf                                                                         ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_u3n1.tdf                     ;         ;
+; altsyncram_oen1.tdf                                                                         ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_oen1.tdf                     ;         ;
 ; decode_nma.tdf                                                                              ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/decode_nma.tdf                          ;         ;
 ; altpll.tdf                                                                                  ; yes             ; Megafunction                           ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altpll.tdf             ;         ;
 ; stratix_pll.inc                                                                             ; yes             ; Megafunction                           ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/stratix_pll.inc        ;         ;
@@ -344,8 +343,8 @@ https://fpgasoftware.intel.com/eula.
 ;       |object:O1|                                          ; 152 (130)           ; 86 (56)                   ; 698112            ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1                                                                                                         ; object                 ; work         ;
 ;          |background_mem:b0|                               ; 10 (0)              ; 4 (0)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|background_mem:b0                                                                                       ; background_mem         ; work         ;
 ;             |altsyncram:altsyncram_component|              ; 10 (0)              ; 4 (0)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component                                                       ; altsyncram             ; work         ;
-;                |altsyncram_12h1:auto_generated|            ; 10 (0)              ; 4 (4)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_12h1:auto_generated                        ; altsyncram_12h1        ; work         ;
-;                   |decode_g2a:rden_decode|                 ; 10 (10)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_12h1:auto_generated|decode_g2a:rden_decode ; decode_g2a             ; work         ;
+;                |altsyncram_rch1:auto_generated|            ; 10 (0)              ; 4 (4)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_rch1:auto_generated                        ; altsyncram_rch1        ; work         ;
+;                   |decode_g2a:rden_decode|                 ; 10 (10)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_rch1:auto_generated|decode_g2a:rden_decode ; decode_g2a             ; work         ;
 ;          |counter_ud:U3|                                   ; 8 (8)               ; 4 (4)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|counter_ud:U3                                                                                           ; counter_ud             ; work         ;
 ;          |counter_ud:U4|                                   ; 4 (4)               ; 4 (4)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|counter_ud:U4                                                                                           ; counter_ud             ; work         ;
 ;          |object_mem:Default|                              ; 0 (0)               ; 0 (0)                     ; 2304              ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|object_mem:Default                                                                                      ; object_mem             ; work         ;
@@ -366,10 +365,10 @@ https://fpgasoftware.intel.com/eula.
 ;                |altsyncram_9qg1:auto_generated|            ; 0 (0)               ; 0 (0)                     ; 36864             ; 0          ; 0    ; 0            ; |top|vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component|altsyncram_9qg1:auto_generated                      ; altsyncram_9qg1        ; work         ;
 ;       |vga_adapter:VGA|                                    ; 123 (4)             ; 34 (0)                    ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA                                                                                                   ; vga_adapter            ; work         ;
 ;          |altsyncram:VideoMemory|                          ; 38 (0)              ; 8 (0)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory                                                                            ; altsyncram             ; work         ;
-;             |altsyncram_u3n1:auto_generated|               ; 38 (0)              ; 8 (8)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated                                             ; altsyncram_u3n1        ; work         ;
-;                |decode_g2a:rden_decode_b|                  ; 10 (10)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated|decode_g2a:rden_decode_b                    ; decode_g2a             ; work         ;
-;                |decode_nma:decode2|                        ; 10 (10)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated|decode_nma:decode2                          ; decode_nma             ; work         ;
-;                |mux_8hb:mux3|                              ; 18 (18)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated|mux_8hb:mux3                                ; mux_8hb                ; work         ;
+;             |altsyncram_oen1:auto_generated|               ; 38 (0)              ; 8 (8)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_oen1:auto_generated                                             ; altsyncram_oen1        ; work         ;
+;                |decode_g2a:rden_decode_b|                  ; 10 (10)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_oen1:auto_generated|decode_g2a:rden_decode_b                    ; decode_g2a             ; work         ;
+;                |decode_nma:decode2|                        ; 10 (10)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_oen1:auto_generated|decode_nma:decode2                          ; decode_nma             ; work         ;
+;                |mux_8hb:mux3|                              ; 18 (18)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_oen1:auto_generated|mux_8hb:mux3                                ; mux_8hb                ; work         ;
 ;          |vga_address_translator:user_input_translator|    ; 18 (18)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|vga_address_translator:user_input_translator                                                      ; vga_address_translator ; work         ;
 ;          |vga_controller:controller|                       ; 63 (52)             ; 26 (26)                   ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|vga_controller:controller                                                                         ; vga_controller         ; work         ;
 ;             |vga_address_translator:controller_translator| ; 11 (11)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|vga_controller:controller|vga_address_translator:controller_translator                            ; vga_address_translator ; work         ;
@@ -386,12 +385,12 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; Name                                                                                                                   ; Type       ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size   ; MIF                      ;
 +------------------------------------------------------------------------------------------------------------------------+------------+------------------+--------------+--------------+--------------+--------------+--------+--------------------------+
 ; tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component|altsyncram_eba2:auto_generated|ALTSYNCRAM                    ; M10K block ; True Dual Port   ; 1024         ; 4            ; 1024         ; 4            ; 4096   ; MIF/level1.mif           ;
-; vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_12h1:auto_generated|ALTSYNCRAM   ; AUTO       ; ROM              ; 76800        ; 9            ; --           ; --           ; 691200 ; ./MIF/forest_bg.mif      ;
+; vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_rch1:auto_generated|ALTSYNCRAM   ; AUTO       ; ROM              ; 76800        ; 9            ; --           ; --           ; 691200 ; ./MIF/mushrooms_bg.mif   ;
 ; vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component|altsyncram_9eh1:auto_generated|ALTSYNCRAM  ; AUTO       ; ROM              ; 256          ; 9            ; --           ; --           ; 2304   ; ./MIF/sprite_default.mif ;
 ; vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component|altsyncram_05h1:auto_generated|ALTSYNCRAM     ; AUTO       ; ROM              ; 256          ; 9            ; --           ; --           ; 2304   ; ./MIF/sprite_jump.mif    ;
 ; vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component|altsyncram_e8h1:auto_generated|ALTSYNCRAM     ; AUTO       ; ROM              ; 256          ; 9            ; --           ; --           ; 2304   ; ./MIF/sprite_cross.mif   ;
 ; vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component|altsyncram_9qg1:auto_generated|ALTSYNCRAM ; AUTO       ; ROM              ; 4096         ; 9            ; --           ; --           ; 36864  ; ./MIF/tileset.mif        ;
-; vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated|ALTSYNCRAM                        ; AUTO       ; Simple Dual Port ; 76800        ; 9            ; 76800        ; 9            ; 691200 ; ./MIF/forest_bg.mif      ;
+; vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_oen1:auto_generated|ALTSYNCRAM                        ; AUTO       ; Simple Dual Port ; 76800        ; 9            ; 76800        ; 9            ; 691200 ; ./MIF/mushrooms_bg.mif   ;
 +------------------------------------------------------------------------------------------------------------------------+------------+------------------+--------------+--------------+--------------+--------------+--------+--------------------------+
 
 
@@ -672,7 +671,7 @@ Encoding Type:  One-Hot
 ; 3:1                ; 9 bits    ; 18 LEs        ; 18 LEs               ; 0 LEs                  ; No         ; |top|vga_display:v0|object:O1|obj_color[1]                                                                                  ;
 ; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |top|vga_display:v0|object:O1|draw_frame                                                                                    ;
 ; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |top|vga_display:v0|tile_render:t0|y_Q                                                                                      ;
-; 9:1                ; 9 bits    ; 54 LEs        ; 54 LEs               ; 0 LEs                  ; No         ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated|mux_8hb:mux3|l4_w8_n0_mux_dataout ;
+; 9:1                ; 9 bits    ; 54 LEs        ; 54 LEs               ; 0 LEs                  ; No         ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_oen1:auto_generated|mux_8hb:mux3|l4_w8_n0_mux_dataout ;
 ; 11:1               ; 9 bits    ; 63 LEs        ; 63 LEs               ; 0 LEs                  ; No         ; |top|vga_display:v0|comb                                                                                                    ;
 ; 9:1                ; 3 bits    ; 18 LEs        ; 12 LEs               ; 6 LEs                  ; No         ; |top|game_loop:gl|player_state                                                                                              ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------+
@@ -724,7 +723,7 @@ Encoding Type:  One-Hot
 
 
 +----------------------------------------------------------------------------------------------------------------------------------+
-; Source assignments for vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_12h1:auto_generated ;
+; Source assignments for vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_rch1:auto_generated ;
 +---------------------------------+--------------------+------+--------------------------------------------------------------------+
 ; Assignment                      ; Value              ; From ; To                                                                 ;
 +---------------------------------+--------------------+------+--------------------------------------------------------------------+
@@ -733,7 +732,7 @@ Encoding Type:  One-Hot
 
 
 +-------------------------------------------------------------------------------------------------------------+
-; Source assignments for vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated ;
+; Source assignments for vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_oen1:auto_generated ;
 +---------------------------------+--------------------+------+-----------------------------------------------+
 ; Assignment                      ; Value              ; From ; To                                            ;
 +---------------------------------+--------------------+------+-----------------------------------------------+
@@ -1223,91 +1222,91 @@ Note: In order to hide this table in the UI and the text report file, please set
 
 +-----------------------------------------------------------------------------------------+
 ; Parameter Settings for User Entity Instance: vga_display:v0|object:O1|background_mem:b0 ;
-+----------------+---------------------+--------------------------------------------------+
-; Parameter Name ; Value               ; Type                                             ;
-+----------------+---------------------+--------------------------------------------------+
-; n              ; 9                   ; Signed Integer                                   ;
-; Mn             ; 17                  ; Signed Integer                                   ;
-; INIT_FILE      ; ./MIF/forest_bg.mif ; String                                           ;
-+----------------+---------------------+--------------------------------------------------+
++----------------+------------------------+-----------------------------------------------+
+; Parameter Name ; Value                  ; Type                                          ;
++----------------+------------------------+-----------------------------------------------+
+; n              ; 9                      ; Signed Integer                                ;
+; Mn             ; 17                     ; Signed Integer                                ;
+; INIT_FILE      ; ./MIF/mushrooms_bg.mif ; String                                        ;
++----------------+------------------------+-----------------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
 +-------------------------------------------------------------------------------------------------------------------------+
 ; Parameter Settings for User Entity Instance: vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component ;
-+------------------------------------+----------------------+-------------------------------------------------------------+
-; Parameter Name                     ; Value                ; Type                                                        ;
-+------------------------------------+----------------------+-------------------------------------------------------------+
-; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                                                     ;
-; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                                                  ;
-; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                                                ;
-; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                                                ;
-; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE                                              ;
-; WIDTH_BYTEENA                      ; 1                    ; Untyped                                                     ;
-; OPERATION_MODE                     ; ROM                  ; Untyped                                                     ;
-; WIDTH_A                            ; 9                    ; Signed Integer                                              ;
-; WIDTHAD_A                          ; 17                   ; Signed Integer                                              ;
-; NUMWORDS_A                         ; 76800                ; Signed Integer                                              ;
-; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                                                     ;
-; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                                                     ;
-; OUTDATA_ACLR_A                     ; NONE                 ; Untyped                                                     ;
-; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                                                     ;
-; INDATA_ACLR_A                      ; NONE                 ; Untyped                                                     ;
-; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                                                     ;
-; WIDTH_B                            ; 1                    ; Untyped                                                     ;
-; WIDTHAD_B                          ; 1                    ; Untyped                                                     ;
-; NUMWORDS_B                         ; 1                    ; Untyped                                                     ;
-; INDATA_REG_B                       ; CLOCK1               ; Untyped                                                     ;
-; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                                                     ;
-; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                                                     ;
-; ADDRESS_REG_B                      ; CLOCK1               ; Untyped                                                     ;
-; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                                                     ;
-; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                                                     ;
-; INDATA_ACLR_B                      ; NONE                 ; Untyped                                                     ;
-; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                                                     ;
-; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                                                     ;
-; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                                                     ;
-; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                                                     ;
-; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                                                     ;
-; WIDTH_BYTEENA_A                    ; 1                    ; Signed Integer                                              ;
-; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                                                     ;
-; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                                                     ;
-; BYTE_SIZE                          ; 8                    ; Untyped                                                     ;
-; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE            ; Untyped                                                     ;
-; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ ; Untyped                                                     ;
-; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                                                     ;
-; INIT_FILE                          ; ./MIF/forest_bg.mif  ; Untyped                                                     ;
-; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                                                     ;
-; MAXIMUM_DEPTH                      ; 0                    ; Untyped                                                     ;
-; CLOCK_ENABLE_INPUT_A               ; BYPASS               ; Untyped                                                     ;
-; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                                                     ;
-; CLOCK_ENABLE_OUTPUT_A              ; BYPASS               ; Untyped                                                     ;
-; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                                                     ;
-; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                                                     ;
-; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                                                     ;
-; ENABLE_ECC                         ; FALSE                ; Untyped                                                     ;
-; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                                                     ;
-; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                                                     ;
-; DEVICE_FAMILY                      ; Cyclone V            ; Untyped                                                     ;
-; CBXI_PARAMETER                     ; altsyncram_12h1      ; Untyped                                                     ;
-+------------------------------------+----------------------+-------------------------------------------------------------+
++------------------------------------+------------------------+-----------------------------------------------------------+
+; Parameter Name                     ; Value                  ; Type                                                      ;
++------------------------------------+------------------------+-----------------------------------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                      ; Untyped                                                   ;
+; AUTO_CARRY_CHAINS                  ; ON                     ; AUTO_CARRY                                                ;
+; IGNORE_CARRY_BUFFERS               ; OFF                    ; IGNORE_CARRY                                              ;
+; AUTO_CASCADE_CHAINS                ; ON                     ; AUTO_CASCADE                                              ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                    ; IGNORE_CASCADE                                            ;
+; WIDTH_BYTEENA                      ; 1                      ; Untyped                                                   ;
+; OPERATION_MODE                     ; ROM                    ; Untyped                                                   ;
+; WIDTH_A                            ; 9                      ; Signed Integer                                            ;
+; WIDTHAD_A                          ; 17                     ; Signed Integer                                            ;
+; NUMWORDS_A                         ; 76800                  ; Signed Integer                                            ;
+; OUTDATA_REG_A                      ; UNREGISTERED           ; Untyped                                                   ;
+; ADDRESS_ACLR_A                     ; NONE                   ; Untyped                                                   ;
+; OUTDATA_ACLR_A                     ; NONE                   ; Untyped                                                   ;
+; WRCONTROL_ACLR_A                   ; NONE                   ; Untyped                                                   ;
+; INDATA_ACLR_A                      ; NONE                   ; Untyped                                                   ;
+; BYTEENA_ACLR_A                     ; NONE                   ; Untyped                                                   ;
+; WIDTH_B                            ; 1                      ; Untyped                                                   ;
+; WIDTHAD_B                          ; 1                      ; Untyped                                                   ;
+; NUMWORDS_B                         ; 1                      ; Untyped                                                   ;
+; INDATA_REG_B                       ; CLOCK1                 ; Untyped                                                   ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                 ; Untyped                                                   ;
+; RDCONTROL_REG_B                    ; CLOCK1                 ; Untyped                                                   ;
+; ADDRESS_REG_B                      ; CLOCK1                 ; Untyped                                                   ;
+; OUTDATA_REG_B                      ; UNREGISTERED           ; Untyped                                                   ;
+; BYTEENA_REG_B                      ; CLOCK1                 ; Untyped                                                   ;
+; INDATA_ACLR_B                      ; NONE                   ; Untyped                                                   ;
+; WRCONTROL_ACLR_B                   ; NONE                   ; Untyped                                                   ;
+; ADDRESS_ACLR_B                     ; NONE                   ; Untyped                                                   ;
+; OUTDATA_ACLR_B                     ; NONE                   ; Untyped                                                   ;
+; RDCONTROL_ACLR_B                   ; NONE                   ; Untyped                                                   ;
+; BYTEENA_ACLR_B                     ; NONE                   ; Untyped                                                   ;
+; WIDTH_BYTEENA_A                    ; 1                      ; Signed Integer                                            ;
+; WIDTH_BYTEENA_B                    ; 1                      ; Untyped                                                   ;
+; RAM_BLOCK_TYPE                     ; AUTO                   ; Untyped                                                   ;
+; BYTE_SIZE                          ; 8                      ; Untyped                                                   ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE              ; Untyped                                                   ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ   ; Untyped                                                   ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ   ; Untyped                                                   ;
+; INIT_FILE                          ; ./MIF/mushrooms_bg.mif ; Untyped                                                   ;
+; INIT_FILE_LAYOUT                   ; PORT_A                 ; Untyped                                                   ;
+; MAXIMUM_DEPTH                      ; 0                      ; Untyped                                                   ;
+; CLOCK_ENABLE_INPUT_A               ; BYPASS                 ; Untyped                                                   ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL                 ; Untyped                                                   ;
+; CLOCK_ENABLE_OUTPUT_A              ; BYPASS                 ; Untyped                                                   ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL                 ; Untyped                                                   ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN        ; Untyped                                                   ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN        ; Untyped                                                   ;
+; ENABLE_ECC                         ; FALSE                  ; Untyped                                                   ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                  ; Untyped                                                   ;
+; WIDTH_ECCSTATUS                    ; 3                      ; Untyped                                                   ;
+; DEVICE_FAMILY                      ; Cyclone V              ; Untyped                                                   ;
+; CBXI_PARAMETER                     ; altsyncram_rch1        ; Untyped                                                   ;
++------------------------------------+------------------------+-----------------------------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
 +-----------------------------------------------------------------------------+
 ; Parameter Settings for User Entity Instance: vga_display:v0|vga_adapter:VGA ;
-+------------------+---------------------+------------------------------------+
-; Parameter Name   ; Value               ; Type                               ;
-+------------------+---------------------+------------------------------------+
-; RESOLUTION       ; 320x240             ; String                             ;
-; COLOR_DEPTH      ; 9                   ; Signed Integer                     ;
-; nX               ; 9                   ; Signed Integer                     ;
-; nY               ; 8                   ; Signed Integer                     ;
-; Mn               ; 17                  ; Signed Integer                     ;
-; COLS             ; 320                 ; Signed Integer                     ;
-; ROWS             ; 240                 ; Signed Integer                     ;
-; BACKGROUND_IMAGE ; ./MIF/forest_bg.mif ; String                             ;
-+------------------+---------------------+------------------------------------+
++------------------+------------------------+---------------------------------+
+; Parameter Name   ; Value                  ; Type                            ;
++------------------+------------------------+---------------------------------+
+; RESOLUTION       ; 320x240                ; String                          ;
+; COLOR_DEPTH      ; 9                      ; Signed Integer                  ;
+; nX               ; 9                      ; Signed Integer                  ;
+; nY               ; 8                      ; Signed Integer                  ;
+; Mn               ; 17                     ; Signed Integer                  ;
+; COLS             ; 320                    ; Signed Integer                  ;
+; ROWS             ; 240                    ; Signed Integer                  ;
+; BACKGROUND_IMAGE ; ./MIF/mushrooms_bg.mif ; String                          ;
++------------------+------------------------+---------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
@@ -1325,62 +1324,62 @@ Note: In order to hide this table in the UI and the text report file, please set
 
 +----------------------------------------------------------------------------------------------------+
 ; Parameter Settings for User Entity Instance: vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory ;
-+------------------------------------+----------------------+----------------------------------------+
-; Parameter Name                     ; Value                ; Type                                   ;
-+------------------------------------+----------------------+----------------------------------------+
-; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                                ;
-; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                             ;
-; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                           ;
-; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                           ;
-; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE                         ;
-; WIDTH_BYTEENA                      ; 1                    ; Untyped                                ;
-; OPERATION_MODE                     ; DUAL_PORT            ; Untyped                                ;
-; WIDTH_A                            ; 9                    ; Signed Integer                         ;
-; WIDTHAD_A                          ; 17                   ; Signed Integer                         ;
-; NUMWORDS_A                         ; 76800                ; Signed Integer                         ;
-; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                                ;
-; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                                ;
-; OUTDATA_ACLR_A                     ; NONE                 ; Untyped                                ;
-; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                                ;
-; INDATA_ACLR_A                      ; NONE                 ; Untyped                                ;
-; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                                ;
-; WIDTH_B                            ; 9                    ; Signed Integer                         ;
-; WIDTHAD_B                          ; 17                   ; Signed Integer                         ;
-; NUMWORDS_B                         ; 76800                ; Signed Integer                         ;
-; INDATA_REG_B                       ; CLOCK1               ; Untyped                                ;
-; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                                ;
-; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                                ;
-; ADDRESS_REG_B                      ; CLOCK1               ; Untyped                                ;
-; OUTDATA_REG_B                      ; CLOCK1               ; Untyped                                ;
-; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                                ;
-; INDATA_ACLR_B                      ; NONE                 ; Untyped                                ;
-; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                                ;
-; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                                ;
-; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                                ;
-; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                                ;
-; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                                ;
-; WIDTH_BYTEENA_A                    ; 1                    ; Untyped                                ;
-; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                                ;
-; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                                ;
-; BYTE_SIZE                          ; 8                    ; Untyped                                ;
-; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE            ; Untyped                                ;
-; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ ; Untyped                                ;
-; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                                ;
-; INIT_FILE                          ; ./MIF/forest_bg.mif  ; Untyped                                ;
-; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                                ;
-; MAXIMUM_DEPTH                      ; 0                    ; Untyped                                ;
-; CLOCK_ENABLE_INPUT_A               ; BYPASS               ; Untyped                                ;
-; CLOCK_ENABLE_INPUT_B               ; BYPASS               ; Untyped                                ;
-; CLOCK_ENABLE_OUTPUT_A              ; NORMAL               ; Untyped                                ;
-; CLOCK_ENABLE_OUTPUT_B              ; BYPASS               ; Untyped                                ;
-; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                                ;
-; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                                ;
-; ENABLE_ECC                         ; FALSE                ; Untyped                                ;
-; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                                ;
-; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                                ;
-; DEVICE_FAMILY                      ; Cyclone V            ; Untyped                                ;
-; CBXI_PARAMETER                     ; altsyncram_u3n1      ; Untyped                                ;
-+------------------------------------+----------------------+----------------------------------------+
++------------------------------------+------------------------+--------------------------------------+
+; Parameter Name                     ; Value                  ; Type                                 ;
++------------------------------------+------------------------+--------------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                      ; Untyped                              ;
+; AUTO_CARRY_CHAINS                  ; ON                     ; AUTO_CARRY                           ;
+; IGNORE_CARRY_BUFFERS               ; OFF                    ; IGNORE_CARRY                         ;
+; AUTO_CASCADE_CHAINS                ; ON                     ; AUTO_CASCADE                         ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                    ; IGNORE_CASCADE                       ;
+; WIDTH_BYTEENA                      ; 1                      ; Untyped                              ;
+; OPERATION_MODE                     ; DUAL_PORT              ; Untyped                              ;
+; WIDTH_A                            ; 9                      ; Signed Integer                       ;
+; WIDTHAD_A                          ; 17                     ; Signed Integer                       ;
+; NUMWORDS_A                         ; 76800                  ; Signed Integer                       ;
+; OUTDATA_REG_A                      ; UNREGISTERED           ; Untyped                              ;
+; ADDRESS_ACLR_A                     ; NONE                   ; Untyped                              ;
+; OUTDATA_ACLR_A                     ; NONE                   ; Untyped                              ;
+; WRCONTROL_ACLR_A                   ; NONE                   ; Untyped                              ;
+; INDATA_ACLR_A                      ; NONE                   ; Untyped                              ;
+; BYTEENA_ACLR_A                     ; NONE                   ; Untyped                              ;
+; WIDTH_B                            ; 9                      ; Signed Integer                       ;
+; WIDTHAD_B                          ; 17                     ; Signed Integer                       ;
+; NUMWORDS_B                         ; 76800                  ; Signed Integer                       ;
+; INDATA_REG_B                       ; CLOCK1                 ; Untyped                              ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                 ; Untyped                              ;
+; RDCONTROL_REG_B                    ; CLOCK1                 ; Untyped                              ;
+; ADDRESS_REG_B                      ; CLOCK1                 ; Untyped                              ;
+; OUTDATA_REG_B                      ; CLOCK1                 ; Untyped                              ;
+; BYTEENA_REG_B                      ; CLOCK1                 ; Untyped                              ;
+; INDATA_ACLR_B                      ; NONE                   ; Untyped                              ;
+; WRCONTROL_ACLR_B                   ; NONE                   ; Untyped                              ;
+; ADDRESS_ACLR_B                     ; NONE                   ; Untyped                              ;
+; OUTDATA_ACLR_B                     ; NONE                   ; Untyped                              ;
+; RDCONTROL_ACLR_B                   ; NONE                   ; Untyped                              ;
+; BYTEENA_ACLR_B                     ; NONE                   ; Untyped                              ;
+; WIDTH_BYTEENA_A                    ; 1                      ; Untyped                              ;
+; WIDTH_BYTEENA_B                    ; 1                      ; Untyped                              ;
+; RAM_BLOCK_TYPE                     ; AUTO                   ; Untyped                              ;
+; BYTE_SIZE                          ; 8                      ; Untyped                              ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE              ; Untyped                              ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ   ; Untyped                              ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ   ; Untyped                              ;
+; INIT_FILE                          ; ./MIF/mushrooms_bg.mif ; Untyped                              ;
+; INIT_FILE_LAYOUT                   ; PORT_A                 ; Untyped                              ;
+; MAXIMUM_DEPTH                      ; 0                      ; Untyped                              ;
+; CLOCK_ENABLE_INPUT_A               ; BYPASS                 ; Untyped                              ;
+; CLOCK_ENABLE_INPUT_B               ; BYPASS                 ; Untyped                              ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL                 ; Untyped                              ;
+; CLOCK_ENABLE_OUTPUT_B              ; BYPASS                 ; Untyped                              ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN        ; Untyped                              ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN        ; Untyped                              ;
+; ENABLE_ECC                         ; FALSE                  ; Untyped                              ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                  ; Untyped                              ;
+; WIDTH_ECCSTATUS                    ; 3                      ; Untyped                              ;
+; DEVICE_FAMILY                      ; Cyclone V              ; Untyped                              ;
+; CBXI_PARAMETER                     ; altsyncram_oen1        ; Untyped                              ;
++------------------------------------+------------------------+--------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
@@ -2078,7 +2077,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
-    Info: Processing started: Thu Dec  3 18:40:18 2026
+    Info: Processing started: Thu Dec  3 21:03:00 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off visual_display -c visual_display
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 6 of the 6 processors detected
@@ -2115,10 +2114,10 @@ Info (12021): Found 1 design units, including 1 entities, in source file object_
     Info (12023): Found entity 1: object_mem File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 1
 Info (12021): Found 5 design units, including 5 entities, in source file vga_display.v
     Info (12023): Found entity 1: vga_display File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 6
-    Info (12023): Found entity 2: sync File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 103
-    Info (12023): Found entity 3: regn File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 122
-    Info (12023): Found entity 4: counter_ud File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 138
-    Info (12023): Found entity 5: object File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 158
+    Info (12023): Found entity 2: sync File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 104
+    Info (12023): Found entity 3: regn File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 123
+    Info (12023): Found entity 4: counter_ud File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 139
+    Info (12023): Found entity 5: object File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 159
 Info (12021): Found 1 design units, including 1 entities, in source file tile_map.v
     Info (12023): Found entity 1: tile_map File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tile_map.v Line: 7
 Info (12021): Found 1 design units, including 1 entities, in source file tileset_mem.v
@@ -2168,7 +2167,7 @@ Info (12128): Elaborating entity "altsyncram_eba2" for hierarchy "tile_map:t0|ro
 Info (12128): Elaborating entity "vga_display" for hierarchy "vga_display:v0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 84
 Info (12128): Elaborating entity "sync" for hierarchy "vga_display:v0|sync:draw_button" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 40
 Info (12128): Elaborating entity "tile_render" for hierarchy "vga_display:v0|tile_render:t0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 54
-Info (12128): Elaborating entity "tileset_mem" for hierarchy "vga_display:v0|tile_render:t0|tileset_mem:m0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tile_render.v Line: 57
+Info (12128): Elaborating entity "tileset_mem" for hierarchy "vga_display:v0|tile_render:t0|tileset_mem:m0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tile_render.v Line: 49
 Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tileset_mem.v Line: 35
 Info (12130): Elaborated megafunction instantiation "vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tileset_mem.v Line: 35
 Info (12133): Instantiated megafunction "vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tileset_mem.v Line: 35
@@ -2190,16 +2189,16 @@ Warning (12125): Using design file db/altsyncram_9qg1.tdf, which is not specifie
     Info (12023): Found entity 1: altsyncram_9qg1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_9qg1.tdf Line: 28
 Info (12128): Elaborating entity "altsyncram_9qg1" for hierarchy "vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component|altsyncram_9qg1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
 Info (12128): Elaborating entity "object" for hierarchy "vga_display:v0|object:O1" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 73
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(191): object "X_initial" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 191
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(191): object "Y_initial" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 191
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(197): object "obj_x_load" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 197
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(197): object "obj_y_load" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 197
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(197): object "obj_x_enable" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 197
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(197): object "obj_y_enable" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 197
-Warning (10230): Verilog HDL assignment warning at vga_display.v(205): truncated value with size 32 to match size of target (9) File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 205
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(192): object "X_initial" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 192
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(192): object "Y_initial" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 192
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(198): object "obj_x_load" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 198
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(198): object "obj_y_load" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 198
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(198): object "obj_x_enable" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 198
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(198): object "obj_y_enable" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 198
 Warning (10230): Verilog HDL assignment warning at vga_display.v(206): truncated value with size 32 to match size of target (9) File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 206
-Info (12128): Elaborating entity "counter_ud" for hierarchy "vga_display:v0|object:O1|counter_ud:U3" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 236
-Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Default" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 373
+Warning (10230): Verilog HDL assignment warning at vga_display.v(207): truncated value with size 32 to match size of target (9) File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 207
+Info (12128): Elaborating entity "counter_ud" for hierarchy "vga_display:v0|object:O1|counter_ud:U3" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 237
+Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Default" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 374
 Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
 Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
 Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
@@ -2220,7 +2219,7 @@ Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Def
 Warning (12125): Using design file db/altsyncram_9eh1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
     Info (12023): Found entity 1: altsyncram_9eh1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_9eh1.tdf Line: 28
 Info (12128): Elaborating entity "altsyncram_9eh1" for hierarchy "vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component|altsyncram_9eh1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
-Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Walk" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 379
+Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Walk" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 380
 Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
 Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
 Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
@@ -2241,7 +2240,7 @@ Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Wal
 Warning (12125): Using design file db/altsyncram_e8h1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
     Info (12023): Found entity 1: altsyncram_e8h1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_e8h1.tdf Line: 28
 Info (12128): Elaborating entity "altsyncram_e8h1" for hierarchy "vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component|altsyncram_e8h1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
-Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Jump" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 385
+Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Jump" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 386
 Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
 Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
 Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
@@ -2262,16 +2261,16 @@ Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Jum
 Warning (12125): Using design file db/altsyncram_05h1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
     Info (12023): Found entity 1: altsyncram_05h1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_05h1.tdf Line: 28
 Info (12128): Elaborating entity "altsyncram_05h1" for hierarchy "vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component|altsyncram_05h1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
-Info (12128): Elaborating entity "regn" for hierarchy "vga_display:v0|object:O1|regn:U7" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 427
-Info (12128): Elaborating entity "regn" for hierarchy "vga_display:v0|object:O1|regn:U9" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 434
-Info (12128): Elaborating entity "background_mem" for hierarchy "vga_display:v0|object:O1|background_mem:b0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 472
+Info (12128): Elaborating entity "regn" for hierarchy "vga_display:v0|object:O1|regn:U7" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 428
+Info (12128): Elaborating entity "regn" for hierarchy "vga_display:v0|object:O1|regn:U9" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 435
+Info (12128): Elaborating entity "background_mem" for hierarchy "vga_display:v0|object:O1|background_mem:b0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 473
 Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/background_mem.v Line: 35
 Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/background_mem.v Line: 35
 Info (12133): Instantiated megafunction "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/background_mem.v Line: 35
     Info (12134): Parameter "address_aclr_a" = "NONE"
     Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
     Info (12134): Parameter "clock_enable_output_a" = "BYPASS"
-    Info (12134): Parameter "init_file" = "./MIF/forest_bg.mif"
+    Info (12134): Parameter "init_file" = "./MIF/mushrooms_bg.mif"
     Info (12134): Parameter "intended_device_family" = "Cyclone V"
     Info (12134): Parameter "lpm_hint" = "ENABLE_RUNTIME_MOD=NO"
     Info (12134): Parameter "lpm_type" = "altsyncram"
@@ -2282,17 +2281,15 @@ Info (12133): Instantiated megafunction "vga_display:v0|object:O1|background_mem
     Info (12134): Parameter "widthad_a" = "17"
     Info (12134): Parameter "width_a" = "9"
     Info (12134): Parameter "width_byteena_a" = "1"
-Warning (12125): Using design file db/altsyncram_12h1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
-    Info (12023): Found entity 1: altsyncram_12h1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_12h1.tdf Line: 32
-Info (12128): Elaborating entity "altsyncram_12h1" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_12h1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
-Warning (113028): 4800 out of 76800 addresses are uninitialized. The Quartus Prime software will initialize them to "0". There are 1 warnings found, and 1 warnings are reported. File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/MIF/forest_bg.mif Line: 1
-    Warning (113027): Addresses ranging from 0 to 4799 are not initialized File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/MIF/forest_bg.mif Line: 1
+Warning (12125): Using design file db/altsyncram_rch1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: altsyncram_rch1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_rch1.tdf Line: 32
+Info (12128): Elaborating entity "altsyncram_rch1" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_rch1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
 Warning (12125): Using design file db/decode_g2a.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
     Info (12023): Found entity 1: decode_g2a File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/decode_g2a.tdf Line: 23
-Info (12128): Elaborating entity "decode_g2a" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_12h1:auto_generated|decode_g2a:rden_decode" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_12h1.tdf Line: 40
+Info (12128): Elaborating entity "decode_g2a" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_rch1:auto_generated|decode_g2a:rden_decode" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_rch1.tdf Line: 40
 Warning (12125): Using design file db/mux_8hb.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
     Info (12023): Found entity 1: mux_8hb File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/mux_8hb.tdf Line: 23
-Info (12128): Elaborating entity "mux_8hb" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_12h1:auto_generated|mux_8hb:mux2" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_12h1.tdf Line: 41
+Info (12128): Elaborating entity "mux_8hb" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_rch1:auto_generated|mux_8hb:mux2" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_rch1.tdf Line: 41
 Info (12128): Elaborating entity "vga_adapter" for hierarchy "vga_display:v0|vga_adapter:VGA" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 92
 Info (12128): Elaborating entity "vga_address_translator" for hierarchy "vga_display:v0|vga_adapter:VGA|vga_address_translator:user_input_translator" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_adapter.v Line: 129
 Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_adapter.v Line: 152
@@ -2312,13 +2309,13 @@ Info (12133): Instantiated megafunction "vga_display:v0|vga_adapter:VGA|altsyncr
     Info (12134): Parameter "clock_enable_input_b" = "BYPASS"
     Info (12134): Parameter "clock_enable_output_b" = "BYPASS"
     Info (12134): Parameter "power_up_uninitialized" = "FALSE"
-    Info (12134): Parameter "init_file" = "./MIF/forest_bg.mif"
-Warning (12125): Using design file db/altsyncram_u3n1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
-    Info (12023): Found entity 1: altsyncram_u3n1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_u3n1.tdf Line: 34
-Info (12128): Elaborating entity "altsyncram_u3n1" for hierarchy "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
+    Info (12134): Parameter "init_file" = "./MIF/mushrooms_bg.mif"
+Warning (12125): Using design file db/altsyncram_oen1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: altsyncram_oen1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_oen1.tdf Line: 34
+Info (12128): Elaborating entity "altsyncram_oen1" for hierarchy "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_oen1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
 Warning (12125): Using design file db/decode_nma.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
     Info (12023): Found entity 1: decode_nma File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/decode_nma.tdf Line: 23
-Info (12128): Elaborating entity "decode_nma" for hierarchy "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated|decode_nma:decode2" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_u3n1.tdf Line: 47
+Info (12128): Elaborating entity "decode_nma" for hierarchy "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_oen1:auto_generated|decode_nma:decode2" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_oen1.tdf Line: 47
 Info (12128): Elaborating entity "vga_pll" for hierarchy "vga_display:v0|vga_adapter:VGA|vga_pll:mypll" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_adapter.v Line: 174
 Info (12128): Elaborating entity "altpll" for hierarchy "vga_display:v0|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_pll.v Line: 53
 Info (12130): Elaborated megafunction instantiation "vga_display:v0|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_pll.v Line: 53
@@ -2952,11 +2949,11 @@ Info (21057): Implemented 1029 device resources after synthesis - the final reso
     Info (21061): Implemented 710 logic cells
     Info (21064): Implemented 220 RAM segments
     Info (21065): Implemented 1 PLLs
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 622 warnings
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 620 warnings
     Info: Peak virtual memory: 4947 megabytes
-    Info: Processing ended: Thu Dec  3 18:41:07 2026
-    Info: Elapsed time: 00:00:49
-    Info: Total CPU time (on all processors): 00:00:22
+    Info: Processing ended: Thu Dec  3 21:03:52 2026
+    Info: Elapsed time: 00:00:52
+    Info: Total CPU time (on all processors): 00:00:24
 
 
 +------------------------------------------+

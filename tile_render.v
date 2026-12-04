@@ -30,15 +30,7 @@ module tile_render (Clock, Resetn, pixel_x, pixel_y, pixel_color, pixel_write, d
 	 
 	assign tile_map_address = map_address;
 	assign tile_id = tile_map_id;
-	
-	// read ID from tile map
-	/*
-	tile_map t0 (
-        .Clock(Clock),
-        .render_address(map_address),
-        .render_tile_id(tile_id)
-    );
-	 */
+
 	
 	// find pixel inside tile map 
 	wire [11:0] tileset_address;

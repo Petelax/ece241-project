@@ -48,8 +48,8 @@ module top (
         .player_x(player_x),
         .player_y(player_y),
         .clk_en(frame_tick),
-		.moving(moving),
-		.in_air(in_air)
+		  .moving(moving),
+		  .in_air(in_air)
     );
 	 
     wire [8:0] tile_map_render_address, tile_map_logic_address;
