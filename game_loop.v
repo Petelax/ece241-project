@@ -119,7 +119,7 @@ module game_loop (
                 DASHING: begin
                     if (counter == 0) begin
                         player_state <= FALLING;
-                        vy <= vy + GRAVITY;
+                        vy <= (vy >>> 1);
                     end
                     else begin
                         counter <= counter - 1'b1;
