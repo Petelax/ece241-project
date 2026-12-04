@@ -41,6 +41,9 @@ module top (
     wire [31:0] player_x, player_y;
     wire vblank, frame_tick;
 	wire moving, in_air;
+	 
+    wire [8:0] tile_map_render_address, tile_map_logic_address;
+    wire [3:0] tile_map_render_id, tile_map_logic_id;
 
     game_loop gl (
         .CLOCK_50(CLOCK_50),
@@ -48,12 +51,11 @@ module top (
         .player_x(player_x),
         .player_y(player_y),
         .clk_en(frame_tick),
-		  .moving(moving),
-		  .in_air(in_air)
+        .moving(moving),
+        .in_air(in_air),
+        .tile_address(tile_map_logic_address),
+        .tile_id(tile_map_logic_id)
     );
-	 
-    wire [8:0] tile_map_render_address, tile_map_logic_address;
-    wire [3:0] tile_map_render_id, tile_map_logic_id;
 	 
     tile_map t0 (
         .Clock(CLOCK_50),

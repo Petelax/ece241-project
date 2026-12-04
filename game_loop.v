@@ -6,17 +6,23 @@ module game_loop (
     player_x,
     player_y,
     clk_en,
-	
-	moving,
-	in_air
+
+    moving,
+    in_air,
+
+    tile_address,
+    tile_id
 );
     input CLOCK_50;
     input [7:0] keyboard;
     output reg [31:0] player_x, player_y;
     input clk_en;
-	
+
     output wire moving, in_air;
-	
+
+    output [8:0] tile_address;
+    input [3:0] tile_id;
+
     assign moving = (vx != 32'sd0);
     assign in_air = (player_state == JUMPING) || (player_state == FALLING);
 
@@ -26,14 +32,12 @@ module game_loop (
 
     reg [7:0] last_keyboard;
 
-    localparam signed [31:0] WALK_SPEED = 	32'b0000_0000_0000_0001_0100_0000_0000_0000;
-	localparam signed [31:0] GRAVITY 	= 	32'b0000_0000_0000_0000_0100_0000_0000_0000;
-    localparam signed [31:0] JUMP_SPEED = 	32'b0000_0000_0000_0010_0010_0000_0000_0000;
-    localparam signed [31:0] DASH_SPEED = 	32'b0000_0000_0000_0100_0000_0000_0000_0000;
+    localparam signed [31:0] WALK_SPEED =   32'b0000_0000_0000_0001_0100_0000_0000_0000;
+    localparam signed [31:0] GRAVITY    =   32'b0000_0000_0000_0000_0100_0000_0000_0000;
+    localparam signed [31:0] JUMP_SPEED =   32'b0000_0000_0000_0010_0010_0000_0000_0000;
+    localparam signed [31:0] MAX_FALL_SPEED =   32'b0000_0000_0000_1000_0000_0000_0000_0000;
+    localparam signed [31:0] DASH_SPEED =   32'b0000_0000_0000_0100_0000_0000_0000_0000;
     localparam signed [31:0] DASH_SPEED_DIAG =  32'b0000_0000_0000_0010_1101_0100_0001_0100;
-
-    localparam signed [31:0] MAX_X = 32'sd304 <<< 16;
-    localparam signed [31:0] MAX_Y = 32'sd224 <<< 16;
 
     localparam [3:0] JUMP_FRAMES = 4'd12;
     localparam [3:0] DASH_FRAMES = 4'd12;
@@ -64,136 +68,240 @@ module game_loop (
     assign down = keyboard[3] && !keyboard[2];
 
     // frame_clock frameClock (.CLOCK_50(CLOCK_50), .reset(keyboard[7]), .tick(clk_en));
+    
+    localparam WAIT_FRAME = 2'd0;
+    localparam START_COLLISION = 2'd1;
+    localparam WAIT_COLLISION = 2'd2;
 
-    always @ (posedge CLOCK_50) begin
+    reg [1:0] game_state;
+    wire collision_start, collision_done;
 
-        if (keyboard[7]) begin
-            x <= (32'd160 << 16);
-			y <= 32'b0;
-            vx <= 0;
-            vy <= 0;
-            last_x_direction <= 1'b1;
-            last_keyboard <= keyboard;
-            player_state <= FALLING;
-            counter <= 0;
-			player_x <= (32'd160 << 16);
-			player_y <= 32'b0;
-            dashes_left <= MAX_DASHES;
-        end
-		else if (clk_en) begin
-            if (left)
-                last_x_direction <= 1'b0;
-            else if (right)
-                last_x_direction <= 1'b1;
+    assign collision_start = (game_state == START_COLLISION);
 
-            last_keyboard <= keyboard;
+    wire signed [31:0] resolved_x, resolved_y;
+    wire hit_left, hit_right, hit_up, hit_down;
+    wire grounded, dying;
 
-            if (player_state != DASHING) begin
-                if (left)
-                    vx <= -WALK_SPEED;
-                else if (right)
-                    vx <= WALK_SPEED;
-                else
-                    vx <= 0;
-            end
+    collision collision_handler (
+        .CLOCK_50(CLOCK_50),
+        .reset(keyboard[7]),
+        .start(collision_start),
 
-            case (player_state)
-                GROUNDED: begin
-                    vy <= 0;
-                    dashes_left <= MAX_DASHES;
+        .x(x),
+        .y(y),
+        .vx(vx),
+        .vy(vy),
 
-                    if (keyboard[4] && !last_keyboard[4]) begin
-                        player_state <= JUMPING;
-                        vy <= -JUMP_SPEED;
-                        counter <= JUMP_FRAMES - 1'b1;
-                    end
-                end
+        .resolved_x(resolved_x),
+        .resolved_y(resolved_y),
 
-                JUMPING: begin
-                    if (!keyboard[4] || counter == 0) begin
-                        player_state <= FALLING;
-                        vy <= vy + GRAVITY;
-                    end
-                    else begin
-                        vy <= -JUMP_SPEED;
-                        counter <= counter - 1'b1;
-                    end
-                end
+        .hit_left(hit_left),
+        .hit_right(hit_right),
+        .hit_up(hit_up),
+        .hit_down(hit_down),
 
-                FALLING: begin
-                    vy <= vy + GRAVITY;
-                end
+        .grounded(grounded),
+        .dying(dying),
 
-                DASHING: begin
-                    if (counter == 0) begin
-                        player_state <= FALLING;
-                        vy <= (vy >>> 1);
-                    end
-                    else begin
-                        counter <= counter - 1'b1;
-                    end
-                    
-                end
+        .tile_address(tile_address),
+        .tile_id(tile_id),
 
-                default: begin
-                    player_state <= FALLING;
-                end
-            endcase
+        .done(collision_done)
+    );
 
-            if (player_state != DASHING 
-                && (keyboard[5] && !last_keyboard[5]) 
-                && dashes_left != 0) 
-            begin
-                player_state <= DASHING;
-                counter <= DASH_FRAMES - 1'b1;
-                dashes_left <= dashes_left - 1'b1;
+always @(posedge CLOCK_50) begin
+    if (keyboard[7]) begin
+        x <= 32'd160 << 16;
+        y <= 0;
+        vx <= 0;
+        vy <= 0;
 
-                if ((left || right) && (up || down)) begin
-                    vx <= left ? -DASH_SPEED_DIAG : DASH_SPEED_DIAG;
-                    vy <= up ? -DASH_SPEED_DIAG : DASH_SPEED_DIAG;
-                end
-                else if (left || right) begin
-                    vx <= left ? -DASH_SPEED : DASH_SPEED;
-                    vy <= 32'b0;
-                end
-                else if (up || down) begin
-                    vx <= 32'b0;
-                    vy <= up ? -DASH_SPEED : DASH_SPEED;
-                end
-                else begin
-                    vx <= last_x_direction ? DASH_SPEED : -DASH_SPEED;
-                    vy <= 32'b0;
-                end
+        last_x_direction <= 1'b1;
+        last_keyboard <= keyboard;
 
-            end
+        player_state <= FALLING;
+        game_state <= WAIT_FRAME;
 
+        counter <= 0;
+        dashes_left <= MAX_DASHES;
 
-			if (x+vx < 0)
-				x <= 0;
-			else if (x+vx > MAX_X)
-				x <= MAX_X;
-			else
-				x <= x + vx;
-
-            if (y+vy >= MAX_Y && vy > 0) begin
-                y <= MAX_Y;
-                vy <= 0;
-                player_state <= GROUNDED;
-                dashes_left <= MAX_DASHES;
-            end
-            else if (y + vy < 0) begin
-                y <= 0;
-                vy <= 0;
-                player_state <= FALLING;
-            end
-            else
-                y <= y + vy;
-			
-			player_x <= x;
-			player_y <= y;
-		end
-        
+        player_x <= 32'd160 << 16;
+        player_y <= 0;
     end
+    else begin
+        case (game_state)
+
+            WAIT_FRAME: begin
+                if (clk_en) begin
+
+                    if (left)
+                        last_x_direction <= 1'b0;
+                    else if (right)
+                        last_x_direction <= 1'b1;
+
+                    last_keyboard <= keyboard;
+
+                    if (player_state != DASHING) begin
+                        if (left)
+                            vx <= -WALK_SPEED;
+                        else if (right)
+                            vx <= WALK_SPEED;
+                        else
+                            vx <= 0;
+                    end
+
+                    case (player_state)
+                        GROUNDED: begin
+                            vy <= 0;
+                            dashes_left <= MAX_DASHES;
+
+                            if (keyboard[4] && !last_keyboard[4]) begin
+                                player_state <= JUMPING;
+                                vy <= -JUMP_SPEED;
+                                counter <= JUMP_FRAMES - 1'b1;
+                            end
+                        end
+
+                        JUMPING: begin
+                            if (!keyboard[4] || counter == 0) begin
+                                player_state <= FALLING;
+                                vy <= vy + GRAVITY;
+                            end
+                            else begin
+                                vy <= -JUMP_SPEED;
+                                counter <= counter - 1'b1;
+                            end
+                        end
+
+                        FALLING: begin
+                            if (vy + GRAVITY > MAX_FALL_SPEED)
+                                vy <= MAX_FALL_SPEED;
+                            else
+                                vy <= vy + GRAVITY;
+                        end
+
+                        DASHING: begin
+                            if (counter == 0) begin
+                                player_state <= FALLING;
+                                vy <= vy >>> 1;
+
+                                if (left)
+                                    vx <= -WALK_SPEED;
+                                else if (right)
+                                    vx <= WALK_SPEED;
+                                else
+                                    vx <= 0;
+                            end
+                            else begin
+                                counter <= counter - 1'b1;
+                            end
+                        end
+
+                        default:
+                            player_state <= FALLING;
+                    endcase
+
+                    // Dash initiation
+                    if (player_state != DASHING &&
+                        keyboard[5] && !last_keyboard[5] &&
+                        dashes_left != 0) begin
+
+                        player_state <= DASHING;
+                        counter <= DASH_FRAMES - 1'b1;
+                        dashes_left <= dashes_left - 1'b1;
+
+                        if ((left || right) && (up || down)) begin
+                            vx <= left ? -DASH_SPEED_DIAG
+                                       : DASH_SPEED_DIAG;
+
+                            vy <= up ? -DASH_SPEED_DIAG
+                                     : DASH_SPEED_DIAG;
+                        end
+                        else if (left || right) begin
+                            vx <= left ? -DASH_SPEED : DASH_SPEED;
+                            vy <= 0;
+                        end
+                        else if (up || down) begin
+                            vx <= 0;
+                            vy <= up ? -DASH_SPEED : DASH_SPEED;
+                        end
+                        else begin
+                            vx <= last_x_direction ?
+                                  DASH_SPEED : -DASH_SPEED;
+                            vy <= 0;
+                        end
+                    end
+
+                    game_state <= START_COLLISION;
+                end
+            end
+
+            START_COLLISION: begin
+                game_state <= WAIT_COLLISION;
+            end
+
+            WAIT_COLLISION: begin
+                if (collision_done) begin
+
+                    if (dying) begin
+                        // Respawn
+                        x <= 32'd160 << 16;
+                        y <= 0;
+                        vx <= 0;
+                        vy <= 0;
+
+                        player_x <= 32'd160 << 16;
+                        player_y <= 0;
+
+                        player_state <= FALLING;
+                        dashes_left <= MAX_DASHES;
+                        counter <= 0;
+                    end
+                    else begin
+                        // Commit resolved position
+                        x <= resolved_x;
+                        y <= resolved_y;
+
+                        player_x <= resolved_x;
+                        player_y <= resolved_y;
+
+                        // Horizontal collision
+                        if (hit_left || hit_right)
+                            vx <= 0;
+
+                        // Ceiling collision
+                        if (hit_up) begin
+                            vy <= 0;
+                            player_state <= FALLING;
+                        end
+
+                        // Landing
+                        if (hit_down) begin
+                            vy <= 0;
+                            player_state <= GROUNDED;
+                            dashes_left <= MAX_DASHES;
+                        end
+                        else if (player_state != DASHING) begin
+                            if (grounded && vy >= 0) begin
+                                player_state <= GROUNDED;
+                                vy <= 0;
+                                dashes_left <= MAX_DASHES;
+                            end
+                            else if (player_state == GROUNDED)
+                                player_state <= FALLING;
+                        end
+                    end
+
+                    game_state <= WAIT_FRAME;
+                end
+            end
+
+            default:
+                game_state <= WAIT_FRAME;
+
+        endcase
+    end
+end
 
 endmodule
 
@@ -206,7 +314,7 @@ module frame_clock (
     output reg tick;
 
     //localparam [19:0] CLOCKS_PER_TICK = 20'd833333;
-	 localparam [19:0] CLOCKS_PER_TICK = 20'd100;
+    localparam [19:0] CLOCKS_PER_TICK = 20'd100;
 
     reg [19:0] counter;
 
