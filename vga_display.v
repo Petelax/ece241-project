@@ -3,7 +3,7 @@
 // 320 x 240 display, 9-bit RGB colour.
 // KEY[0]: reset. KEY[1]: draw sprite at its starting position.
 // no keyboard yet
-module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK, tile_map_address, tile_map_id, player_x, player_y, vblank, moving, in_air);
+module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK, tile_map_address, tile_map_id, player_x, player_y, vblank, moving, in_air, dashing);
 					
 	input wire CLOCK_50;
 	input wire [3:0] KEY;
@@ -20,7 +20,7 @@ module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLAN
 
     // PLAYER
     input wire [8:0] player_x, player_y;
-	input wire moving, in_air;
+	input wire moving, in_air, dashing;
 
     output wire vblank;
 	
@@ -69,7 +69,8 @@ module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLAN
         .player_x(player_x),
         .player_y(player_y),
 		.moving(moving), 
-		.in_air(in_air)
+		.in_air(in_air), 
+		.dashing(dashing)
     );
 		
 	// connect to VGA controller
@@ -156,7 +157,7 @@ module counter_ud (R, Clock, Resetn, L, Enable, Direction, Q);
 endmodule
 
 // only needs the updated object coordinates
-module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_write, ps2_rec, player_x, player_y, moving, in_air);
+module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_write, ps2_rec, player_x, player_y, moving, in_air, dashing);
 	
 	// -- parameters 
 	parameter OFFSET_X = 160;
@@ -185,8 +186,8 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 	output reg done_write;
 	input wire [1:0] dir;
 
-    input wire [8:0] player_x, player_y;
-	input wire moving, in_air;
+   input wire [8:0] player_x, player_y;
+	input wire moving, in_air, dashing;
 	
 	// -- objects
 	wire [8:0] X_initial, Y_initial;
@@ -368,7 +369,7 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 	// -- ANIMATION -- 
 	
 	// reads pixel color from object memory
-	wire [8:0] default_color, walk_color, jump_color;
+	wire [8:0] default_color, walk_color, jump_color, dash_color;
 	
 	// default
 	object_mem Default ({obj_YC, sprite_rom_x}, Clock, default_color);
@@ -388,12 +389,18 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 		defparam Jump.Mn = SPRITE_X_BITS + SPRITE_Y_BITS;
 		defparam Jump.INIT_FILE = "./MIF/sprite_jump.mif";
 		
+	// dash
+	object_mem Dash ({obj_YC, sprite_rom_x}, Clock, dash_color);
+		defparam Dash.n = 9;
+		defparam Dash.Mn = SPRITE_X_BITS + SPRITE_Y_BITS;
+		defparam Dash.INIT_FILE = "./MIF/sprite_dash.mif";
+		
 	assign obj_color = (draw_frame == 2'b01) ? walk_color :
-					   (draw_frame == 2'b10) ? jump_color : default_color;
+					   (draw_frame == 2'b10) ? jump_color : (draw_frame == 2'b11) ? dash_color : default_color;
 					   
 	// walking animation counter
 	always @(posedge Clock) begin
-		if (!Resetn || !moving || in_air) begin
+		if (!Resetn || !moving || in_air || dashing) begin
 			walk_timer <= 0;
 			walk_frame <= 1'b0;
 		end 
@@ -411,6 +418,8 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 			movement_frame = 2'b10;
 		else if (moving && walk_frame)
 			movement_frame = 2'b01;
+		else if (dashing)
+			movement_frame = 2'b11;
 		else 
 			movement_frame = 2'b00;
 	end

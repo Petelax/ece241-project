@@ -1,5 +1,5 @@
 Analysis & Synthesis report for visual_display
-Thu Dec  3 21:03:51 2026
+Thu Dec  3 23:26:48 2026
 Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 
 
@@ -25,58 +25,62 @@ Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
  17. Registers Removed During Synthesis
  18. Removed Registers Triggering Further Register Optimizations
  19. General Register Statistics
- 20. Multiplexer Restructuring Statistics (Restructuring Performed)
- 21. Source assignments for tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component|altsyncram_eba2:auto_generated
- 22. Source assignments for vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component|altsyncram_9qg1:auto_generated
- 23. Source assignments for vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component|altsyncram_9eh1:auto_generated
- 24. Source assignments for vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component|altsyncram_e8h1:auto_generated
- 25. Source assignments for vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component|altsyncram_05h1:auto_generated
- 26. Source assignments for vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_rch1:auto_generated
- 27. Source assignments for vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_oen1:auto_generated
- 28. Parameter Settings for User Entity Instance: KB_Handler:kb|PS2_Controller:ps2
- 29. Parameter Settings for User Entity Instance: KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out
- 30. Parameter Settings for User Entity Instance: tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component
- 31. Parameter Settings for User Entity Instance: vga_display:v0|tile_render:t0
- 32. Parameter Settings for User Entity Instance: vga_display:v0|tile_render:t0|tileset_mem:m0
- 33. Parameter Settings for User Entity Instance: vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component
- 34. Parameter Settings for User Entity Instance: vga_display:v0|object:O1
- 35. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|counter_ud:U3
- 36. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|counter_ud:U4
- 37. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|object_mem:Default
- 38. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component
- 39. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|object_mem:Walk
- 40. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component
- 41. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|object_mem:Jump
- 42. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component
- 43. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|regn:U7
- 44. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|regn:U8
- 45. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|regn:U9
- 46. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|background_mem:b0
- 47. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component
- 48. Parameter Settings for User Entity Instance: vga_display:v0|vga_adapter:VGA
- 49. Parameter Settings for User Entity Instance: vga_display:v0|vga_adapter:VGA|vga_address_translator:user_input_translator
- 50. Parameter Settings for User Entity Instance: vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory
- 51. Parameter Settings for User Entity Instance: vga_display:v0|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component
- 52. Parameter Settings for User Entity Instance: vga_display:v0|vga_adapter:VGA|vga_controller:controller
- 53. Parameter Settings for User Entity Instance: vga_display:v0|vga_adapter:VGA|vga_controller:controller|vga_address_translator:controller_translator
- 54. altsyncram Parameter Settings by Entity Instance
- 55. altpll Parameter Settings by Entity Instance
- 56. Port Connectivity Checks: "vga_display:v0|vga_adapter:VGA"
- 57. Port Connectivity Checks: "vga_display:v0|object:O1|regn:U9"
- 58. Port Connectivity Checks: "vga_display:v0|object:O1|regn:U8"
- 59. Port Connectivity Checks: "vga_display:v0|object:O1|regn:U7"
- 60. Port Connectivity Checks: "vga_display:v0|object:O1|counter_ud:U4"
- 61. Port Connectivity Checks: "vga_display:v0|object:O1|counter_ud:U3"
- 62. Port Connectivity Checks: "vga_display:v0|object:O1"
- 63. Port Connectivity Checks: "tile_map:t0|rom1024x4:rom"
- 64. Port Connectivity Checks: "tile_map:t0"
- 65. Port Connectivity Checks: "game_loop:gl"
- 66. Port Connectivity Checks: "KB_Handler:kb|PS2_Controller:ps2"
- 67. Port Connectivity Checks: "KB_Handler:kb"
- 68. Post-Synthesis Netlist Statistics for Top Partition
- 69. Elapsed Time Per Partition
- 70. Analysis & Synthesis Messages
- 71. Analysis & Synthesis Suppressed Messages
+ 20. Inverted Register Statistics
+ 21. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 22. Source assignments for tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component|altsyncram_eba2:auto_generated
+ 23. Source assignments for vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component|altsyncram_9qg1:auto_generated
+ 24. Source assignments for vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component|altsyncram_9eh1:auto_generated
+ 25. Source assignments for vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component|altsyncram_e8h1:auto_generated
+ 26. Source assignments for vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component|altsyncram_05h1:auto_generated
+ 27. Source assignments for vga_display:v0|object:O1|object_mem:Dash|altsyncram:altsyncram_component|altsyncram_44h1:auto_generated
+ 28. Source assignments for vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_rch1:auto_generated
+ 29. Source assignments for vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_oen1:auto_generated
+ 30. Parameter Settings for User Entity Instance: KB_Handler:kb|PS2_Controller:ps2
+ 31. Parameter Settings for User Entity Instance: KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out
+ 32. Parameter Settings for User Entity Instance: tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component
+ 33. Parameter Settings for User Entity Instance: vga_display:v0|tile_render:t0
+ 34. Parameter Settings for User Entity Instance: vga_display:v0|tile_render:t0|tileset_mem:m0
+ 35. Parameter Settings for User Entity Instance: vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component
+ 36. Parameter Settings for User Entity Instance: vga_display:v0|object:O1
+ 37. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|counter_ud:U3
+ 38. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|counter_ud:U4
+ 39. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|object_mem:Default
+ 40. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component
+ 41. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|object_mem:Walk
+ 42. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component
+ 43. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|object_mem:Jump
+ 44. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component
+ 45. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|object_mem:Dash
+ 46. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|object_mem:Dash|altsyncram:altsyncram_component
+ 47. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|regn:U7
+ 48. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|regn:U8
+ 49. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|regn:U9
+ 50. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|background_mem:b0
+ 51. Parameter Settings for User Entity Instance: vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component
+ 52. Parameter Settings for User Entity Instance: vga_display:v0|vga_adapter:VGA
+ 53. Parameter Settings for User Entity Instance: vga_display:v0|vga_adapter:VGA|vga_address_translator:user_input_translator
+ 54. Parameter Settings for User Entity Instance: vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory
+ 55. Parameter Settings for User Entity Instance: vga_display:v0|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component
+ 56. Parameter Settings for User Entity Instance: vga_display:v0|vga_adapter:VGA|vga_controller:controller
+ 57. Parameter Settings for User Entity Instance: vga_display:v0|vga_adapter:VGA|vga_controller:controller|vga_address_translator:controller_translator
+ 58. altsyncram Parameter Settings by Entity Instance
+ 59. altpll Parameter Settings by Entity Instance
+ 60. Port Connectivity Checks: "vga_display:v0|vga_adapter:VGA"
+ 61. Port Connectivity Checks: "vga_display:v0|object:O1|regn:U9"
+ 62. Port Connectivity Checks: "vga_display:v0|object:O1|regn:U8"
+ 63. Port Connectivity Checks: "vga_display:v0|object:O1|regn:U7"
+ 64. Port Connectivity Checks: "vga_display:v0|object:O1|counter_ud:U4"
+ 65. Port Connectivity Checks: "vga_display:v0|object:O1|counter_ud:U3"
+ 66. Port Connectivity Checks: "vga_display:v0|object:O1"
+ 67. Port Connectivity Checks: "tile_map:t0|rom1024x4:rom"
+ 68. Port Connectivity Checks: "tile_map:t0"
+ 69. Port Connectivity Checks: "game_loop:gl"
+ 70. Port Connectivity Checks: "KB_Handler:kb|PS2_Controller:ps2"
+ 71. Port Connectivity Checks: "KB_Handler:kb"
+ 72. Post-Synthesis Netlist Statistics for Top Partition
+ 73. Elapsed Time Per Partition
+ 74. Analysis & Synthesis Messages
+ 75. Analysis & Synthesis Suppressed Messages
 
 
 
@@ -103,16 +107,16 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +---------------------------------+------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Thu Dec  3 21:03:51 2026          ;
+; Analysis & Synthesis Status     ; Successful - Thu Dec  3 23:26:47 2026          ;
 ; Quartus Prime Version           ; 23.1std.0 Build 991 11/28/2023 SC Lite Edition ;
 ; Revision Name                   ; visual_display                                 ;
 ; Top-level Entity Name           ; top                                            ;
 ; Family                          ; Cyclone V                                      ;
 ; Logic utilization (in ALMs)     ; N/A                                            ;
-; Total registers                 ; 293                                            ;
+; Total registers                 ; 332                                            ;
 ; Total pins                      ; 98                                             ;
 ; Total virtual pins              ; 0                                              ;
-; Total block memory bits         ; 1,428,224                                      ;
+; Total block memory bits         ; 1,430,528                                      ;
 ; Total DSP Blocks                ; 0                                              ;
 ; Total HSSI RX PCSs              ; 0                                              ;
 ; Total HSSI PMA RX Deserializers ; 0                                              ;
@@ -226,7 +230,8 @@ https://fpgasoftware.intel.com/eula.
 ;     Processor 2            ;   0.0%      ;
 ;     Processor 3            ;   0.0%      ;
 ;     Processor 4            ;   0.0%      ;
-;     Processors 5-6         ;   0.0%      ;
+;     Processor 5            ;   0.0%      ;
+;     Processor 6            ;   0.0%      ;
 +----------------------------+-------------+
 
 
@@ -272,8 +277,10 @@ https://fpgasoftware.intel.com/eula.
 ; mif/sprite_cross.mif                                                                        ; yes             ; Auto-Found Memory Initialization File  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/mif/sprite_cross.mif                       ;         ;
 ; altsyncram_05h1.tdf                                                                         ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_05h1.tdf                     ;         ;
 ; mif/sprite_jump.mif                                                                         ; yes             ; Auto-Found Memory Initialization File  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/mif/sprite_jump.mif                        ;         ;
+; altsyncram_44h1.tdf                                                                         ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_44h1.tdf                     ;         ;
+; mif/sprite_dash.mif                                                                         ; yes             ; Auto-Found Memory Initialization File  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/mif/sprite_dash.mif                        ;         ;
 ; altsyncram_rch1.tdf                                                                         ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_rch1.tdf                     ;         ;
-; ./MIF/mushrooms_bg.mif                                                                      ; yes             ; Auto-Found Memory Initialization File  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/MIF/mushrooms_bg.mif                       ;         ;
+; mif/mushrooms_bg.mif                                                                        ; yes             ; Auto-Found Memory Initialization File  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/mif/mushrooms_bg.mif                       ;         ;
 ; decode_g2a.tdf                                                                              ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/decode_g2a.tdf                          ;         ;
 ; mux_8hb.tdf                                                                                 ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/mux_8hb.tdf                             ;         ;
 ; altsyncram_oen1.tdf                                                                         ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_oen1.tdf                     ;         ;
@@ -291,20 +298,20 @@ https://fpgasoftware.intel.com/eula.
 +---------------------------------------------+----------------+
 ; Resource                                    ; Usage          ;
 +---------------------------------------------+----------------+
-; Estimate of Logic utilization (ALMs needed) ; 384            ;
+; Estimate of Logic utilization (ALMs needed) ; 458            ;
 ;                                             ;                ;
-; Combinational ALUT usage for logic          ; 619            ;
-;     -- 7 input functions                    ; 2              ;
-;     -- 6 input functions                    ; 138            ;
-;     -- 5 input functions                    ; 81             ;
-;     -- 4 input functions                    ; 103            ;
-;     -- <=3 input functions                  ; 295            ;
+; Combinational ALUT usage for logic          ; 707            ;
+;     -- 7 input functions                    ; 4              ;
+;     -- 6 input functions                    ; 187            ;
+;     -- 5 input functions                    ; 96             ;
+;     -- 4 input functions                    ; 113            ;
+;     -- <=3 input functions                  ; 307            ;
 ;                                             ;                ;
-; Dedicated logic registers                   ; 293            ;
+; Dedicated logic registers                   ; 332            ;
 ;                                             ;                ;
 ; I/O pins                                    ; 98             ;
 ; Total MLAB memory bits                      ; 0              ;
-; Total block memory bits                     ; 1428224        ;
+; Total block memory bits                     ; 1430528        ;
 ;                                             ;                ;
 ; Total DSP Blocks                            ; 0              ;
 ;                                             ;                ;
@@ -312,9 +319,9 @@ https://fpgasoftware.intel.com/eula.
 ;     -- PLLs                                 ; 1              ;
 ;                                             ;                ;
 ; Maximum fan-out node                        ; CLOCK_50~input ;
-; Maximum fan-out                             ; 480            ;
-; Total fan-out                               ; 8051           ;
-; Average fan-out                             ; 6.05           ;
+; Maximum fan-out                             ; 528            ;
+; Total fan-out                               ; 8778           ;
+; Average fan-out                             ; 5.98           ;
 +---------------------------------------------+----------------+
 
 
@@ -323,30 +330,33 @@ https://fpgasoftware.intel.com/eula.
 +------------------------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------------------------------------------------------------------------------------------------------------------------+------------------------+--------------+
 ; Compilation Hierarchy Node                                 ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                                   ; Entity Name            ; Library Name ;
 +------------------------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------------------------------------------------------------------------------------------------------------------------+------------------------+--------------+
-; |top                                                       ; 619 (1)             ; 293 (0)                   ; 1428224           ; 0          ; 98   ; 0            ; |top                                                                                                                                  ; top                    ; work         ;
+; |top                                                       ; 707 (1)             ; 332 (0)                   ; 1430528           ; 0          ; 98   ; 0            ; |top                                                                                                                                  ; top                    ; work         ;
 ;    |KB_Handler:kb|                                         ; 29 (14)             ; 45 (15)                   ; 0                 ; 0          ; 0    ; 0            ; |top|KB_Handler:kb                                                                                                                    ; KB_Handler             ; work         ;
 ;       |PS2_Controller:ps2|                                 ; 15 (3)              ; 30 (5)                    ; 0                 ; 0          ; 0    ; 0            ; |top|KB_Handler:kb|PS2_Controller:ps2                                                                                                 ; PS2_Controller         ; work         ;
 ;          |Altera_UP_PS2_Data_In:PS2_Data_In|               ; 12 (12)             ; 25 (25)                   ; 0                 ; 0          ; 0    ; 0            ; |top|KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Data_In:PS2_Data_In                                                               ; Altera_UP_PS2_Data_In  ; work         ;
-;    |game_loop:gl|                                          ; 173 (173)           ; 102 (102)                 ; 0                 ; 0          ; 0    ; 0            ; |top|game_loop:gl                                                                                                                     ; game_loop              ; work         ;
+;    |game_loop:gl|                                          ; 250 (250)           ; 140 (140)                 ; 0                 ; 0          ; 0    ; 0            ; |top|game_loop:gl                                                                                                                     ; game_loop              ; work         ;
 ;    |seg7:h0|                                               ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|seg7:h0                                                                                                                          ; seg7                   ; work         ;
 ;    |seg7:h1|                                               ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|seg7:h1                                                                                                                          ; seg7                   ; work         ;
 ;    |seg7:h2|                                               ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|seg7:h2                                                                                                                          ; seg7                   ; work         ;
 ;    |seg7:h3|                                               ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|seg7:h3                                                                                                                          ; seg7                   ; work         ;
 ;    |seg7:h4|                                               ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|seg7:h4                                                                                                                          ; seg7                   ; work         ;
 ;    |seg7:h5|                                               ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|seg7:h5                                                                                                                          ; seg7                   ; work         ;
-;    |sync_vblank:svb|                                       ; 0 (0)               ; 3 (3)                     ; 0                 ; 0          ; 0    ; 0            ; |top|sync_vblank:svb                                                                                                                  ; sync_vblank            ; work         ;
+;    |sync_vblank:svb|                                       ; 1 (1)               ; 3 (3)                     ; 0                 ; 0          ; 0    ; 0            ; |top|sync_vblank:svb                                                                                                                  ; sync_vblank            ; work         ;
 ;    |tile_map:t0|                                           ; 0 (0)               ; 0 (0)                     ; 2048              ; 0          ; 0    ; 0            ; |top|tile_map:t0                                                                                                                      ; tile_map               ; work         ;
 ;       |rom1024x4:rom|                                      ; 0 (0)               ; 0 (0)                     ; 2048              ; 0          ; 0    ; 0            ; |top|tile_map:t0|rom1024x4:rom                                                                                                        ; rom1024x4              ; work         ;
 ;          |altsyncram:altsyncram_component|                 ; 0 (0)               ; 0 (0)                     ; 2048              ; 0          ; 0    ; 0            ; |top|tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component                                                                        ; altsyncram             ; work         ;
 ;             |altsyncram_eba2:auto_generated|               ; 0 (0)               ; 0 (0)                     ; 2048              ; 0          ; 0    ; 0            ; |top|tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component|altsyncram_eba2:auto_generated                                         ; altsyncram_eba2        ; work         ;
-;    |vga_display:v0|                                        ; 374 (57)            ; 143 (0)                   ; 1426176           ; 0          ; 0    ; 0            ; |top|vga_display:v0                                                                                                                   ; vga_display            ; work         ;
-;       |object:O1|                                          ; 152 (130)           ; 86 (56)                   ; 698112            ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1                                                                                                         ; object                 ; work         ;
+;    |vga_display:v0|                                        ; 384 (57)            ; 144 (0)                   ; 1428480           ; 0          ; 0    ; 0            ; |top|vga_display:v0                                                                                                                   ; vga_display            ; work         ;
+;       |object:O1|                                          ; 163 (141)           ; 87 (57)                   ; 700416            ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1                                                                                                         ; object                 ; work         ;
 ;          |background_mem:b0|                               ; 10 (0)              ; 4 (0)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|background_mem:b0                                                                                       ; background_mem         ; work         ;
 ;             |altsyncram:altsyncram_component|              ; 10 (0)              ; 4 (0)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component                                                       ; altsyncram             ; work         ;
 ;                |altsyncram_rch1:auto_generated|            ; 10 (0)              ; 4 (4)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_rch1:auto_generated                        ; altsyncram_rch1        ; work         ;
 ;                   |decode_g2a:rden_decode|                 ; 10 (10)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_rch1:auto_generated|decode_g2a:rden_decode ; decode_g2a             ; work         ;
 ;          |counter_ud:U3|                                   ; 8 (8)               ; 4 (4)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|counter_ud:U3                                                                                           ; counter_ud             ; work         ;
 ;          |counter_ud:U4|                                   ; 4 (4)               ; 4 (4)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|counter_ud:U4                                                                                           ; counter_ud             ; work         ;
+;          |object_mem:Dash|                                 ; 0 (0)               ; 0 (0)                     ; 2304              ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|object_mem:Dash                                                                                         ; object_mem             ; work         ;
+;             |altsyncram:altsyncram_component|              ; 0 (0)               ; 0 (0)                     ; 2304              ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|object_mem:Dash|altsyncram:altsyncram_component                                                         ; altsyncram             ; work         ;
+;                |altsyncram_44h1:auto_generated|            ; 0 (0)               ; 0 (0)                     ; 2304              ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|object_mem:Dash|altsyncram:altsyncram_component|altsyncram_44h1:auto_generated                          ; altsyncram_44h1        ; work         ;
 ;          |object_mem:Default|                              ; 0 (0)               ; 0 (0)                     ; 2304              ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|object_mem:Default                                                                                      ; object_mem             ; work         ;
 ;             |altsyncram:altsyncram_component|              ; 0 (0)               ; 0 (0)                     ; 2304              ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component                                                      ; altsyncram             ; work         ;
 ;                |altsyncram_9eh1:auto_generated|            ; 0 (0)               ; 0 (0)                     ; 2304              ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component|altsyncram_9eh1:auto_generated                       ; altsyncram_9eh1        ; work         ;
@@ -359,7 +369,7 @@ https://fpgasoftware.intel.com/eula.
 ;          |regn:U7|                                         ; 0 (0)               ; 9 (9)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|regn:U7                                                                                                 ; regn                   ; work         ;
 ;          |regn:U8|                                         ; 0 (0)               ; 8 (8)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|regn:U8                                                                                                 ; regn                   ; work         ;
 ;          |regn:U9|                                         ; 0 (0)               ; 1 (1)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|regn:U9                                                                                                 ; regn                   ; work         ;
-;       |tile_render:t0|                                     ; 42 (42)             ; 23 (23)                   ; 36864             ; 0          ; 0    ; 0            ; |top|vga_display:v0|tile_render:t0                                                                                                    ; tile_render            ; work         ;
+;       |tile_render:t0|                                     ; 41 (41)             ; 23 (23)                   ; 36864             ; 0          ; 0    ; 0            ; |top|vga_display:v0|tile_render:t0                                                                                                    ; tile_render            ; work         ;
 ;          |tileset_mem:m0|                                  ; 0 (0)               ; 0 (0)                     ; 36864             ; 0          ; 0    ; 0            ; |top|vga_display:v0|tile_render:t0|tileset_mem:m0                                                                                     ; tileset_mem            ; work         ;
 ;             |altsyncram:altsyncram_component|              ; 0 (0)               ; 0 (0)                     ; 36864             ; 0          ; 0    ; 0            ; |top|vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component                                                     ; altsyncram             ; work         ;
 ;                |altsyncram_9qg1:auto_generated|            ; 0 (0)               ; 0 (0)                     ; 36864             ; 0          ; 0    ; 0            ; |top|vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component|altsyncram_9qg1:auto_generated                      ; altsyncram_9qg1        ; work         ;
@@ -386,6 +396,7 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 +------------------------------------------------------------------------------------------------------------------------+------------+------------------+--------------+--------------+--------------+--------------+--------+--------------------------+
 ; tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component|altsyncram_eba2:auto_generated|ALTSYNCRAM                    ; M10K block ; True Dual Port   ; 1024         ; 4            ; 1024         ; 4            ; 4096   ; MIF/level1.mif           ;
 ; vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_rch1:auto_generated|ALTSYNCRAM   ; AUTO       ; ROM              ; 76800        ; 9            ; --           ; --           ; 691200 ; ./MIF/mushrooms_bg.mif   ;
+; vga_display:v0|object:O1|object_mem:Dash|altsyncram:altsyncram_component|altsyncram_44h1:auto_generated|ALTSYNCRAM     ; AUTO       ; ROM              ; 256          ; 9            ; --           ; --           ; 2304   ; ./MIF/sprite_dash.mif    ;
 ; vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component|altsyncram_9eh1:auto_generated|ALTSYNCRAM  ; AUTO       ; ROM              ; 256          ; 9            ; --           ; --           ; 2304   ; ./MIF/sprite_default.mif ;
 ; vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component|altsyncram_05h1:auto_generated|ALTSYNCRAM     ; AUTO       ; ROM              ; 256          ; 9            ; --           ; --           ; 2304   ; ./MIF/sprite_jump.mif    ;
 ; vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component|altsyncram_e8h1:auto_generated|ALTSYNCRAM     ; AUTO       ; ROM              ; 256          ; 9            ; --           ; --           ; 2304   ; ./MIF/sprite_cross.mif   ;
@@ -404,15 +415,16 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 
 
 Encoding Type:  One-Hot
-+---------------------------------------------------------------+
-; State Machine - |top|vga_display:v0|object:O1|draw_frame      ;
-+---------------+---------------+---------------+---------------+
-; Name          ; draw_frame.00 ; draw_frame.10 ; draw_frame.01 ;
-+---------------+---------------+---------------+---------------+
-; draw_frame.00 ; 0             ; 0             ; 0             ;
-; draw_frame.01 ; 1             ; 0             ; 1             ;
-; draw_frame.10 ; 1             ; 1             ; 0             ;
-+---------------+---------------+---------------+---------------+
++-------------------------------------------------------------------------------+
+; State Machine - |top|vga_display:v0|object:O1|draw_frame                      ;
++---------------+---------------+---------------+---------------+---------------+
+; Name          ; draw_frame.11 ; draw_frame.10 ; draw_frame.01 ; draw_frame.00 ;
++---------------+---------------+---------------+---------------+---------------+
+; draw_frame.00 ; 0             ; 0             ; 0             ; 0             ;
+; draw_frame.01 ; 0             ; 0             ; 1             ; 1             ;
+; draw_frame.10 ; 0             ; 1             ; 0             ; 1             ;
+; draw_frame.11 ; 1             ; 0             ; 0             ; 1             ;
++---------------+---------------+---------------+---------------+---------------+
 
 
 Encoding Type:  One-Hot
@@ -446,15 +458,16 @@ Encoding Type:  One-Hot
 
 
 Encoding Type:  One-Hot
-+---------------------------------------------------------------------------------------------+
-; State Machine - |top|game_loop:gl|player_state                                              ;
-+-----------------------+-----------------------+----------------------+----------------------+
-; Name                  ; player_state.GROUNDED ; player_state.JUMPING ; player_state.FALLING ;
-+-----------------------+-----------------------+----------------------+----------------------+
-; player_state.FALLING  ; 0                     ; 0                    ; 0                    ;
-; player_state.GROUNDED ; 1                     ; 0                    ; 1                    ;
-; player_state.JUMPING  ; 0                     ; 1                    ; 1                    ;
-+-----------------------+-----------------------+----------------------+----------------------+
++--------------------------------------------------------------------------------------------------------------------+
+; State Machine - |top|game_loop:gl|player_state                                                                     ;
++-----------------------+----------------------+----------------------+-----------------------+----------------------+
+; Name                  ; player_state.DASHING ; player_state.JUMPING ; player_state.GROUNDED ; player_state.FALLING ;
++-----------------------+----------------------+----------------------+-----------------------+----------------------+
+; player_state.FALLING  ; 0                    ; 0                    ; 0                     ; 0                    ;
+; player_state.GROUNDED ; 0                    ; 0                    ; 1                     ; 1                    ;
+; player_state.JUMPING  ; 0                    ; 1                    ; 0                     ; 1                    ;
+; player_state.DASHING  ; 1                    ; 0                    ; 0                     ; 1                    ;
++-----------------------+----------------------+----------------------+-----------------------+----------------------+
 
 
 Encoding Type:  One-Hot
@@ -510,22 +523,28 @@ Encoding Type:  One-Hot
 ; KB_Handler:kb|PS2_Controller:ps2|idle_counter[0..7]                                                                             ; Lost fanout                            ;
 ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|ps2_command[0..7]                                    ; Stuck at GND due to stuck port data_in ;
 ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|ps2_command[8]                                       ; Stuck at VCC due to stuck port data_in ;
-; game_loop:gl|vx[2,4,6,8,10,12,13]                                                                                               ; Merged with game_loop:gl|vx[0]         ;
-; game_loop:gl|vx[3,5,7,9,11]                                                                                                     ; Merged with game_loop:gl|vx[1]         ;
-; game_loop:gl|vx[18,20,22,24,26,28,30]                                                                                           ; Merged with game_loop:gl|vx[15]        ;
-; game_loop:gl|vx[19,21,23,25,27,29,31]                                                                                           ; Merged with game_loop:gl|vx[17]        ;
-; game_loop:gl|vx[1]                                                                                                              ; Merged with game_loop:gl|vx[0]         ;
+; game_loop:gl|vx[5,7,9,11,13]                                                                                                    ; Merged with game_loop:gl|vx[3]         ;
+; game_loop:gl|vx[10,12]                                                                                                          ; Merged with game_loop:gl|vx[4]         ;
+; game_loop:gl|vx[8]                                                                                                              ; Merged with game_loop:gl|vx[6]         ;
 ; game_loop:gl|vx[17]                                                                                                             ; Merged with game_loop:gl|vx[15]        ;
-; game_loop:gl|vy[1..13]                                                                                                          ; Merged with game_loop:gl|vy[0]         ;
+; game_loop:gl|vx[21,23,25,27,29,31]                                                                                              ; Merged with game_loop:gl|vx[19]        ;
+; game_loop:gl|vx[22,24,26,28,30]                                                                                                 ; Merged with game_loop:gl|vx[20]        ;
+; game_loop:gl|vx[1]                                                                                                              ; Merged with game_loop:gl|vx[0]         ;
+; game_loop:gl|vx[6]                                                                                                              ; Merged with game_loop:gl|vx[3]         ;
+; game_loop:gl|vx[20]                                                                                                             ; Merged with game_loop:gl|vx[19]        ;
 ; game_loop:gl|vx[0]                                                                                                              ; Stuck at GND due to stuck port data_in ;
-; game_loop:gl|x[1..13]                                                                                                           ; Merged with game_loop:gl|x[0]          ;
+; game_loop:gl|x[1]                                                                                                               ; Merged with game_loop:gl|x[0]          ;
 ; game_loop:gl|x[0]                                                                                                               ; Stuck at GND due to stuck port data_in ;
 ; game_loop:gl|y[31]                                                                                                              ; Stuck at GND due to stuck port data_in ;
+; vga_display:v0|object:O1|draw_frame~2                                                                                           ; Lost fanout                            ;
+; vga_display:v0|object:O1|draw_frame~3                                                                                           ; Lost fanout                            ;
 ; vga_display:v0|object:O1|y_Q~2                                                                                                  ; Lost fanout                            ;
 ; vga_display:v0|object:O1|y_Q~3                                                                                                  ; Lost fanout                            ;
 ; vga_display:v0|object:O1|y_Q~4                                                                                                  ; Lost fanout                            ;
 ; vga_display:v0|tile_render:t0|y_Q~5                                                                                             ; Lost fanout                            ;
 ; vga_display:v0|tile_render:t0|y_Q~6                                                                                             ; Lost fanout                            ;
+; game_loop:gl|player_state~4                                                                                                     ; Lost fanout                            ;
+; game_loop:gl|player_state~5                                                                                                     ; Lost fanout                            ;
 ; KB_Handler:kb|PS2_Controller:ps2|s_ps2_transceiver~2                                                                            ; Lost fanout                            ;
 ; KB_Handler:kb|PS2_Controller:ps2|s_ps2_transceiver~3                                                                            ; Lost fanout                            ;
 ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|s_ps2_transmitter~2                                  ; Lost fanout                            ;
@@ -551,8 +570,7 @@ Encoding Type:  One-Hot
 ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|s_ps2_transmitter.PS2_STATE_4_TRANSMIT_STOP_BIT      ; Stuck at GND due to stuck port data_in ;
 ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|s_ps2_transmitter.PS2_STATE_5_RECEIVE_ACK_BIT        ; Stuck at GND due to stuck port data_in ;
 ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[1..17]                              ; Stuck at GND due to stuck port sclear  ;
-; game_loop:gl|vy[0]                                                                                                              ; Stuck at GND due to stuck port data_in ;
-; Total Number of Removed Registers = 155                                                                                         ;                                        ;
+; Total Number of Removed Registers = 128                                                                                         ;                                        ;
 +---------------------------------------------------------------------------------------------------------------------------------+----------------------------------------+
 
 
@@ -562,53 +580,53 @@ Encoding Type:  One-Hot
 ; Register name                                                                                                                   ; Reason for Removal        ; Registers Removed due to This Register                                                                                      ;
 +---------------------------------------------------------------------------------------------------------------------------------+---------------------------+-----------------------------------------------------------------------------------------------------------------------------+
 ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|s_ps2_transmitter.PS2_STATE_2_WAIT_FOR_CLOCK         ; Stuck at GND              ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[2],                              ;
-;                                                                                                                                 ; due to stuck port data_in ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[1],                              ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[20],                             ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[19],                             ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[18],                             ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[17],                             ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[16],                             ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[15],                             ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[14],                             ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[13],                             ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[12],                             ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[11],                             ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[10],                             ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[9],                              ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[8],                              ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[7],                              ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[6],                              ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[5],                              ;
+;                                                                                                                                 ; due to stuck port data_in ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[3],                              ;
 ;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[4],                              ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[3],                              ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[5],                              ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[7],                              ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[8],                              ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[9],                              ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[10],                             ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[11],                             ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[12],                             ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[13],                             ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[14],                             ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[15],                             ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[16],                             ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[17],                             ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[18],                             ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[19],                             ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[20],                             ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[6],                              ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[1],                              ;
 ;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|s_ps2_transmitter.PS2_STATE_3_TRANSMIT_DATA,     ;
 ;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|cur_bit[1],                                      ;
 ;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|cur_bit[0],                                      ;
 ;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|s_ps2_transmitter.PS2_STATE_4_TRANSMIT_STOP_BIT, ;
 ;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|s_ps2_transmitter.PS2_STATE_5_RECEIVE_ACK_BIT,   ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[2],                             ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[6],                             ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[5],                             ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[11],                            ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[12],                            ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[13],                            ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[14],                            ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[15],                            ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[16],                            ;
 ;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[17],                            ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[16],                            ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[15],                            ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[1],                             ;
 ;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[4],                             ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[1]                              ;
-; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|s_ps2_transmitter.PS2_STATE_1_INITIATE_COMMUNICATION ; Stuck at GND              ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[10],                    ;
-;                                                                                                                                 ; due to stuck port data_in ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[12],                    ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[11],                    ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[9],                     ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[8],                     ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[7],                     ;
-;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[6],                     ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[5],                             ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[6],                             ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[7],                             ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[8],                             ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[9],                             ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[10],                            ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[11]                             ;
+; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|s_ps2_transmitter.PS2_STATE_1_INITIATE_COMMUNICATION ; Stuck at GND              ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[7],                     ;
+;                                                                                                                                 ; due to stuck port data_in ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[6],                     ;
 ;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[5],                     ;
 ;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[4],                     ;
 ;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[3],                     ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[12],                    ;
 ;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[2],                     ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[11],                    ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[10],                    ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[9],                     ;
+;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[8],                     ;
 ;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[1]                      ;
 ; KB_Handler:kb|PS2_Controller:ps2|idle_counter[3]                                                                                ; Lost Fanouts              ; KB_Handler:kb|PS2_Controller:ps2|idle_counter[4],                                                                           ;
 ;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|idle_counter[5],                                                                           ;
@@ -622,8 +640,6 @@ Encoding Type:  One-Hot
 ;                                                                                                                                 ;                           ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|s_ps2_transmitter.PS2_STATE_7_TRANSMISSION_ERROR ;
 ; KB_Handler:kb|PS2_Controller:ps2|s_ps2_transceiver.PS2_STATE_2_COMMAND_OUT                                                      ; Stuck at GND              ; KB_Handler:kb|PS2_Controller:ps2|s_ps2_transceiver.PS2_STATE_3_END_TRANSFER,                                                ;
 ;                                                                                                                                 ; due to stuck port data_in ; KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Data_In:PS2_Data_In|s_ps2_receiver.PS2_STATE_1_WAIT_FOR_DATA                 ;
-; game_loop:gl|y[31]                                                                                                              ; Stuck at GND              ; game_loop:gl|vy[0]                                                                                                          ;
-;                                                                                                                                 ; due to stuck port data_in ;                                                                                                                             ;
 +---------------------------------------------------------------------------------------------------------------------------------+---------------------------+-----------------------------------------------------------------------------------------------------------------------------+
 
 
@@ -632,14 +648,24 @@ Encoding Type:  One-Hot
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 293   ;
-; Number of registers using Synchronous Clear  ; 185   ;
-; Number of registers using Synchronous Load   ; 0     ;
+; Total registers                              ; 332   ;
+; Number of registers using Synchronous Clear  ; 208   ;
+; Number of registers using Synchronous Load   ; 27    ;
 ; Number of registers using Asynchronous Clear ; 20    ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 189   ;
+; Number of registers using Clock Enable       ; 225   ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
+
+
++--------------------------------------------------+
+; Inverted Register Statistics                     ;
++----------------------------------------+---------+
+; Inverted Register                      ; Fan out ;
++----------------------------------------+---------+
+; game_loop:gl|last_x_direction          ; 3       ;
+; Total number of inverted registers = 1 ;         ;
++----------------------------------------+---------+
 
 
 +-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -647,33 +673,38 @@ Encoding Type:  One-Hot
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------+
 ; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                                                  ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------+
-; 3:1                ; 12 bits   ; 24 LEs        ; 0 LEs                ; 24 LEs                 ; Yes        ; |top|vga_display:v0|object:O1|obj_X[4]                                                                                      ;
-; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |top|vga_display:v0|object:O1|obj_X[5]                                                                                      ;
+; 3:1                ; 12 bits   ; 24 LEs        ; 0 LEs                ; 24 LEs                 ; Yes        ; |top|vga_display:v0|object:O1|obj_Y[1]                                                                                      ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |top|vga_display:v0|object:O1|obj_Y[4]                                                                                      ;
 ; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |top|game_loop:gl|player_x[23]                                                                                              ;
-; 3:1                ; 23 bits   ; 46 LEs        ; 0 LEs                ; 46 LEs                 ; Yes        ; |top|game_loop:gl|player_x[20]                                                                                              ;
-; 3:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |top|vga_display:v0|vga_adapter:VGA|vga_controller:controller|yCounter[6]                                                   ;
-; 3:1                ; 24 bits   ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |top|vga_display:v0|object:O1|walk_timer[17]                                                                                ;
-; 3:1                ; 9 bits    ; 18 LEs        ; 0 LEs                ; 18 LEs                 ; Yes        ; |top|vga_display:v0|tile_render:t0|tileset_address[5]                                                                       ;
-; 3:1                ; 13 bits   ; 26 LEs        ; 0 LEs                ; 26 LEs                 ; Yes        ; |top|KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[10]                ;
+; 3:1                ; 22 bits   ; 44 LEs        ; 0 LEs                ; 44 LEs                 ; Yes        ; |top|game_loop:gl|player_x[22]                                                                                              ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 0 LEs                ; 20 LEs                 ; Yes        ; |top|vga_display:v0|vga_adapter:VGA|vga_controller:controller|yCounter[2]                                                   ;
+; 3:1                ; 24 bits   ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |top|vga_display:v0|object:O1|walk_timer[15]                                                                                ;
+; 3:1                ; 9 bits    ; 18 LEs        ; 0 LEs                ; 18 LEs                 ; Yes        ; |top|vga_display:v0|tile_render:t0|pixel_y[6]                                                                               ;
+; 3:1                ; 13 bits   ; 26 LEs        ; 0 LEs                ; 26 LEs                 ; Yes        ; |top|KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|command_initiate_counter[13]                ;
 ; 3:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |top|KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|waiting_counter[2]                          ;
-; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |top|KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|cur_bit[3]                                  ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |top|KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|cur_bit[2]                                  ;
 ; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |top|KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Data_In:PS2_Data_In|data_count[2]                                       ;
-; 3:1                ; 17 bits   ; 34 LEs        ; 0 LEs                ; 34 LEs                 ; Yes        ; |top|KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[10]                        ;
-; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |top|game_loop:gl|vx[16]                                                                                                    ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top|vga_display:v0|object:O1|counter_ud:U3|Q[0]                                                                            ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top|vga_display:v0|object:O1|counter_ud:U4|Q[3]                                                                            ;
-; 5:1                ; 34 bits   ; 102 LEs       ; 34 LEs               ; 68 LEs                 ; Yes        ; |top|game_loop:gl|y[19]                                                                                                     ;
-; 5:1                ; 9 bits    ; 27 LEs        ; 0 LEs                ; 27 LEs                 ; Yes        ; |top|vga_display:v0|tile_render:t0|tileset_address[3]                                                                       ;
+; 3:1                ; 17 bits   ; 34 LEs        ; 0 LEs                ; 34 LEs                 ; Yes        ; |top|KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out|transfer_counter[14]                        ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top|vga_display:v0|object:O1|counter_ud:U3|Q[3]                                                                            ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |top|vga_display:v0|object:O1|counter_ud:U4|Q[0]                                                                            ;
+; 5:1                ; 31 bits   ; 93 LEs        ; 31 LEs               ; 62 LEs                 ; Yes        ; |top|game_loop:gl|y[2]                                                                                                      ;
+; 5:1                ; 9 bits    ; 27 LEs        ; 0 LEs                ; 27 LEs                 ; Yes        ; |top|vga_display:v0|tile_render:t0|pixel_x[5]                                                                               ;
 ; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; Yes        ; |top|game_loop:gl|x[23]                                                                                                     ;
-; 5:1                ; 16 bits   ; 48 LEs        ; 16 LEs               ; 32 LEs                 ; Yes        ; |top|game_loop:gl|x[16]                                                                                                     ;
-; 7:1                ; 4 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |top|game_loop:gl|counter[0]                                                                                                ;
-; 8:1                ; 16 bits   ; 80 LEs        ; 32 LEs               ; 48 LEs                 ; Yes        ; |top|game_loop:gl|vy[27]                                                                                                    ;
-; 3:1                ; 9 bits    ; 18 LEs        ; 18 LEs               ; 0 LEs                  ; No         ; |top|vga_display:v0|object:O1|obj_color[1]                                                                                  ;
-; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |top|vga_display:v0|object:O1|draw_frame                                                                                    ;
+; 5:1                ; 28 bits   ; 84 LEs        ; 28 LEs               ; 56 LEs                 ; Yes        ; |top|game_loop:gl|x[13]                                                                                                     ;
+; 5:1                ; 3 bits    ; 9 LEs         ; 6 LEs                ; 3 LEs                  ; Yes        ; |top|game_loop:gl|vx[4]                                                                                                     ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; Yes        ; |top|game_loop:gl|vx[19]                                                                                                    ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |top|game_loop:gl|vx[16]                                                                                                    ;
+; 10:1               ; 4 bits    ; 24 LEs        ; 8 LEs                ; 16 LEs                 ; Yes        ; |top|game_loop:gl|counter[0]                                                                                                ;
+; 11:1               ; 2 bits    ; 14 LEs        ; 8 LEs                ; 6 LEs                  ; Yes        ; |top|game_loop:gl|vy[0]                                                                                                     ;
+; 11:1               ; 11 bits   ; 77 LEs        ; 0 LEs                ; 77 LEs                 ; Yes        ; |top|game_loop:gl|vy[2]                                                                                                     ;
+; 11:1               ; 15 bits   ; 105 LEs       ; 30 LEs               ; 75 LEs                 ; Yes        ; |top|game_loop:gl|vy[14]                                                                                                    ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |top|vga_display:v0|object:O1|movement_frame.11                                                                             ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |top|vga_display:v0|object:O1|draw_frame                                                                                    ;
 ; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |top|vga_display:v0|tile_render:t0|y_Q                                                                                      ;
+; 4:1                ; 9 bits    ; 18 LEs        ; 18 LEs               ; 0 LEs                  ; No         ; |top|vga_display:v0|object:O1|obj_color[8]                                                                                  ;
 ; 9:1                ; 9 bits    ; 54 LEs        ; 54 LEs               ; 0 LEs                  ; No         ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_oen1:auto_generated|mux_8hb:mux3|l4_w8_n0_mux_dataout ;
 ; 11:1               ; 9 bits    ; 63 LEs        ; 63 LEs               ; 0 LEs                  ; No         ; |top|vga_display:v0|comb                                                                                                    ;
-; 9:1                ; 3 bits    ; 18 LEs        ; 12 LEs               ; 6 LEs                  ; No         ; |top|game_loop:gl|player_state                                                                                              ;
+; 12:1               ; 4 bits    ; 32 LEs        ; 16 LEs               ; 16 LEs                 ; No         ; |top|game_loop:gl|player_state                                                                                              ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------+
 
 
@@ -715,6 +746,15 @@ Encoding Type:  One-Hot
 
 +--------------------------------------------------------------------------------------------------------------------------------+
 ; Source assignments for vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component|altsyncram_05h1:auto_generated ;
++---------------------------------+--------------------+------+------------------------------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                                               ;
++---------------------------------+--------------------+------+------------------------------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                                                ;
++---------------------------------+--------------------+------+------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------+
+; Source assignments for vga_display:v0|object:O1|object_mem:Dash|altsyncram:altsyncram_component|altsyncram_44h1:auto_generated ;
 +---------------------------------+--------------------+------+------------------------------------------------------------------+
 ; Assignment                      ; Value              ; From ; To                                                               ;
 +---------------------------------+--------------------+------+------------------------------------------------------------------+
@@ -1186,6 +1226,79 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; WIDTH_ECCSTATUS                    ; 3                     ; Untyped                                                  ;
 ; DEVICE_FAMILY                      ; Cyclone V             ; Untyped                                                  ;
 ; CBXI_PARAMETER                     ; altsyncram_05h1       ; Untyped                                                  ;
++------------------------------------+-----------------------+----------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: vga_display:v0|object:O1|object_mem:Dash ;
++----------------+-----------------------+----------------------------------------------+
+; Parameter Name ; Value                 ; Type                                         ;
++----------------+-----------------------+----------------------------------------------+
+; n              ; 9                     ; Signed Integer                               ;
+; Mn             ; 8                     ; Signed Integer                               ;
+; INIT_FILE      ; ./MIF/sprite_dash.mif ; String                                       ;
++----------------+-----------------------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: vga_display:v0|object:O1|object_mem:Dash|altsyncram:altsyncram_component ;
++------------------------------------+-----------------------+----------------------------------------------------------+
+; Parameter Name                     ; Value                 ; Type                                                     ;
++------------------------------------+-----------------------+----------------------------------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                     ; Untyped                                                  ;
+; AUTO_CARRY_CHAINS                  ; ON                    ; AUTO_CARRY                                               ;
+; IGNORE_CARRY_BUFFERS               ; OFF                   ; IGNORE_CARRY                                             ;
+; AUTO_CASCADE_CHAINS                ; ON                    ; AUTO_CASCADE                                             ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                   ; IGNORE_CASCADE                                           ;
+; WIDTH_BYTEENA                      ; 1                     ; Untyped                                                  ;
+; OPERATION_MODE                     ; ROM                   ; Untyped                                                  ;
+; WIDTH_A                            ; 9                     ; Signed Integer                                           ;
+; WIDTHAD_A                          ; 8                     ; Signed Integer                                           ;
+; NUMWORDS_A                         ; 256                   ; Signed Integer                                           ;
+; OUTDATA_REG_A                      ; UNREGISTERED          ; Untyped                                                  ;
+; ADDRESS_ACLR_A                     ; NONE                  ; Untyped                                                  ;
+; OUTDATA_ACLR_A                     ; NONE                  ; Untyped                                                  ;
+; WRCONTROL_ACLR_A                   ; NONE                  ; Untyped                                                  ;
+; INDATA_ACLR_A                      ; NONE                  ; Untyped                                                  ;
+; BYTEENA_ACLR_A                     ; NONE                  ; Untyped                                                  ;
+; WIDTH_B                            ; 1                     ; Untyped                                                  ;
+; WIDTHAD_B                          ; 1                     ; Untyped                                                  ;
+; NUMWORDS_B                         ; 1                     ; Untyped                                                  ;
+; INDATA_REG_B                       ; CLOCK1                ; Untyped                                                  ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                ; Untyped                                                  ;
+; RDCONTROL_REG_B                    ; CLOCK1                ; Untyped                                                  ;
+; ADDRESS_REG_B                      ; CLOCK1                ; Untyped                                                  ;
+; OUTDATA_REG_B                      ; UNREGISTERED          ; Untyped                                                  ;
+; BYTEENA_REG_B                      ; CLOCK1                ; Untyped                                                  ;
+; INDATA_ACLR_B                      ; NONE                  ; Untyped                                                  ;
+; WRCONTROL_ACLR_B                   ; NONE                  ; Untyped                                                  ;
+; ADDRESS_ACLR_B                     ; NONE                  ; Untyped                                                  ;
+; OUTDATA_ACLR_B                     ; NONE                  ; Untyped                                                  ;
+; RDCONTROL_ACLR_B                   ; NONE                  ; Untyped                                                  ;
+; BYTEENA_ACLR_B                     ; NONE                  ; Untyped                                                  ;
+; WIDTH_BYTEENA_A                    ; 1                     ; Signed Integer                                           ;
+; WIDTH_BYTEENA_B                    ; 1                     ; Untyped                                                  ;
+; RAM_BLOCK_TYPE                     ; AUTO                  ; Untyped                                                  ;
+; BYTE_SIZE                          ; 8                     ; Untyped                                                  ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE             ; Untyped                                                  ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ  ; Untyped                                                  ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ  ; Untyped                                                  ;
+; INIT_FILE                          ; ./MIF/sprite_dash.mif ; Untyped                                                  ;
+; INIT_FILE_LAYOUT                   ; PORT_A                ; Untyped                                                  ;
+; MAXIMUM_DEPTH                      ; 0                     ; Untyped                                                  ;
+; CLOCK_ENABLE_INPUT_A               ; BYPASS                ; Untyped                                                  ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL                ; Untyped                                                  ;
+; CLOCK_ENABLE_OUTPUT_A              ; BYPASS                ; Untyped                                                  ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL                ; Untyped                                                  ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN       ; Untyped                                                  ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN       ; Untyped                                                  ;
+; ENABLE_ECC                         ; FALSE                 ; Untyped                                                  ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                 ; Untyped                                                  ;
+; WIDTH_ECCSTATUS                    ; 3                     ; Untyped                                                  ;
+; DEVICE_FAMILY                      ; Cyclone V             ; Untyped                                                  ;
+; CBXI_PARAMETER                     ; altsyncram_44h1       ; Untyped                                                  ;
 +------------------------------------+-----------------------+----------------------------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
@@ -1799,7 +1912,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-------------------------------------------+------------------------------------------------------------------------------+
 ; Name                                      ; Value                                                                        ;
 +-------------------------------------------+------------------------------------------------------------------------------+
-; Number of entity instances                ; 7                                                                            ;
+; Number of entity instances                ; 8                                                                            ;
 ; Entity Instance                           ; tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component                    ;
 ;     -- OPERATION_MODE                     ; BIDIR_DUAL_PORT                                                              ;
 ;     -- WIDTH_A                            ; 4                                                                            ;
@@ -1845,6 +1958,17 @@ Note: In order to hide this table in the UI and the text report file, please set
 ;     -- RAM_BLOCK_TYPE                     ; AUTO                                                                         ;
 ;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                                                    ;
 ; Entity Instance                           ; vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component     ;
+;     -- OPERATION_MODE                     ; ROM                                                                          ;
+;     -- WIDTH_A                            ; 9                                                                            ;
+;     -- NUMWORDS_A                         ; 256                                                                          ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                                                 ;
+;     -- WIDTH_B                            ; 1                                                                            ;
+;     -- NUMWORDS_B                         ; 1                                                                            ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                                                       ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                                                 ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                                                         ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                                                    ;
+; Entity Instance                           ; vga_display:v0|object:O1|object_mem:Dash|altsyncram:altsyncram_component     ;
 ;     -- OPERATION_MODE                     ; ROM                                                                          ;
 ;     -- WIDTH_A                            ; 9                                                                            ;
 ;     -- NUMWORDS_A                         ; 256                                                                          ;
@@ -2023,31 +2147,33 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-----------------------+-----------------------------+
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
-; arriav_ff             ; 293                         ;
+; arriav_ff             ; 332                         ;
 ;     CLR SCLR          ; 10                          ;
-;     ENA               ; 61                          ;
+;     ENA               ; 76                          ;
 ;     ENA CLR SCLR      ; 10                          ;
-;     ENA SCLR          ; 118                         ;
-;     SCLR              ; 47                          ;
+;     ENA SCLR          ; 113                         ;
+;     ENA SCLR SLD      ; 26                          ;
+;     SCLR              ; 49                          ;
+;     SLD               ; 1                           ;
 ;     plain             ; 47                          ;
 ; arriav_io_obuf        ; 2                           ;
-; arriav_lcell_comb     ; 620                         ;
-;     arith             ; 201                         ;
+; arriav_lcell_comb     ; 708                         ;
+;     arith             ; 213                         ;
 ;         0 data inputs ; 2                           ;
-;         1 data inputs ; 120                         ;
-;         2 data inputs ; 59                          ;
+;         1 data inputs ; 106                         ;
+;         2 data inputs ; 85                          ;
 ;         3 data inputs ; 7                           ;
 ;         4 data inputs ; 9                           ;
 ;         5 data inputs ; 4                           ;
-;     extend            ; 2                           ;
-;         7 data inputs ; 2                           ;
-;     normal            ; 406                         ;
+;     extend            ; 4                           ;
+;         7 data inputs ; 4                           ;
+;     normal            ; 480                         ;
 ;         0 data inputs ; 2                           ;
-;         2 data inputs ; 36                          ;
-;         3 data inputs ; 59                          ;
-;         4 data inputs ; 94                          ;
-;         5 data inputs ; 77                          ;
-;         6 data inputs ; 138                         ;
+;         2 data inputs ; 53                          ;
+;         3 data inputs ; 42                          ;
+;         4 data inputs ; 104                         ;
+;         5 data inputs ; 92                          ;
+;         6 data inputs ; 187                         ;
 ;     shared            ; 11                          ;
 ;         0 data inputs ; 1                           ;
 ;         1 data inputs ; 2                           ;
@@ -2055,10 +2181,10 @@ Note: In order to hide this table in the UI and the text report file, please set
 ;         3 data inputs ; 1                           ;
 ; boundary_port         ; 98                          ;
 ; generic_pll           ; 1                           ;
-; stratixv_ram_block    ; 220                         ;
+; stratixv_ram_block    ; 229                         ;
 ;                       ;                             ;
 ; Max LUT depth         ; 6.80                        ;
-; Average LUT depth     ; 3.06                        ;
+; Average LUT depth     ; 3.47                        ;
 +-----------------------+-----------------------------+
 
 
@@ -2067,7 +2193,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:01     ;
+; Top            ; 00:00:02     ;
 +----------------+--------------+
 
 
@@ -2077,7 +2203,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
-    Info: Processing started: Thu Dec  3 21:03:00 2026
+    Info: Processing started: Thu Dec  3 23:26:03 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off visual_display -c visual_display
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 6 of the 6 processors detected
@@ -2091,7 +2217,7 @@ Info (12021): Found 1 design units, including 1 entities, in source file rom1024
     Info (12023): Found entity 1: rom1024x4 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/rom1024x4.v Line: 40
 Info (12021): Found 2 design units, including 2 entities, in source file top.v
     Info (12023): Found entity 1: top File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 1
-    Info (12023): Found entity 2: sync_vblank File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 98
+    Info (12023): Found entity 2: sync_vblank File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 100
 Info (12021): Found 1 design units, including 1 entities, in source file seg7.v
     Info (12023): Found entity 1: seg7 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/seg7.v Line: 1
 Warning (10275): Verilog HDL Module Instantiation warning at KB_Handler.v(48): ignored dangling comma in List of Port Connections File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/KB_Handler.v Line: 48
@@ -2099,7 +2225,7 @@ Info (12021): Found 1 design units, including 1 entities, in source file kb_hand
     Info (12023): Found entity 1: KB_Handler File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/KB_Handler.v Line: 1
 Info (12021): Found 2 design units, including 2 entities, in source file game_loop.v
     Info (12023): Found entity 1: game_loop File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/game_loop.v Line: 1
-    Info (12023): Found entity 2: frame_clock File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/game_loop.v Line: 125
+    Info (12023): Found entity 2: frame_clock File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/game_loop.v Line: 203
 Info (12021): Found 1 design units, including 1 entities, in source file vga_adapter/vga_pll.v
     Info (12023): Found entity 1: vga_pll File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_pll.v Line: 36
 Info (12021): Found 1 design units, including 1 entities, in source file vga_adapter/vga_controller.v
@@ -2114,10 +2240,10 @@ Info (12021): Found 1 design units, including 1 entities, in source file object_
     Info (12023): Found entity 1: object_mem File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 1
 Info (12021): Found 5 design units, including 5 entities, in source file vga_display.v
     Info (12023): Found entity 1: vga_display File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 6
-    Info (12023): Found entity 2: sync File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 104
-    Info (12023): Found entity 3: regn File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 123
-    Info (12023): Found entity 4: counter_ud File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 139
-    Info (12023): Found entity 5: object File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 159
+    Info (12023): Found entity 2: sync File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 105
+    Info (12023): Found entity 3: regn File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 124
+    Info (12023): Found entity 4: counter_ud File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 140
+    Info (12023): Found entity 5: object File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 160
 Info (12021): Found 1 design units, including 1 entities, in source file tile_map.v
     Info (12023): Found entity 1: tile_map File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tile_map.v Line: 7
 Info (12021): Found 1 design units, including 1 entities, in source file tileset_mem.v
@@ -2130,8 +2256,8 @@ Info (12128): Elaborating entity "PS2_Controller" for hierarchy "KB_Handler:kb|P
 Info (12128): Elaborating entity "Altera_UP_PS2_Data_In" for hierarchy "KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Data_In:PS2_Data_In" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/PS2_Controller/PS2_Controller.v Line: 246
 Info (12128): Elaborating entity "Altera_UP_PS2_Command_Out" for hierarchy "KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/PS2_Controller/PS2_Controller.v Line: 266
 Info (12128): Elaborating entity "seg7" for hierarchy "KB_Handler:kb|seg7:h0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/KB_Handler.v Line: 99
-Info (12128): Elaborating entity "game_loop" for hierarchy "game_loop:gl" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 53
-Info (12128): Elaborating entity "tile_map" for hierarchy "tile_map:t0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 64
+Info (12128): Elaborating entity "game_loop" for hierarchy "game_loop:gl" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 54
+Info (12128): Elaborating entity "tile_map" for hierarchy "tile_map:t0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 65
 Info (12128): Elaborating entity "rom1024x4" for hierarchy "tile_map:t0|rom1024x4:rom" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tile_map.v Line: 22
 Info (12128): Elaborating entity "altsyncram" for hierarchy "tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/rom1024x4.v Line: 94
 Info (12130): Elaborated megafunction instantiation "tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/rom1024x4.v Line: 94
@@ -2164,7 +2290,7 @@ Info (12133): Instantiated megafunction "tile_map:t0|rom1024x4:rom|altsyncram:al
 Warning (12125): Using design file db/altsyncram_eba2.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
     Info (12023): Found entity 1: altsyncram_eba2 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_eba2.tdf Line: 28
 Info (12128): Elaborating entity "altsyncram_eba2" for hierarchy "tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component|altsyncram_eba2:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
-Info (12128): Elaborating entity "vga_display" for hierarchy "vga_display:v0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 84
+Info (12128): Elaborating entity "vga_display" for hierarchy "vga_display:v0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 86
 Info (12128): Elaborating entity "sync" for hierarchy "vga_display:v0|sync:draw_button" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 40
 Info (12128): Elaborating entity "tile_render" for hierarchy "vga_display:v0|tile_render:t0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 54
 Info (12128): Elaborating entity "tileset_mem" for hierarchy "vga_display:v0|tile_render:t0|tileset_mem:m0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tile_render.v Line: 49
@@ -2188,17 +2314,17 @@ Info (12133): Instantiated megafunction "vga_display:v0|tile_render:t0|tileset_m
 Warning (12125): Using design file db/altsyncram_9qg1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
     Info (12023): Found entity 1: altsyncram_9qg1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_9qg1.tdf Line: 28
 Info (12128): Elaborating entity "altsyncram_9qg1" for hierarchy "vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component|altsyncram_9qg1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
-Info (12128): Elaborating entity "object" for hierarchy "vga_display:v0|object:O1" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 73
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(192): object "X_initial" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 192
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(192): object "Y_initial" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 192
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(198): object "obj_x_load" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 198
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(198): object "obj_y_load" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 198
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(198): object "obj_x_enable" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 198
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(198): object "obj_y_enable" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 198
-Warning (10230): Verilog HDL assignment warning at vga_display.v(206): truncated value with size 32 to match size of target (9) File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 206
+Info (12128): Elaborating entity "object" for hierarchy "vga_display:v0|object:O1" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 74
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(193): object "X_initial" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 193
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(193): object "Y_initial" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 193
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(199): object "obj_x_load" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 199
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(199): object "obj_y_load" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 199
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(199): object "obj_x_enable" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 199
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(199): object "obj_y_enable" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 199
 Warning (10230): Verilog HDL assignment warning at vga_display.v(207): truncated value with size 32 to match size of target (9) File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 207
-Info (12128): Elaborating entity "counter_ud" for hierarchy "vga_display:v0|object:O1|counter_ud:U3" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 237
-Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Default" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 374
+Warning (10230): Verilog HDL assignment warning at vga_display.v(208): truncated value with size 32 to match size of target (9) File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 208
+Info (12128): Elaborating entity "counter_ud" for hierarchy "vga_display:v0|object:O1|counter_ud:U3" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 238
+Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Default" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 375
 Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
 Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
 Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
@@ -2219,7 +2345,7 @@ Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Def
 Warning (12125): Using design file db/altsyncram_9eh1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
     Info (12023): Found entity 1: altsyncram_9eh1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_9eh1.tdf Line: 28
 Info (12128): Elaborating entity "altsyncram_9eh1" for hierarchy "vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component|altsyncram_9eh1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
-Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Walk" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 380
+Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Walk" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 381
 Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
 Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
 Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
@@ -2240,7 +2366,7 @@ Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Wal
 Warning (12125): Using design file db/altsyncram_e8h1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
     Info (12023): Found entity 1: altsyncram_e8h1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_e8h1.tdf Line: 28
 Info (12128): Elaborating entity "altsyncram_e8h1" for hierarchy "vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component|altsyncram_e8h1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
-Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Jump" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 386
+Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Jump" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 387
 Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
 Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
 Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
@@ -2261,9 +2387,30 @@ Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Jum
 Warning (12125): Using design file db/altsyncram_05h1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
     Info (12023): Found entity 1: altsyncram_05h1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_05h1.tdf Line: 28
 Info (12128): Elaborating entity "altsyncram_05h1" for hierarchy "vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component|altsyncram_05h1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
-Info (12128): Elaborating entity "regn" for hierarchy "vga_display:v0|object:O1|regn:U7" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 428
-Info (12128): Elaborating entity "regn" for hierarchy "vga_display:v0|object:O1|regn:U9" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 435
-Info (12128): Elaborating entity "background_mem" for hierarchy "vga_display:v0|object:O1|background_mem:b0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 473
+Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Dash" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 393
+Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|object_mem:Dash|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
+Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|object_mem:Dash|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
+Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Dash|altsyncram:altsyncram_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
+    Info (12134): Parameter "address_aclr_a" = "NONE"
+    Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
+    Info (12134): Parameter "clock_enable_output_a" = "BYPASS"
+    Info (12134): Parameter "init_file" = "./MIF/sprite_dash.mif"
+    Info (12134): Parameter "intended_device_family" = "Cyclone V"
+    Info (12134): Parameter "lpm_hint" = "ENABLE_RUNTIME_MOD=NO"
+    Info (12134): Parameter "lpm_type" = "altsyncram"
+    Info (12134): Parameter "numwords_a" = "256"
+    Info (12134): Parameter "operation_mode" = "ROM"
+    Info (12134): Parameter "outdata_aclr_a" = "NONE"
+    Info (12134): Parameter "outdata_reg_a" = "UNREGISTERED"
+    Info (12134): Parameter "widthad_a" = "8"
+    Info (12134): Parameter "width_a" = "9"
+    Info (12134): Parameter "width_byteena_a" = "1"
+Warning (12125): Using design file db/altsyncram_44h1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: altsyncram_44h1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_44h1.tdf Line: 28
+Info (12128): Elaborating entity "altsyncram_44h1" for hierarchy "vga_display:v0|object:O1|object_mem:Dash|altsyncram:altsyncram_component|altsyncram_44h1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
+Info (12128): Elaborating entity "regn" for hierarchy "vga_display:v0|object:O1|regn:U7" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 437
+Info (12128): Elaborating entity "regn" for hierarchy "vga_display:v0|object:O1|regn:U9" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 444
+Info (12128): Elaborating entity "background_mem" for hierarchy "vga_display:v0|object:O1|background_mem:b0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 482
 Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/background_mem.v Line: 35
 Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/background_mem.v Line: 35
 Info (12133): Instantiated megafunction "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/background_mem.v Line: 35
@@ -2290,7 +2437,7 @@ Info (12128): Elaborating entity "decode_g2a" for hierarchy "vga_display:v0|obje
 Warning (12125): Using design file db/mux_8hb.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
     Info (12023): Found entity 1: mux_8hb File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/mux_8hb.tdf Line: 23
 Info (12128): Elaborating entity "mux_8hb" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_rch1:auto_generated|mux_8hb:mux2" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_rch1.tdf Line: 41
-Info (12128): Elaborating entity "vga_adapter" for hierarchy "vga_display:v0|vga_adapter:VGA" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 92
+Info (12128): Elaborating entity "vga_adapter" for hierarchy "vga_display:v0|vga_adapter:VGA" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 93
 Info (12128): Elaborating entity "vga_address_translator" for hierarchy "vga_display:v0|vga_adapter:VGA|vga_address_translator:user_input_translator" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_adapter.v Line: 129
 Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_adapter.v Line: 152
 Info (12130): Elaborated megafunction instantiation "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_adapter.v Line: 152
@@ -2335,7 +2482,7 @@ Warning (12125): Using design file db/altpll_80u.tdf, which is not specified as 
     Info (12023): Found entity 1: altpll_80u File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altpll_80u.tdf Line: 26
 Info (12128): Elaborating entity "altpll_80u" for hierarchy "vga_display:v0|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component|altpll_80u:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altpll.tdf Line: 898
 Info (12128): Elaborating entity "vga_controller" for hierarchy "vga_display:v0|vga_adapter:VGA|vga_controller:controller" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_adapter.v Line: 190
-Info (12128): Elaborating entity "sync_vblank" for hierarchy "sync_vblank:svb" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 86
+Info (12128): Elaborating entity "sync_vblank" for hierarchy "sync_vblank:svb" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 88
 Warning (12241): 2 hierarchies have connectivity warnings - see the Connectivity Checks report folder
 Warning (13024): Output pins are stuck at VCC or GND
     Warning (13410): Pin "LEDR[6]" is stuck at GND File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 24
@@ -2349,7 +2496,7 @@ Warning (13024): Output pins are stuck at VCC or GND
     Warning (13410): Pin "VGA_B[1]" is stuck at GND File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 25
     Warning (13410): Pin "VGA_SYNC_N" is stuck at VCC File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 26
 Info (286030): Timing-Driven Synthesis is running
-Info (17049): 29 registers lost all their fanouts during netlist optimizations.
+Info (17049): 33 registers lost all their fanouts during netlist optimizations.
 Info (17036): Removed 1 MSB VCC or GND address nodes from RAM block "tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component|altsyncram_eba2:auto_generated|ALTSYNCRAM" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_eba2.tdf Line: 35
 Warning (20013): Ignored 571 assignments for entity "DE1_SoC" -- entity does not exist in design
     Warning (20014): Assignment for entity set_instance_assignment -name PACKAGE_SKEW_COMPENSATION OFF -to HPS_DDR3_ADDR[0] -entity DE1_SoC was ignored
@@ -2942,18 +3089,18 @@ Warning (21074): Design contains 13 input pin(s) that do not drive logic
     Warning (15610): No output dependent on input pin "KEY[1]" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 18
     Warning (15610): No output dependent on input pin "KEY[2]" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 18
     Warning (15610): No output dependent on input pin "KEY[3]" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 18
-Info (21057): Implemented 1029 device resources after synthesis - the final resource count might be different
+Info (21057): Implemented 1142 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 15 input pins
     Info (21059): Implemented 81 output pins
     Info (21060): Implemented 2 bidirectional pins
-    Info (21061): Implemented 710 logic cells
-    Info (21064): Implemented 220 RAM segments
+    Info (21061): Implemented 814 logic cells
+    Info (21064): Implemented 229 RAM segments
     Info (21065): Implemented 1 PLLs
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 620 warnings
-    Info: Peak virtual memory: 4947 megabytes
-    Info: Processing ended: Thu Dec  3 21:03:52 2026
-    Info: Elapsed time: 00:00:52
-    Info: Total CPU time (on all processors): 00:00:24
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 621 warnings
+    Info: Peak virtual memory: 4968 megabytes
+    Info: Processing ended: Thu Dec  3 23:26:48 2026
+    Info: Elapsed time: 00:00:45
+    Info: Total CPU time (on all processors): 00:00:23
 
 
 +------------------------------------------+
