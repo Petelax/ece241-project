@@ -52,7 +52,7 @@ module collision (
     output reg done;
 
 
-    localparam signed [31:0] W = 32'd16 << 16;
+    localparam signed [31:0] W = 32'd14 << 16;
     localparam signed [31:0] H = 32'd16 << 16;
     localparam signed [31:0] TILE_SIZE = 32'd16 << 16;
     localparam signed [31:0] MAX_X = (32'd320 << 16) - W;
@@ -73,7 +73,7 @@ module collision (
     wire solid, hazard, blocked;
 
     assign hazard = (tile_id == 4'd5 || tile_id == 4'd6 || tile_id == 4'd7 || tile_id == 4'd8);
-    assign solid = (tile_id != 0) && !hazard;
+    assign solid = (tile_id != 0) && !hazard && (tile_id != 14);
     assign blocked = solid_found || solid;
 
     wire signed [31:0] next_x, next_y, clamped_x, clamped_y;
