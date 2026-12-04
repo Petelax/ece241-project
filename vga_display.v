@@ -54,17 +54,19 @@ module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLAN
 			game_started <= 1'b1;
 	end
 
-	// Keep game logic running while a pickup triggers one level redraw.
     reg level_ready = 0;
+	
     always @(posedge CLOCK_50) begin
-        if (!Resetn) level_ready <= 0;
-        else if (game_started && map_done) level_ready <= 1;
+        if (!Resetn) 
+			level_ready <= 0;
+        else if (game_started && map_done) 
+			level_ready <= 1;
     end
+	
     assign start_game = Resetn && game_started && level_ready;
     wire draw_object = start_game && map_done;
 
-    // Follow the object's registered coordinates through the tile map ROM
-    // (two clocks) and the tileset ROM (one more clock).
+    // Follow the object's registered coordinates through the tile map and the tileset ROM 
     wire [8:0] object_cell = O1_y[8:4] * 9'd20 + O1_x[8:4];
     reg [8:0] cell_1, cell_2;
     reg [7:0] local_1, local_2;
@@ -73,24 +75,37 @@ module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLAN
     reg [2:0] writes, restores;
     reg [1:0] drawing;
     reg tile_visible;
+	
     localparam MUSHROOM = 4'hE;
     reg [299:0] collected;
     wire pickup = draw_object && drawing[1] &&
                   tile_map_id == MUSHROOM && !collected[cell_2];
+				  
+	// shift register to sync sprite data with ROM
     always @(posedge CLOCK_50) begin
-        if (!Resetn) collected <= 0;
-        else if (pickup) collected[cell_2] <= 1'b1;
-
-        cell_1 <= object_cell;
-        cell_2 <= cell_1;
-        local_1 <= {O1_y[3:0], O1_x[3:0]};
-        local_2 <= local_1;
-        x_1 <= O1_x; x_2 <= x_1; x_3 <= x_2;
-        y_1 <= O1_y; y_2 <= y_1; y_3 <= y_2;
-        color_1 <= O1_color; color_2 <= color_1; color_3 <= color_2;
-        bg_1 <= bg_color; bg_2 <= bg_1; bg_3 <= bg_2;
-        tile_visible <= tile_map_id != 0 &&
-                        (tile_map_id != MUSHROOM || !collected[cell_2]);
+        if (!Resetn) 
+			collected <= 0;
+        else if (pickup) 
+			collected[cell_2] <= 1'b1;
+			cell_1 <= object_cell;
+			cell_2 <= cell_1;
+			
+			// 2 clock edges from map
+			local_1 <= {O1_y[3:0], O1_x[3:0]};
+			local_2 <= local_1;
+			x_1 <= O1_x; 
+			x_2 <= x_1; 
+			x_3 <= x_2;
+			y_1 <= O1_y; 
+			y_2 <= y_1; 
+			y_3 <= y_2;
+			color_1 <= O1_color; 
+			color_2 <= color_1; 
+			color_3 <= color_2;
+			bg_1 <= bg_color; 
+			bg_2 <= bg_1; 
+			bg_3 <= bg_2;
+			tile_visible <= (tile_map_id != 0) && (tile_map_id != MUSHROOM || !collected[cell_2]);
 
         if (!draw_object || pickup) begin
             writes <= 0;
