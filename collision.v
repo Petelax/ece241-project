@@ -72,9 +72,10 @@ module collision (
     reg signed [31:0] dx, dy, probe_x, probe_y;
 
     wire solid, hazard, blocked;
+    wire in_bounds;
 
-    assign hazard = (tile_id == 4'd5 || tile_id == 4'd6 || tile_id == 4'd7 || tile_id == 4'd8);
-    assign solid = (tile_id != 0) && !hazard && (tile_id != 14);
+    assign hazard = in_bounds && (tile_id == 4'd5 || tile_id == 4'd6 || tile_id == 4'd7 || tile_id == 4'd8);
+    assign solid = in_bounds && (tile_id != 0) && !hazard && (tile_id != 14);
     assign blocked = solid_found || solid;
 
     wire signed [31:0] next_x, next_y, clamped_x, clamped_y;
@@ -83,6 +84,7 @@ module collision (
     assign next_y = resolved_y + dy;
     assign clamped_x = (next_x < 0) ? 0 : ((next_x > MAX_X) ? MAX_X : next_x);
     assign clamped_y = (next_y < 0) ? 0 : ((next_y > MAX_Y) ? MAX_Y : next_y);
+
 
     always @ (*) begin
         probe_x = resolved_x;
@@ -114,9 +116,13 @@ module collision (
 
     wire [4:0] col = probe_x[24:20];
     wire [4:0] row = probe_y[24:20];
+
+    assign in_bounds = (row < 15) && (col < 20);
+
     wire signed [31:0] tx = {7'b0, col, 20'b0};
     wire signed [31:0] ty = {7'b0, row, 20'b0};
 
+    
     assign tile_address = row < 15 && col < 20 ? row * 9'd20 + col : 9'd0;
 
     always @(posedge CLOCK_50) begin
