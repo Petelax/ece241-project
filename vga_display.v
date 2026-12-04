@@ -3,12 +3,13 @@
 // 320 x 240 display, 9-bit RGB colour.
 // KEY[0]: reset. KEY[1]: draw sprite at its starting position.
 // no keyboard yet
-module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK, tile_map_address, tile_map_id, player_x, player_y, vblank, moving, in_air);
+module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLANK_N, VGA_SYNC_N, VGA_CLK, tile_map_address, tile_map_id, player_x, player_y, vblank, moving, in_air, dashing, start_game);
 					
 	input wire CLOCK_50;
 	input wire [3:0] KEY;
 	
-	wire Resetn, draw_sprite;
+	wire Resetn, start_pressed;
+	output wire start_game;
 	
 	// VGA
 	output wire [7:0] VGA_R, VGA_G, VGA_B;
@@ -20,7 +21,7 @@ module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLAN
 
     // PLAYER
     input wire [8:0] player_x, player_y;
-	input wire moving, in_air;
+	input wire moving, in_air, dashing;
 
     output wire vblank;
 	
@@ -34,31 +35,72 @@ module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLAN
 	wire [8:0] map_color;
 	wire map_write, map_done;
 	
-	// ps2 keyboard control (to be updated)
-	
+	// controls
 	assign Resetn = KEY[0];
-	sync draw_button (~KEY[1], Resetn, CLOCK_50, draw_sprite);
+	sync start_button (~KEY[1], Resetn, CLOCK_50, start_pressed);
 	
+	// TITLE SCREEN
+	reg game_started = 1'b0;
+	wire scan_write;
+	wire [8:0] scan_tile_address;
+	wire [16:0] screen_address, sprite_bg_address;
+	wire [8:0] bg_color, title_color, screen_color;
+	
+
+	always @(posedge CLOCK_50) begin
+		if (!Resetn)
+			game_started <= 1'b0;
+		else if (start_pressed)
+			game_started <= 1'b1;
+	end
+
+	assign start_game = Resetn && game_started && map_done;
+
+	// Use the tile renderer's existing screen coordinates.
+	assign screen_address = map_y * 17'd320 + map_x;
+	assign tile_map_address = game_started ? scan_tile_address : 9'd0;
+
+	// call title background
+	background_mem title (
+		.address(screen_address),
+		.clock(CLOCK_50),
+		.q(title_color)
+	);
+	defparam title.INIT_FILE = "./MIF/title_screen.mif";
+
+	// normal game background
+	background_mem bg (
+		.address(start_game ? sprite_bg_address : screen_address),
+		.clock(CLOCK_50),
+		.q(bg_color)
+	);
+	defparam bg.INIT_FILE = "./MIF/mushrooms_bg.mif";
+
+	assign screen_color = !game_started ? title_color : (map_write ? map_color : bg_color);
+				
 	
 	// draw to tiles
 	tile_render t0 (
 		.Clock(CLOCK_50),
-		.Resetn(Resetn),
+		.Resetn(Resetn && (game_started || !start_pressed)),
 		.pixel_x(map_x),
 		.pixel_y(map_y),
 		.pixel_color(map_color),
 		.pixel_write(map_write),
+		.pixel_ready(scan_write),
 		.done(map_done),
-		.tile_map_address(tile_map_address), 
-		.tile_map_id(tile_map_id)
+		.tile_map_address(scan_tile_address),
+		.tile_map_id(game_started ? tile_map_id : 4'd0)
 	);
 	
 	// instatiate the sprite (change this)
 	
 	object O1 (
-        .Resetn(Resetn),
-        .Clock(CLOCK_50),
-        .go(draw_sprite), // draw_sprite
+        .Resetn(start_game),
+        .background_address(sprite_bg_address),
+		.background_color(bg_color),
+		.Clock(CLOCK_50),
+		.go(1'b0),
         .dir(2'b00),
         .VGA_x(O1_x),
         .VGA_y(O1_y),
@@ -69,17 +111,18 @@ module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLAN
         .player_x(player_x),
         .player_y(player_y),
 		.moving(moving), 
-		.in_air(in_air)
+		.in_air(in_air), 
+		.dashing(dashing)
     );
 		
 	// connect to VGA controller
     vga_adapter VGA (
 		.resetn(Resetn),
 		.clock(CLOCK_50),
-		.color(map_done ? O1_color : map_color), // map_done ? O1_color : map_color
-		.x(map_done ? O1_x : map_x),
-		.y(map_done ? O1_y : map_y),
-		.write(map_done ? O1_write : map_write),
+		.color(start_game ? O1_color : screen_color), 
+		.x(start_game ? O1_x : map_x),
+		.y(start_game ? O1_y : map_y),
+		.write(Resetn && (start_game ? O1_write : scan_write)),
 		.VGA_R(VGA_R),
 		.VGA_G(VGA_G),
 		.VGA_B(VGA_B),
@@ -94,7 +137,7 @@ module vga_display (CLOCK_50, KEY, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS, VGA_BLAN
 	// background
 	defparam VGA.RESOLUTION = "320x240";
 	defparam VGA.COLOR_DEPTH = 9;
-	defparam VGA.BACKGROUND_IMAGE = "./MIF/mushrooms_bg.mif";
+	defparam VGA.BACKGROUND_IMAGE = "./MIF/title_screen.mif";
 
 
 endmodule 
@@ -156,7 +199,7 @@ module counter_ud (R, Clock, Resetn, L, Enable, Direction, Q);
 endmodule
 
 // only needs the updated object coordinates
-module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_write, ps2_rec, player_x, player_y, moving, in_air);
+module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_write, ps2_rec, player_x, player_y, moving, in_air, dashing, background_address, background_color);
 	
 	// -- parameters 
 	parameter OFFSET_X = 160;
@@ -185,8 +228,8 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 	output reg done_write;
 	input wire [1:0] dir;
 
-    input wire [8:0] player_x, player_y;
-	input wire moving, in_air;
+   input wire [8:0] player_x, player_y;
+	input wire moving, in_air, dashing;
 	
 	// -- objects
 	wire [8:0] X_initial, Y_initial;
@@ -205,6 +248,7 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 	// Initialize locations
 	assign X_initial = OFFSET_X;
 	assign Y_initial = OFFSET_Y;
+    reg [2:0] y_Q, Y_D;
     reg [8:0] obj_X, obj_Y;
 	
 	// flipping sprite (change which pixel is returned by ROM)
@@ -245,7 +289,6 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
     assign Down = (dir == DOWN);
 	
 	// FSM
-	reg [2:0] y_Q, Y_D;		
 	reg [1:0] draw_frame, movement_frame;
 	reg walk_frame;
 	reg [23:0] walk_timer;
@@ -368,7 +411,7 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 	// -- ANIMATION -- 
 	
 	// reads pixel color from object memory
-	wire [8:0] default_color, walk_color, jump_color;
+	wire [8:0] default_color, walk_color, jump_color, dash_color;
 	
 	// default
 	object_mem Default ({obj_YC, sprite_rom_x}, Clock, default_color);
@@ -388,12 +431,18 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 		defparam Jump.Mn = SPRITE_X_BITS + SPRITE_Y_BITS;
 		defparam Jump.INIT_FILE = "./MIF/sprite_jump.mif";
 		
+	// dash
+	object_mem Dash ({obj_YC, sprite_rom_x}, Clock, dash_color);
+		defparam Dash.n = 9;
+		defparam Dash.Mn = SPRITE_X_BITS + SPRITE_Y_BITS;
+		defparam Dash.INIT_FILE = "./MIF/sprite_dash.mif";
+		
 	assign obj_color = (draw_frame == 2'b01) ? walk_color :
-					   (draw_frame == 2'b10) ? jump_color : default_color;
+					   (draw_frame == 2'b10) ? jump_color : (draw_frame == 2'b11) ? dash_color : default_color;
 					   
 	// walking animation counter
 	always @(posedge Clock) begin
-		if (!Resetn || !moving || in_air) begin
+		if (!Resetn || !moving || in_air || dashing) begin
 			walk_timer <= 0;
 			walk_frame <= 1'b0;
 		end 
@@ -411,6 +460,8 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 			movement_frame = 2'b10;
 		else if (moving && walk_frame)
 			movement_frame = 2'b01;
+		else if (dashing)
+			movement_frame = 2'b11;
 		else 
 			movement_frame = 2'b00;
 	end
@@ -445,7 +496,7 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 			erase_delay <= erase;
 	end
 	 
-	wire [8:0] background_color;
+	input wire [8:0] background_color;
 	// select color for the pixel stored in the ROM	 
 	wire transparent_pixel;
 	assign transparent_pixel = (obj_color == 9'b111000111) || (obj_color == 9'h186);
@@ -461,19 +512,9 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
 	assign background_x = obj_X + obj_XC;
 	assign background_y = obj_Y + obj_YC;
 	 
-	wire [16:0] background_address;
+	output wire [16:0] background_address;
 	 
 	assign background_address = background_y * 17'd320 + background_x;
 
-	// read pixel colour from the background ROM
-	background_mem b0 (
-		.address(background_address),
-		.clock(Clock),
-		.q(background_color)
-	);
-	 
-
 endmodule
-	
-	
-	
+`default_nettype wire

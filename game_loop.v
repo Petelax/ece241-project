@@ -11,20 +11,24 @@ module game_loop (
     in_air,
 
     tile_address,
-    tile_id
+    tile_id,
+
+	dashing
 );
     input CLOCK_50;
     input [7:0] keyboard;
     output reg [31:0] player_x, player_y;
     input clk_en;
 
-    output wire moving, in_air;
+    output wire moving, in_air, dashing;
 
     output [8:0] tile_address;
     input [3:0] tile_id;
 
     assign moving = (vx != 32'sd0);
     assign in_air = (player_state == JUMPING) || (player_state == FALLING);
+	 //assign dashing = (player_state == DASHING);
+	 assign dashing = (dashes_left == 2'b0);
 
     // wire clk_en;
 

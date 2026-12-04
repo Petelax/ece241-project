@@ -1,6 +1,6 @@
 // gives color of the tiles
 
-module tile_render (Clock, Resetn, pixel_x, pixel_y, pixel_color, pixel_write, done, tile_map_address, tile_map_id);
+module tile_render (Clock, Resetn, pixel_x, pixel_y, pixel_color, pixel_write, done, tile_map_address, tile_map_id, pixel_ready);
 
 	// FSM parameters
 	parameter A = 2'b00, B = 2'b01, C = 2'b10, WAIT = 2'b11;
@@ -9,7 +9,7 @@ module tile_render (Clock, Resetn, pixel_x, pixel_y, pixel_color, pixel_write, d
 
     output reg [8:0] pixel_x, pixel_y;
     output wire [8:0] pixel_color;
-    output wire pixel_write;
+    output wire pixel_write, pixel_ready;
     output reg done;
 	 
 	 // TILE MAP
@@ -51,7 +51,8 @@ module tile_render (Clock, Resetn, pixel_x, pixel_y, pixel_color, pixel_write, d
 	// FSM
 	reg [1:0] y_Q, Y_D;
 	
-	assign pixel_write = Resetn && ~done && (y_Q == C) && (tile_id != 4'd0) && !transparent_pixel;
+	assign pixel_ready = Resetn && !done && (y_Q == C);
+	assign pixel_write = pixel_ready && (tile_id != 4'd0) && !transparent_pixel;
 	
 	always @(*) begin
 		case(y_Q)

@@ -39,22 +39,23 @@ module top (
     );
 
     wire [31:0] player_x, player_y;
-    wire vblank, frame_tick;
-	wire moving, in_air;
+    wire vblank, frame_tick, start_game;
+	wire moving, in_air, dashing;
 	 
     wire [8:0] tile_map_render_address, tile_map_logic_address;
     wire [3:0] tile_map_render_id, tile_map_logic_id;
 
     game_loop gl (
         .CLOCK_50(CLOCK_50),
-        .keyboard(keyboard),
+        .keyboard({keyboard[7] | ~start_game, keyboard[6:0]}),
         .player_x(player_x),
         .player_y(player_y),
-        .clk_en(frame_tick),
+        .clk_en(frame_tick && start_game),
         .moving(moving),
         .in_air(in_air),
         .tile_address(tile_map_logic_address),
-        .tile_id(tile_map_logic_id)
+        .tile_id(tile_map_logic_id),
+        .dashing(dashing)
     );
 	 
     tile_map t0 (
@@ -82,7 +83,9 @@ module top (
         .player_y(player_y[24:16]),
         .vblank(vblank),
 		.moving(moving), 
-		.in_air(in_air)
+		.in_air(in_air), 
+		.dashing(dashing), 
+		.start_game(start_game)
     );
 
     sync_vblank svb (.CLOCK_50(CLOCK_50), .vblank(vblank), .tick(frame_tick));
