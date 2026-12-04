@@ -21,19 +21,6 @@ module tile_map (Clock, render_address, render_tile_id, logic_address, logic_til
 	
 	rom1024x4 rom (.address_a(r_a), .address_b(l_a), .q_a(render_tile_id), .q_b(logic_tile_id), .clock(Clock));
 	
-	//initial begin
-		//$readmemh("./MIF/level1.mif", tiles); // read into tiles
-		//(* ram_init_file = "./MIF/level1.mif" *);
-	//end
-
-/*	
-	always @(*) begin
-		if (address < 300)
-			tile_id = tiles[address]; // return ID of requested tile at address
-		else 
-			tile_id = 4'd0;
-	end
-	*/
 endmodule
 	
 	

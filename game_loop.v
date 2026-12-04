@@ -5,12 +5,20 @@ module game_loop (
 
     player_x,
     player_y,
-    clk_en
+    clk_en,
+	
+	moving,
+	in_air
 );
     input CLOCK_50;
     input [7:0] keyboard;
     output reg [31:0] player_x, player_y;
     input clk_en;
+	
+    output wire moving, in_air;
+	
+    assign moving = (vx != 32'sd0);
+    assign in_air = (player_state == JUMPING) || (player_state == FALLING);
 
     // wire clk_en;
 

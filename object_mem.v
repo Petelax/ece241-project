@@ -1,7 +1,7 @@
 module object_mem (address, clock, q);
     parameter n = 3;    // memory width
     parameter Mn = 6;   // address bits
-    parameter INIT_FILE = "./MIF/object_mem_8_8_3.mif";
+    parameter INIT_FILE = "./MIF/sprite_default.mif";
 
 	input wire [Mn-1:0] address;
 	input wire clock;
