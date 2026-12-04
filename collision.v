@@ -52,10 +52,11 @@ module collision (
     output reg done;
 
 
-    localparam signed [31:0] W = 32'd14 << 16;
+    localparam signed [31:0] W = 32'd12 << 16;
     localparam signed [31:0] H = 32'd16 << 16;
     localparam signed [31:0] TILE_SIZE = 32'd16 << 16;
-    localparam signed [31:0] MAX_X = (32'd320 << 16) - W;
+    localparam signed [31:0] MIN_X = (32'd2 << 16);
+    localparam signed [31:0] MAX_X = (32'd320 << 16) - W + 2;
     localparam signed [31:0] MAX_Y = (32'd240 << 16) - H;
     
     localparam IDLE = 3'd0, 

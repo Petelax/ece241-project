@@ -45,6 +45,8 @@ module top (
     wire [8:0] tile_map_render_address, tile_map_logic_address;
     wire [3:0] tile_map_render_id, tile_map_logic_id;
 
+    wire won;
+
     game_loop gl (
         .CLOCK_50(CLOCK_50),
         .keyboard({keyboard[7] | ~start_game, keyboard[6:0]}),
@@ -55,7 +57,8 @@ module top (
         .in_air(in_air),
         .tile_address(tile_map_logic_address),
         .tile_id(tile_map_logic_id),
-        .dashing(dashing)
+        .dashing(dashing),
+        .won(won)
     );
 	 
     tile_map t0 (

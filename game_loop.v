@@ -13,7 +13,8 @@ module game_loop (
     tile_address,
     tile_id,
 
-	dashing
+	dashing,
+    won
 );
     input CLOCK_50;
     input [7:0] keyboard;
@@ -21,6 +22,7 @@ module game_loop (
     input clk_en;
 
     output wire moving, in_air, dashing;
+    output reg won;
 
     output [8:0] tile_address;
     input [3:0] tile_id;
@@ -50,6 +52,7 @@ module game_loop (
     
     localparam signed [31:0] SPAWN_X = 32'sd2 <<< 20;
     localparam signed [31:0] SPAWN_Y = 32'sd10 <<< 20;
+    localparam signed [31:0] SPRITE_OFFSET_X = 32'sd2 << 16;
 
     localparam GROUNDED = 2'd0, FALLING = 2'd1, JUMPING = 2'd2, DASHING = 2'd3;
 
@@ -134,6 +137,8 @@ always @(posedge CLOCK_50) begin
 
         player_x <= SPAWN_X;
         player_y <= SPAWN_Y;
+
+        won <= 1'b0;
     end
     else begin
         case (game_state)
@@ -269,8 +274,11 @@ always @(posedge CLOCK_50) begin
                         x <= resolved_x;
                         y <= resolved_y;
 
-                        player_x <= resolved_x;
+                        player_x <= resolved_x - SPRITE_OFFSET_X;
                         player_y <= resolved_y;
+
+                        if (resolved_y == 0)
+                            won <= 1'b1;
 
                         // Horizontal collision
                         if (hit_left || hit_right)
