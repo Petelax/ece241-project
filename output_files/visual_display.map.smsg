@@ -1,2 +1,2 @@
-Info (10281): Verilog HDL Declaration information at game_loop.v(24): object "dashing" differs only in case from object "DASHING" in the same scope File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/game_loop.v Line: 24
-Info (10281): Verilog HDL Declaration information at game_loop.v(57): object "GROUNDED" differs only in case from object "grounded" in the same scope File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/game_loop.v Line: 57
+Info (10281): Verilog HDL Declaration information at game_loop.v(24): object "dashing" differs only in case from object "DASHING" in the same scope File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/game_loop.v Line: 24
+Info (10281): Verilog HDL Declaration information at game_loop.v(57): object "GROUNDED" differs only in case from object "grounded" in the same scope File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/game_loop.v Line: 57

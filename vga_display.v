@@ -338,11 +338,6 @@ module object (Resetn, Clock, go, dir, VGA_x, VGA_y, VGA_color, VGA_write, done_
     counter_ud U4 ({SPRITE_Y_BITS{1'd0}}, Clock, Resetn, pixel_Y_load, pixel_Y_enable, 1'b1, obj_YC); // object row counter
         defparam U4.n = SPRITE_Y_BITS;	
 	
-    assign Left = (dir == LEFT);
-    assign Right = (dir == RIGHT);
-    assign Up = (dir == UP);
-    assign Down = (dir == DOWN);
-	
 	// FSM
 	reg [1:0] draw_frame, movement_frame;
 	reg walk_frame;
