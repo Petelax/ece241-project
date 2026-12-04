@@ -1,6 +1,6 @@
 Analysis & Synthesis report for visual_display
-Wed Dec 02 17:00:13 2026
-Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+Thu Dec  3 18:41:07 2026
+Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 
 
 ---------------------
@@ -31,8 +31,8 @@ Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
  23. Source assignments for vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component|altsyncram_9eh1:auto_generated
  24. Source assignments for vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component|altsyncram_e8h1:auto_generated
  25. Source assignments for vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component|altsyncram_05h1:auto_generated
- 26. Source assignments for vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_8ug1:auto_generated
- 27. Source assignments for vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_50n1:auto_generated
+ 26. Source assignments for vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_12h1:auto_generated
+ 27. Source assignments for vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated
  28. Parameter Settings for User Entity Instance: KB_Handler:kb|PS2_Controller:ps2
  29. Parameter Settings for User Entity Instance: KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out
  30. Parameter Settings for User Entity Instance: tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component
@@ -83,9 +83,9 @@ Quartus Prime Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
 ----------------
 ; Legal Notice ;
 ----------------
-Copyright (C) 2018  Intel Corporation. All rights reserved.
+Copyright (C) 2023  Intel Corporation. All rights reserved.
 Your use of Intel Corporation's design tools, logic functions 
-and other software and tools, and its AMPP partner logic 
+and other software and tools, and any partner logic 
 functions, and any output files from any of the foregoing 
 (including device programming or simulation files), and any 
 associated documentation or information are expressly subject 
@@ -95,31 +95,32 @@ the Intel FPGA IP License Agreement, or other applicable license
 agreement, including, without limitation, that your use is for
 the sole purpose of programming logic devices manufactured by
 Intel and sold by Intel or its authorized distributors.  Please
-refer to the applicable agreement for further details.
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
 
 
 
-+-------------------------------------------------------------------------------+
-; Analysis & Synthesis Summary                                                  ;
-+---------------------------------+---------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Wed Dec 02 17:00:13 2026       ;
-; Quartus Prime Version           ; 18.1.0 Build 625 09/12/2018 SJ Lite Edition ;
-; Revision Name                   ; visual_display                              ;
-; Top-level Entity Name           ; top                                         ;
-; Family                          ; Cyclone V                                   ;
-; Logic utilization (in ALMs)     ; N/A                                         ;
-; Total registers                 ; 293                                         ;
-; Total pins                      ; 98                                          ;
-; Total virtual pins              ; 0                                           ;
-; Total block memory bits         ; 1,428,224                                   ;
-; Total DSP Blocks                ; 0                                           ;
-; Total HSSI RX PCSs              ; 0                                           ;
-; Total HSSI PMA RX Deserializers ; 0                                           ;
-; Total HSSI TX PCSs              ; 0                                           ;
-; Total HSSI PMA TX Serializers   ; 0                                           ;
-; Total PLLs                      ; 1                                           ;
-; Total DLLs                      ; 0                                           ;
-+---------------------------------+---------------------------------------------+
++----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                     ;
++---------------------------------+------------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Thu Dec  3 18:41:06 2026          ;
+; Quartus Prime Version           ; 23.1std.0 Build 991 11/28/2023 SC Lite Edition ;
+; Revision Name                   ; visual_display                                 ;
+; Top-level Entity Name           ; top                                            ;
+; Family                          ; Cyclone V                                      ;
+; Logic utilization (in ALMs)     ; N/A                                            ;
+; Total registers                 ; 293                                            ;
+; Total pins                      ; 98                                             ;
+; Total virtual pins              ; 0                                              ;
+; Total block memory bits         ; 1,428,224                                      ;
+; Total DSP Blocks                ; 0                                              ;
+; Total HSSI RX PCSs              ; 0                                              ;
+; Total HSSI PMA RX Deserializers ; 0                                              ;
+; Total HSSI TX PCSs              ; 0                                              ;
+; Total HSSI PMA TX Serializers   ; 0                                              ;
+; Total PLLs                      ; 1                                              ;
+; Total DLLs                      ; 0                                              ;
++---------------------------------+------------------------------------------------+
 
 
 +---------------------------------------------------------------------------------------------------------------------------+
@@ -214,11 +215,11 @@ refer to the applicable agreement for further details.
 +----------------------------+-------------+
 ; Processors                 ; Number      ;
 +----------------------------+-------------+
-; Number detected on machine ; 16          ;
-; Maximum allowed            ; 16          ;
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 6           ;
 ;                            ;             ;
 ; Average used               ; 1.00        ;
-; Maximum used               ; 16          ;
+; Maximum used               ; 6           ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
@@ -227,65 +228,63 @@ refer to the applicable agreement for further details.
 ;     Processor 4            ;   0.0%      ;
 ;     Processor 5            ;   0.0%      ;
 ;     Processor 6            ;   0.0%      ;
-;     Processor 7            ;   0.0%      ;
-;     Processors 8-16        ;   0.0%      ;
 +----------------------------+-------------+
 
 
-+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Source Files Read                                                                                                                                                                                   ;
-+--------------------------------------------+-----------------+----------------------------------------+--------------------------------------------------------------------------------------------------------+---------+
-; File Name with User-Entered Path           ; Used in Netlist ; File Type                              ; File Name with Absolute Path                                                                           ; Library ;
-+--------------------------------------------+-----------------+----------------------------------------+--------------------------------------------------------------------------------------------------------+---------+
-; PS2_Controller/PS2_Controller.v            ; yes             ; User Verilog HDL File                  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/PS2_Controller/PS2_Controller.v            ;         ;
-; PS2_Controller/Altera_UP_PS2_Data_In.v     ; yes             ; User Verilog HDL File                  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/PS2_Controller/Altera_UP_PS2_Data_In.v     ;         ;
-; PS2_Controller/Altera_UP_PS2_Command_Out.v ; yes             ; User Verilog HDL File                  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/PS2_Controller/Altera_UP_PS2_Command_Out.v ;         ;
-; rom1024x4.v                                ; yes             ; User Wizard-Generated File             ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/rom1024x4.v                                ;         ;
-; top.v                                      ; yes             ; User Verilog HDL File                  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v                                      ;         ;
-; seg7.v                                     ; yes             ; User Verilog HDL File                  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/seg7.v                                     ;         ;
-; KB_Handler.v                               ; yes             ; User Verilog HDL File                  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/KB_Handler.v                               ;         ;
-; game_loop.v                                ; yes             ; User Verilog HDL File                  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/game_loop.v                                ;         ;
-; vga_adapter/vga_pll.v                      ; yes             ; User Wizard-Generated File             ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_pll.v                      ;         ;
-; vga_adapter/vga_controller.v               ; yes             ; User Verilog HDL File                  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_controller.v               ;         ;
-; vga_adapter/vga_address_translator.v       ; yes             ; User Verilog HDL File                  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_address_translator.v       ;         ;
-; vga_adapter/vga_adapter.v                  ; yes             ; User Verilog HDL File                  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_adapter.v                  ;         ;
-; background_mem.v                           ; yes             ; User Verilog HDL File                  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/background_mem.v                           ;         ;
-; object_mem.v                               ; yes             ; User Verilog HDL File                  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/object_mem.v                               ;         ;
-; vga_display.v                              ; yes             ; User Verilog HDL File                  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v                              ;         ;
-; tile_map.v                                 ; yes             ; User Verilog HDL File                  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/tile_map.v                                 ;         ;
-; tileset_mem.v                              ; yes             ; User Verilog HDL File                  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/tileset_mem.v                              ;         ;
-; tile_render.v                              ; yes             ; User Verilog HDL File                  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/tile_render.v                              ;         ;
-; altsyncram.tdf                             ; yes             ; Megafunction                           ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf                                  ;         ;
-; stratix_ram_block.inc                      ; yes             ; Megafunction                           ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/stratix_ram_block.inc                           ;         ;
-; lpm_mux.inc                                ; yes             ; Megafunction                           ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/lpm_mux.inc                                     ;         ;
-; lpm_decode.inc                             ; yes             ; Megafunction                           ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/lpm_decode.inc                                  ;         ;
-; aglobal181.inc                             ; yes             ; Megafunction                           ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/aglobal181.inc                                  ;         ;
-; a_rdenreg.inc                              ; yes             ; Megafunction                           ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/a_rdenreg.inc                                   ;         ;
-; altrom.inc                                 ; yes             ; Megafunction                           ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altrom.inc                                      ;         ;
-; altram.inc                                 ; yes             ; Megafunction                           ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altram.inc                                      ;         ;
-; altdpram.inc                               ; yes             ; Megafunction                           ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altdpram.inc                                    ;         ;
-; db/altsyncram_eba2.tdf                     ; yes             ; Auto-Generated Megafunction            ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_eba2.tdf                     ;         ;
-; MIF/level1.mif                             ; yes             ; Auto-Found Memory Initialization File  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/MIF/level1.mif                             ;         ;
-; db/altsyncram_9qg1.tdf                     ; yes             ; Auto-Generated Megafunction            ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_9qg1.tdf                     ;         ;
-; ./MIF/tileset.mif                          ; yes             ; Auto-Found Memory Initialization File  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/MIF/tileset.mif                            ;         ;
-; db/altsyncram_9eh1.tdf                     ; yes             ; Auto-Generated Megafunction            ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_9eh1.tdf                     ;         ;
-; mif/sprite_default.mif                     ; yes             ; Auto-Found Memory Initialization File  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/mif/sprite_default.mif                     ;         ;
-; db/altsyncram_e8h1.tdf                     ; yes             ; Auto-Generated Megafunction            ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_e8h1.tdf                     ;         ;
-; mif/sprite_cross.mif                       ; yes             ; Auto-Found Memory Initialization File  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/mif/sprite_cross.mif                       ;         ;
-; db/altsyncram_05h1.tdf                     ; yes             ; Auto-Generated Megafunction            ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_05h1.tdf                     ;         ;
-; mif/sprite_jump.mif                        ; yes             ; Auto-Found Memory Initialization File  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/mif/sprite_jump.mif                        ;         ;
-; db/altsyncram_8ug1.tdf                     ; yes             ; Auto-Generated Megafunction            ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_8ug1.tdf                     ;         ;
-; mif/night_bg.mif                           ; yes             ; Auto-Found Memory Initialization File  ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/mif/night_bg.mif                           ;         ;
-; db/decode_g2a.tdf                          ; yes             ; Auto-Generated Megafunction            ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/decode_g2a.tdf                          ;         ;
-; db/mux_8hb.tdf                             ; yes             ; Auto-Generated Megafunction            ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/mux_8hb.tdf                             ;         ;
-; db/altsyncram_50n1.tdf                     ; yes             ; Auto-Generated Megafunction            ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_50n1.tdf                     ;         ;
-; db/decode_nma.tdf                          ; yes             ; Auto-Generated Megafunction            ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/decode_nma.tdf                          ;         ;
-; altpll.tdf                                 ; yes             ; Megafunction                           ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altpll.tdf                                      ;         ;
-; stratix_pll.inc                            ; yes             ; Megafunction                           ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/stratix_pll.inc                                 ;         ;
-; stratixii_pll.inc                          ; yes             ; Megafunction                           ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/stratixii_pll.inc                               ;         ;
-; cycloneii_pll.inc                          ; yes             ; Megafunction                           ; c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/cycloneii_pll.inc                               ;         ;
-; db/altpll_80u.tdf                          ; yes             ; Auto-Generated Megafunction            ; C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altpll_80u.tdf                          ;         ;
-+--------------------------------------------+-----------------+----------------------------------------+--------------------------------------------------------------------------------------------------------+---------+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                                                                         ;
++---------------------------------------------------------------------------------------------+-----------------+----------------------------------------+---------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path                                                            ; Used in Netlist ; File Type                              ; File Name with Absolute Path                                                                ; Library ;
++---------------------------------------------------------------------------------------------+-----------------+----------------------------------------+---------------------------------------------------------------------------------------------+---------+
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/PS2_Controller/PS2_Controller.v            ; yes             ; User Verilog HDL File                  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/PS2_Controller/PS2_Controller.v            ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/PS2_Controller/Altera_UP_PS2_Data_In.v     ; yes             ; User Verilog HDL File                  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/PS2_Controller/Altera_UP_PS2_Data_In.v     ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/PS2_Controller/Altera_UP_PS2_Command_Out.v ; yes             ; User Verilog HDL File                  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/PS2_Controller/Altera_UP_PS2_Command_Out.v ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/rom1024x4.v                                ; yes             ; User Wizard-Generated File             ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/rom1024x4.v                                ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v                                      ; yes             ; User Verilog HDL File                  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v                                      ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/seg7.v                                     ; yes             ; User Verilog HDL File                  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/seg7.v                                     ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/KB_Handler.v                               ; yes             ; User Verilog HDL File                  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/KB_Handler.v                               ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/game_loop.v                                ; yes             ; User Verilog HDL File                  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/game_loop.v                                ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_pll.v                      ; yes             ; User Wizard-Generated File             ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_pll.v                      ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_controller.v               ; yes             ; User Verilog HDL File                  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_controller.v               ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_address_translator.v       ; yes             ; User Verilog HDL File                  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_address_translator.v       ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_adapter.v                  ; yes             ; User Verilog HDL File                  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_adapter.v                  ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/background_mem.v                           ; yes             ; User Verilog HDL File                  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/background_mem.v                           ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v                               ; yes             ; User Verilog HDL File                  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v                               ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v                              ; yes             ; User Verilog HDL File                  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v                              ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tile_map.v                                 ; yes             ; User Verilog HDL File                  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tile_map.v                                 ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tileset_mem.v                              ; yes             ; User Verilog HDL File                  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tileset_mem.v                              ;         ;
+; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tile_render.v                              ; yes             ; User Verilog HDL File                  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tile_render.v                              ;         ;
+; altsyncram.tdf                                                                              ; yes             ; Megafunction                           ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf         ;         ;
+; stratix_ram_block.inc                                                                       ; yes             ; Megafunction                           ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/stratix_ram_block.inc  ;         ;
+; lpm_mux.inc                                                                                 ; yes             ; Megafunction                           ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/lpm_mux.inc            ;         ;
+; lpm_decode.inc                                                                              ; yes             ; Megafunction                           ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/lpm_decode.inc         ;         ;
+; aglobal231.inc                                                                              ; yes             ; Megafunction                           ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/aglobal231.inc         ;         ;
+; a_rdenreg.inc                                                                               ; yes             ; Megafunction                           ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/a_rdenreg.inc          ;         ;
+; altrom.inc                                                                                  ; yes             ; Megafunction                           ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altrom.inc             ;         ;
+; altram.inc                                                                                  ; yes             ; Megafunction                           ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altram.inc             ;         ;
+; altdpram.inc                                                                                ; yes             ; Megafunction                           ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altdpram.inc           ;         ;
+; altsyncram_eba2.tdf                                                                         ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_eba2.tdf                     ;         ;
+; mif/level1.mif                                                                              ; yes             ; Auto-Found Memory Initialization File  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/mif/level1.mif                             ;         ;
+; altsyncram_9qg1.tdf                                                                         ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_9qg1.tdf                     ;         ;
+; mif/tileset.mif                                                                             ; yes             ; Auto-Found Memory Initialization File  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/mif/tileset.mif                            ;         ;
+; altsyncram_9eh1.tdf                                                                         ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_9eh1.tdf                     ;         ;
+; mif/sprite_default.mif                                                                      ; yes             ; Auto-Found Memory Initialization File  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/mif/sprite_default.mif                     ;         ;
+; altsyncram_e8h1.tdf                                                                         ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_e8h1.tdf                     ;         ;
+; mif/sprite_cross.mif                                                                        ; yes             ; Auto-Found Memory Initialization File  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/mif/sprite_cross.mif                       ;         ;
+; altsyncram_05h1.tdf                                                                         ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_05h1.tdf                     ;         ;
+; mif/sprite_jump.mif                                                                         ; yes             ; Auto-Found Memory Initialization File  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/mif/sprite_jump.mif                        ;         ;
+; altsyncram_12h1.tdf                                                                         ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_12h1.tdf                     ;         ;
+; ./MIF/forest_bg.mif                                                                         ; yes             ; Auto-Found Memory Initialization File  ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/MIF/forest_bg.mif                          ;         ;
+; decode_g2a.tdf                                                                              ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/decode_g2a.tdf                          ;         ;
+; mux_8hb.tdf                                                                                 ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/mux_8hb.tdf                             ;         ;
+; altsyncram_u3n1.tdf                                                                         ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_u3n1.tdf                     ;         ;
+; decode_nma.tdf                                                                              ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/decode_nma.tdf                          ;         ;
+; altpll.tdf                                                                                  ; yes             ; Megafunction                           ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altpll.tdf             ;         ;
+; stratix_pll.inc                                                                             ; yes             ; Megafunction                           ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/stratix_pll.inc        ;         ;
+; stratixii_pll.inc                                                                           ; yes             ; Megafunction                           ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/stratixii_pll.inc      ;         ;
+; cycloneii_pll.inc                                                                           ; yes             ; Megafunction                           ; c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/cycloneii_pll.inc      ;         ;
+; altpll_80u.tdf                                                                              ; yes             ; Auto-Found AHDL File                   ; //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altpll_80u.tdf                          ;         ;
++---------------------------------------------------------------------------------------------+-----------------+----------------------------------------+---------------------------------------------------------------------------------------------+---------+
 
 
 +--------------------------------------------------------------+
@@ -345,8 +344,8 @@ refer to the applicable agreement for further details.
 ;       |object:O1|                                          ; 152 (130)           ; 86 (56)                   ; 698112            ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1                                                                                                         ; object                 ; work         ;
 ;          |background_mem:b0|                               ; 10 (0)              ; 4 (0)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|background_mem:b0                                                                                       ; background_mem         ; work         ;
 ;             |altsyncram:altsyncram_component|              ; 10 (0)              ; 4 (0)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component                                                       ; altsyncram             ; work         ;
-;                |altsyncram_8ug1:auto_generated|            ; 10 (0)              ; 4 (4)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_8ug1:auto_generated                        ; altsyncram_8ug1        ; work         ;
-;                   |decode_g2a:rden_decode|                 ; 10 (10)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_8ug1:auto_generated|decode_g2a:rden_decode ; decode_g2a             ; work         ;
+;                |altsyncram_12h1:auto_generated|            ; 10 (0)              ; 4 (4)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_12h1:auto_generated                        ; altsyncram_12h1        ; work         ;
+;                   |decode_g2a:rden_decode|                 ; 10 (10)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_12h1:auto_generated|decode_g2a:rden_decode ; decode_g2a             ; work         ;
 ;          |counter_ud:U3|                                   ; 8 (8)               ; 4 (4)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|counter_ud:U3                                                                                           ; counter_ud             ; work         ;
 ;          |counter_ud:U4|                                   ; 4 (4)               ; 4 (4)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|counter_ud:U4                                                                                           ; counter_ud             ; work         ;
 ;          |object_mem:Default|                              ; 0 (0)               ; 0 (0)                     ; 2304              ; 0          ; 0    ; 0            ; |top|vga_display:v0|object:O1|object_mem:Default                                                                                      ; object_mem             ; work         ;
@@ -367,10 +366,10 @@ refer to the applicable agreement for further details.
 ;                |altsyncram_9qg1:auto_generated|            ; 0 (0)               ; 0 (0)                     ; 36864             ; 0          ; 0    ; 0            ; |top|vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component|altsyncram_9qg1:auto_generated                      ; altsyncram_9qg1        ; work         ;
 ;       |vga_adapter:VGA|                                    ; 123 (4)             ; 34 (0)                    ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA                                                                                                   ; vga_adapter            ; work         ;
 ;          |altsyncram:VideoMemory|                          ; 38 (0)              ; 8 (0)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory                                                                            ; altsyncram             ; work         ;
-;             |altsyncram_50n1:auto_generated|               ; 38 (0)              ; 8 (8)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_50n1:auto_generated                                             ; altsyncram_50n1        ; work         ;
-;                |decode_g2a:rden_decode_b|                  ; 10 (10)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_50n1:auto_generated|decode_g2a:rden_decode_b                    ; decode_g2a             ; work         ;
-;                |decode_nma:decode2|                        ; 10 (10)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_50n1:auto_generated|decode_nma:decode2                          ; decode_nma             ; work         ;
-;                |mux_8hb:mux3|                              ; 18 (18)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_50n1:auto_generated|mux_8hb:mux3                                ; mux_8hb                ; work         ;
+;             |altsyncram_u3n1:auto_generated|               ; 38 (0)              ; 8 (8)                     ; 691200            ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated                                             ; altsyncram_u3n1        ; work         ;
+;                |decode_g2a:rden_decode_b|                  ; 10 (10)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated|decode_g2a:rden_decode_b                    ; decode_g2a             ; work         ;
+;                |decode_nma:decode2|                        ; 10 (10)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated|decode_nma:decode2                          ; decode_nma             ; work         ;
+;                |mux_8hb:mux3|                              ; 18 (18)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated|mux_8hb:mux3                                ; mux_8hb                ; work         ;
 ;          |vga_address_translator:user_input_translator|    ; 18 (18)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|vga_address_translator:user_input_translator                                                      ; vga_address_translator ; work         ;
 ;          |vga_controller:controller|                       ; 63 (52)             ; 26 (26)                   ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|vga_controller:controller                                                                         ; vga_controller         ; work         ;
 ;             |vga_address_translator:controller_translator| ; 11 (11)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |top|vga_display:v0|vga_adapter:VGA|vga_controller:controller|vga_address_translator:controller_translator                            ; vga_address_translator ; work         ;
@@ -387,12 +386,12 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; Name                                                                                                                   ; Type       ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size   ; MIF                      ;
 +------------------------------------------------------------------------------------------------------------------------+------------+------------------+--------------+--------------+--------------+--------------+--------+--------------------------+
 ; tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component|altsyncram_eba2:auto_generated|ALTSYNCRAM                    ; M10K block ; True Dual Port   ; 1024         ; 4            ; 1024         ; 4            ; 4096   ; MIF/level1.mif           ;
-; vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_8ug1:auto_generated|ALTSYNCRAM   ; AUTO       ; ROM              ; 76800        ; 9            ; --           ; --           ; 691200 ; ./MIF/night_bg.mif       ;
+; vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_12h1:auto_generated|ALTSYNCRAM   ; AUTO       ; ROM              ; 76800        ; 9            ; --           ; --           ; 691200 ; ./MIF/forest_bg.mif      ;
 ; vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component|altsyncram_9eh1:auto_generated|ALTSYNCRAM  ; AUTO       ; ROM              ; 256          ; 9            ; --           ; --           ; 2304   ; ./MIF/sprite_default.mif ;
 ; vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component|altsyncram_05h1:auto_generated|ALTSYNCRAM     ; AUTO       ; ROM              ; 256          ; 9            ; --           ; --           ; 2304   ; ./MIF/sprite_jump.mif    ;
 ; vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component|altsyncram_e8h1:auto_generated|ALTSYNCRAM     ; AUTO       ; ROM              ; 256          ; 9            ; --           ; --           ; 2304   ; ./MIF/sprite_cross.mif   ;
 ; vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component|altsyncram_9qg1:auto_generated|ALTSYNCRAM ; AUTO       ; ROM              ; 4096         ; 9            ; --           ; --           ; 36864  ; ./MIF/tileset.mif        ;
-; vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_50n1:auto_generated|ALTSYNCRAM                        ; AUTO       ; Simple Dual Port ; 76800        ; 9            ; 76800        ; 9            ; 691200 ; ./MIF/night_bg.mif       ;
+; vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated|ALTSYNCRAM                        ; AUTO       ; Simple Dual Port ; 76800        ; 9            ; 76800        ; 9            ; 691200 ; ./MIF/forest_bg.mif      ;
 +------------------------------------------------------------------------------------------------------------------------+------------+------------------+--------------+--------------+--------------+--------------+--------+--------------------------+
 
 
@@ -673,7 +672,7 @@ Encoding Type:  One-Hot
 ; 3:1                ; 9 bits    ; 18 LEs        ; 18 LEs               ; 0 LEs                  ; No         ; |top|vga_display:v0|object:O1|obj_color[1]                                                                                  ;
 ; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |top|vga_display:v0|object:O1|draw_frame                                                                                    ;
 ; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |top|vga_display:v0|tile_render:t0|y_Q                                                                                      ;
-; 9:1                ; 9 bits    ; 54 LEs        ; 54 LEs               ; 0 LEs                  ; No         ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_50n1:auto_generated|mux_8hb:mux3|l4_w8_n0_mux_dataout ;
+; 9:1                ; 9 bits    ; 54 LEs        ; 54 LEs               ; 0 LEs                  ; No         ; |top|vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated|mux_8hb:mux3|l4_w8_n0_mux_dataout ;
 ; 11:1               ; 9 bits    ; 63 LEs        ; 63 LEs               ; 0 LEs                  ; No         ; |top|vga_display:v0|comb                                                                                                    ;
 ; 9:1                ; 3 bits    ; 18 LEs        ; 12 LEs               ; 6 LEs                  ; No         ; |top|game_loop:gl|player_state                                                                                              ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------+
@@ -725,7 +724,7 @@ Encoding Type:  One-Hot
 
 
 +----------------------------------------------------------------------------------------------------------------------------------+
-; Source assignments for vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_8ug1:auto_generated ;
+; Source assignments for vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_12h1:auto_generated ;
 +---------------------------------+--------------------+------+--------------------------------------------------------------------+
 ; Assignment                      ; Value              ; From ; To                                                                 ;
 +---------------------------------+--------------------+------+--------------------------------------------------------------------+
@@ -734,7 +733,7 @@ Encoding Type:  One-Hot
 
 
 +-------------------------------------------------------------------------------------------------------------+
-; Source assignments for vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_50n1:auto_generated ;
+; Source assignments for vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated ;
 +---------------------------------+--------------------+------+-----------------------------------------------+
 ; Assignment                      ; Value              ; From ; To                                            ;
 +---------------------------------+--------------------+------+-----------------------------------------------+
@@ -936,7 +935,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; SPRITE_Y_BITS  ; 4                        ; Signed Integer            ;
 ; obj_address    ; 8                        ; Signed Integer            ;
 ; INIT_FILE      ; ./MIF/sprite_default.mif ; String                    ;
-; SPRITE_FLIP    ; 1                        ; Unsigned Binary           ;
+; SPRITE_FLIP    ; 0                        ; Unsigned Binary           ;
 ; LEFT           ; 00                       ; Unsigned Binary           ;
 ; RIGHT          ; 11                       ; Unsigned Binary           ;
 ; UP             ; 01                       ; Unsigned Binary           ;
@@ -1224,13 +1223,13 @@ Note: In order to hide this table in the UI and the text report file, please set
 
 +-----------------------------------------------------------------------------------------+
 ; Parameter Settings for User Entity Instance: vga_display:v0|object:O1|background_mem:b0 ;
-+----------------+--------------------+---------------------------------------------------+
-; Parameter Name ; Value              ; Type                                              ;
-+----------------+--------------------+---------------------------------------------------+
-; n              ; 9                  ; Signed Integer                                    ;
-; Mn             ; 17                 ; Signed Integer                                    ;
-; INIT_FILE      ; ./MIF/night_bg.mif ; String                                            ;
-+----------------+--------------------+---------------------------------------------------+
++----------------+---------------------+--------------------------------------------------+
+; Parameter Name ; Value               ; Type                                             ;
++----------------+---------------------+--------------------------------------------------+
+; n              ; 9                   ; Signed Integer                                   ;
+; Mn             ; 17                  ; Signed Integer                                   ;
+; INIT_FILE      ; ./MIF/forest_bg.mif ; String                                           ;
++----------------+---------------------+--------------------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
@@ -1277,7 +1276,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE            ; Untyped                                                     ;
 ; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ ; Untyped                                                     ;
 ; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                                                     ;
-; INIT_FILE                          ; ./MIF/night_bg.mif   ; Untyped                                                     ;
+; INIT_FILE                          ; ./MIF/forest_bg.mif  ; Untyped                                                     ;
 ; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                                                     ;
 ; MAXIMUM_DEPTH                      ; 0                    ; Untyped                                                     ;
 ; CLOCK_ENABLE_INPUT_A               ; BYPASS               ; Untyped                                                     ;
@@ -1290,25 +1289,25 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                                                     ;
 ; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                                                     ;
 ; DEVICE_FAMILY                      ; Cyclone V            ; Untyped                                                     ;
-; CBXI_PARAMETER                     ; altsyncram_8ug1      ; Untyped                                                     ;
+; CBXI_PARAMETER                     ; altsyncram_12h1      ; Untyped                                                     ;
 +------------------------------------+----------------------+-------------------------------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
 +-----------------------------------------------------------------------------+
 ; Parameter Settings for User Entity Instance: vga_display:v0|vga_adapter:VGA ;
-+------------------+--------------------+-------------------------------------+
-; Parameter Name   ; Value              ; Type                                ;
-+------------------+--------------------+-------------------------------------+
-; RESOLUTION       ; 320x240            ; String                              ;
-; COLOR_DEPTH      ; 9                  ; Signed Integer                      ;
-; nX               ; 9                  ; Signed Integer                      ;
-; nY               ; 8                  ; Signed Integer                      ;
-; Mn               ; 17                 ; Signed Integer                      ;
-; COLS             ; 320                ; Signed Integer                      ;
-; ROWS             ; 240                ; Signed Integer                      ;
-; BACKGROUND_IMAGE ; ./MIF/night_bg.mif ; String                              ;
-+------------------+--------------------+-------------------------------------+
++------------------+---------------------+------------------------------------+
+; Parameter Name   ; Value               ; Type                               ;
++------------------+---------------------+------------------------------------+
+; RESOLUTION       ; 320x240             ; String                             ;
+; COLOR_DEPTH      ; 9                   ; Signed Integer                     ;
+; nX               ; 9                   ; Signed Integer                     ;
+; nY               ; 8                   ; Signed Integer                     ;
+; Mn               ; 17                  ; Signed Integer                     ;
+; COLS             ; 320                 ; Signed Integer                     ;
+; ROWS             ; 240                 ; Signed Integer                     ;
+; BACKGROUND_IMAGE ; ./MIF/forest_bg.mif ; String                             ;
++------------------+---------------------+------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
 
@@ -1367,7 +1366,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE            ; Untyped                                ;
 ; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ ; Untyped                                ;
 ; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                                ;
-; INIT_FILE                          ; ./MIF/night_bg.mif   ; Untyped                                ;
+; INIT_FILE                          ; ./MIF/forest_bg.mif  ; Untyped                                ;
 ; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                                ;
 ; MAXIMUM_DEPTH                      ; 0                    ; Untyped                                ;
 ; CLOCK_ENABLE_INPUT_A               ; BYPASS               ; Untyped                                ;
@@ -1380,7 +1379,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                                ;
 ; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                                ;
 ; DEVICE_FAMILY                      ; Cyclone V            ; Untyped                                ;
-; CBXI_PARAMETER                     ; altsyncram_50n1      ; Untyped                                ;
+; CBXI_PARAMETER                     ; altsyncram_u3n1      ; Untyped                                ;
 +------------------------------------+----------------------+----------------------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
@@ -2069,7 +2068,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:04     ;
+; Top            ; 00:00:01     ;
 +----------------+--------------+
 
 
@@ -2078,66 +2077,66 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-------------------------------+
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
-    Info: Version 18.1.0 Build 625 09/12/2018 SJ Lite Edition
-    Info: Processing started: Wed Dec 02 16:58:44 2026
+    Info: Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
+    Info: Processing started: Thu Dec  3 18:40:18 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off visual_display -c visual_display
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
-Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
+Info (20030): Parallel compilation is enabled and will use 6 of the 6 processors detected
 Info (12021): Found 1 design units, including 1 entities, in source file ps2_controller/ps2_controller.v
-    Info (12023): Found entity 1: PS2_Controller File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/PS2_Controller/PS2_Controller.v Line: 9
+    Info (12023): Found entity 1: PS2_Controller File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/PS2_Controller/PS2_Controller.v Line: 9
 Info (12021): Found 1 design units, including 1 entities, in source file ps2_controller/altera_up_ps2_data_in.v
-    Info (12023): Found entity 1: Altera_UP_PS2_Data_In File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/PS2_Controller/Altera_UP_PS2_Data_In.v Line: 10
+    Info (12023): Found entity 1: Altera_UP_PS2_Data_In File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/PS2_Controller/Altera_UP_PS2_Data_In.v Line: 10
 Info (12021): Found 1 design units, including 1 entities, in source file ps2_controller/altera_up_ps2_command_out.v
-    Info (12023): Found entity 1: Altera_UP_PS2_Command_Out File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/PS2_Controller/Altera_UP_PS2_Command_Out.v Line: 10
+    Info (12023): Found entity 1: Altera_UP_PS2_Command_Out File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/PS2_Controller/Altera_UP_PS2_Command_Out.v Line: 10
 Info (12021): Found 1 design units, including 1 entities, in source file rom1024x4.v
-    Info (12023): Found entity 1: rom1024x4 File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/rom1024x4.v Line: 40
+    Info (12023): Found entity 1: rom1024x4 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/rom1024x4.v Line: 40
 Info (12021): Found 2 design units, including 2 entities, in source file top.v
-    Info (12023): Found entity 1: top File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 1
-    Info (12023): Found entity 2: sync_vblank File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 98
+    Info (12023): Found entity 1: top File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 1
+    Info (12023): Found entity 2: sync_vblank File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 98
 Info (12021): Found 1 design units, including 1 entities, in source file seg7.v
-    Info (12023): Found entity 1: seg7 File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/seg7.v Line: 1
-Warning (10275): Verilog HDL Module Instantiation warning at KB_Handler.v(48): ignored dangling comma in List of Port Connections File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/KB_Handler.v Line: 48
+    Info (12023): Found entity 1: seg7 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/seg7.v Line: 1
+Warning (10275): Verilog HDL Module Instantiation warning at KB_Handler.v(48): ignored dangling comma in List of Port Connections File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/KB_Handler.v Line: 48
 Info (12021): Found 1 design units, including 1 entities, in source file kb_handler.v
-    Info (12023): Found entity 1: KB_Handler File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/KB_Handler.v Line: 1
+    Info (12023): Found entity 1: KB_Handler File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/KB_Handler.v Line: 1
 Info (12021): Found 2 design units, including 2 entities, in source file game_loop.v
-    Info (12023): Found entity 1: game_loop File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/game_loop.v Line: 1
-    Info (12023): Found entity 2: frame_clock File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/game_loop.v Line: 125
+    Info (12023): Found entity 1: game_loop File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/game_loop.v Line: 1
+    Info (12023): Found entity 2: frame_clock File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/game_loop.v Line: 125
 Info (12021): Found 1 design units, including 1 entities, in source file vga_adapter/vga_pll.v
-    Info (12023): Found entity 1: vga_pll File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_pll.v Line: 36
+    Info (12023): Found entity 1: vga_pll File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_pll.v Line: 36
 Info (12021): Found 1 design units, including 1 entities, in source file vga_adapter/vga_controller.v
-    Info (12023): Found entity 1: vga_controller File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_controller.v Line: 8
+    Info (12023): Found entity 1: vga_controller File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_controller.v Line: 8
 Info (12021): Found 1 design units, including 1 entities, in source file vga_adapter/vga_address_translator.v
-    Info (12023): Found entity 1: vga_address_translator File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_address_translator.v Line: 4
+    Info (12023): Found entity 1: vga_address_translator File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_address_translator.v Line: 4
 Info (12021): Found 1 design units, including 1 entities, in source file vga_adapter/vga_adapter.v
-    Info (12023): Found entity 1: vga_adapter File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_adapter.v Line: 42
+    Info (12023): Found entity 1: vga_adapter File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_adapter.v Line: 42
 Info (12021): Found 1 design units, including 1 entities, in source file background_mem.v
-    Info (12023): Found entity 1: background_mem File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/background_mem.v Line: 1
+    Info (12023): Found entity 1: background_mem File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/background_mem.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file object_mem.v
-    Info (12023): Found entity 1: object_mem File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/object_mem.v Line: 1
+    Info (12023): Found entity 1: object_mem File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 1
 Info (12021): Found 5 design units, including 5 entities, in source file vga_display.v
-    Info (12023): Found entity 1: vga_display File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 6
-    Info (12023): Found entity 2: sync File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 103
-    Info (12023): Found entity 3: regn File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 122
-    Info (12023): Found entity 4: counter_ud File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 138
-    Info (12023): Found entity 5: object File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 158
+    Info (12023): Found entity 1: vga_display File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 6
+    Info (12023): Found entity 2: sync File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 103
+    Info (12023): Found entity 3: regn File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 122
+    Info (12023): Found entity 4: counter_ud File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 138
+    Info (12023): Found entity 5: object File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 158
 Info (12021): Found 1 design units, including 1 entities, in source file tile_map.v
-    Info (12023): Found entity 1: tile_map File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/tile_map.v Line: 7
+    Info (12023): Found entity 1: tile_map File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tile_map.v Line: 7
 Info (12021): Found 1 design units, including 1 entities, in source file tileset_mem.v
-    Info (12023): Found entity 1: tileset_mem File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/tileset_mem.v Line: 1
+    Info (12023): Found entity 1: tileset_mem File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tileset_mem.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file tile_render.v
-    Info (12023): Found entity 1: tile_render File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/tile_render.v Line: 3
+    Info (12023): Found entity 1: tile_render File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tile_render.v Line: 3
 Info (12127): Elaborating entity "top" for the top level hierarchy
-Info (12128): Elaborating entity "KB_Handler" for hierarchy "KB_Handler:kb" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 39
-Info (12128): Elaborating entity "PS2_Controller" for hierarchy "KB_Handler:kb|PS2_Controller:ps2" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/KB_Handler.v Line: 48
-Info (12128): Elaborating entity "Altera_UP_PS2_Data_In" for hierarchy "KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Data_In:PS2_Data_In" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/PS2_Controller/PS2_Controller.v Line: 246
-Info (12128): Elaborating entity "Altera_UP_PS2_Command_Out" for hierarchy "KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/PS2_Controller/PS2_Controller.v Line: 266
-Info (12128): Elaborating entity "seg7" for hierarchy "KB_Handler:kb|seg7:h0" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/KB_Handler.v Line: 99
-Info (12128): Elaborating entity "game_loop" for hierarchy "game_loop:gl" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 53
-Info (12128): Elaborating entity "tile_map" for hierarchy "tile_map:t0" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 64
-Info (12128): Elaborating entity "rom1024x4" for hierarchy "tile_map:t0|rom1024x4:rom" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/tile_map.v Line: 22
-Info (12128): Elaborating entity "altsyncram" for hierarchy "tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/rom1024x4.v Line: 94
-Info (12130): Elaborated megafunction instantiation "tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/rom1024x4.v Line: 94
-Info (12133): Instantiated megafunction "tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component" with the following parameter: File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/rom1024x4.v Line: 94
+Info (12128): Elaborating entity "KB_Handler" for hierarchy "KB_Handler:kb" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 39
+Info (12128): Elaborating entity "PS2_Controller" for hierarchy "KB_Handler:kb|PS2_Controller:ps2" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/KB_Handler.v Line: 48
+Info (12128): Elaborating entity "Altera_UP_PS2_Data_In" for hierarchy "KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Data_In:PS2_Data_In" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/PS2_Controller/PS2_Controller.v Line: 246
+Info (12128): Elaborating entity "Altera_UP_PS2_Command_Out" for hierarchy "KB_Handler:kb|PS2_Controller:ps2|Altera_UP_PS2_Command_Out:PS2_Command_Out" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/PS2_Controller/PS2_Controller.v Line: 266
+Info (12128): Elaborating entity "seg7" for hierarchy "KB_Handler:kb|seg7:h0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/KB_Handler.v Line: 99
+Info (12128): Elaborating entity "game_loop" for hierarchy "game_loop:gl" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 53
+Info (12128): Elaborating entity "tile_map" for hierarchy "tile_map:t0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 64
+Info (12128): Elaborating entity "rom1024x4" for hierarchy "tile_map:t0|rom1024x4:rom" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tile_map.v Line: 22
+Info (12128): Elaborating entity "altsyncram" for hierarchy "tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/rom1024x4.v Line: 94
+Info (12130): Elaborated megafunction instantiation "tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/rom1024x4.v Line: 94
+Info (12133): Instantiated megafunction "tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/rom1024x4.v Line: 94
     Info (12134): Parameter "address_reg_b" = "CLOCK0"
     Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
     Info (12134): Parameter "clock_enable_input_b" = "BYPASS"
@@ -2163,16 +2162,16 @@ Info (12133): Instantiated megafunction "tile_map:t0|rom1024x4:rom|altsyncram:al
     Info (12134): Parameter "width_byteena_a" = "1"
     Info (12134): Parameter "width_byteena_b" = "1"
     Info (12134): Parameter "wrcontrol_wraddress_reg_b" = "CLOCK0"
-Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_eba2.tdf
-    Info (12023): Found entity 1: altsyncram_eba2 File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_eba2.tdf Line: 27
-Info (12128): Elaborating entity "altsyncram_eba2" for hierarchy "tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component|altsyncram_eba2:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
-Info (12128): Elaborating entity "vga_display" for hierarchy "vga_display:v0" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 84
-Info (12128): Elaborating entity "sync" for hierarchy "vga_display:v0|sync:draw_button" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 40
-Info (12128): Elaborating entity "tile_render" for hierarchy "vga_display:v0|tile_render:t0" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 54
-Info (12128): Elaborating entity "tileset_mem" for hierarchy "vga_display:v0|tile_render:t0|tileset_mem:m0" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/tile_render.v Line: 57
-Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/tileset_mem.v Line: 35
-Info (12130): Elaborated megafunction instantiation "vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/tileset_mem.v Line: 35
-Info (12133): Instantiated megafunction "vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component" with the following parameter: File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/tileset_mem.v Line: 35
+Warning (12125): Using design file db/altsyncram_eba2.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: altsyncram_eba2 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_eba2.tdf Line: 28
+Info (12128): Elaborating entity "altsyncram_eba2" for hierarchy "tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component|altsyncram_eba2:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
+Info (12128): Elaborating entity "vga_display" for hierarchy "vga_display:v0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 84
+Info (12128): Elaborating entity "sync" for hierarchy "vga_display:v0|sync:draw_button" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 40
+Info (12128): Elaborating entity "tile_render" for hierarchy "vga_display:v0|tile_render:t0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 54
+Info (12128): Elaborating entity "tileset_mem" for hierarchy "vga_display:v0|tile_render:t0|tileset_mem:m0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tile_render.v Line: 57
+Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tileset_mem.v Line: 35
+Info (12130): Elaborated megafunction instantiation "vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tileset_mem.v Line: 35
+Info (12133): Instantiated megafunction "vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/tileset_mem.v Line: 35
     Info (12134): Parameter "address_aclr_a" = "NONE"
     Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
     Info (12134): Parameter "clock_enable_output_a" = "BYPASS"
@@ -2187,23 +2186,23 @@ Info (12133): Instantiated megafunction "vga_display:v0|tile_render:t0|tileset_m
     Info (12134): Parameter "widthad_a" = "12"
     Info (12134): Parameter "width_a" = "9"
     Info (12134): Parameter "width_byteena_a" = "1"
-Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_9qg1.tdf
-    Info (12023): Found entity 1: altsyncram_9qg1 File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_9qg1.tdf Line: 27
-Info (12128): Elaborating entity "altsyncram_9qg1" for hierarchy "vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component|altsyncram_9qg1:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
-Info (12128): Elaborating entity "object" for hierarchy "vga_display:v0|object:O1" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 73
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(191): object "X_initial" assigned a value but never read File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 191
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(191): object "Y_initial" assigned a value but never read File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 191
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(197): object "obj_x_load" assigned a value but never read File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 197
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(197): object "obj_y_load" assigned a value but never read File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 197
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(197): object "obj_x_enable" assigned a value but never read File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 197
-Warning (10036): Verilog HDL or VHDL warning at vga_display.v(197): object "obj_y_enable" assigned a value but never read File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 197
-Warning (10230): Verilog HDL assignment warning at vga_display.v(205): truncated value with size 32 to match size of target (9) File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 205
-Warning (10230): Verilog HDL assignment warning at vga_display.v(206): truncated value with size 32 to match size of target (9) File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 206
-Info (12128): Elaborating entity "counter_ud" for hierarchy "vga_display:v0|object:O1|counter_ud:U3" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 236
-Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Default" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 373
-Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/object_mem.v Line: 35
-Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/object_mem.v Line: 35
-Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component" with the following parameter: File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/object_mem.v Line: 35
+Warning (12125): Using design file db/altsyncram_9qg1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: altsyncram_9qg1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_9qg1.tdf Line: 28
+Info (12128): Elaborating entity "altsyncram_9qg1" for hierarchy "vga_display:v0|tile_render:t0|tileset_mem:m0|altsyncram:altsyncram_component|altsyncram_9qg1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
+Info (12128): Elaborating entity "object" for hierarchy "vga_display:v0|object:O1" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 73
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(191): object "X_initial" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 191
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(191): object "Y_initial" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 191
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(197): object "obj_x_load" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 197
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(197): object "obj_y_load" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 197
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(197): object "obj_x_enable" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 197
+Warning (10036): Verilog HDL or VHDL warning at vga_display.v(197): object "obj_y_enable" assigned a value but never read File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 197
+Warning (10230): Verilog HDL assignment warning at vga_display.v(205): truncated value with size 32 to match size of target (9) File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 205
+Warning (10230): Verilog HDL assignment warning at vga_display.v(206): truncated value with size 32 to match size of target (9) File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 206
+Info (12128): Elaborating entity "counter_ud" for hierarchy "vga_display:v0|object:O1|counter_ud:U3" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 236
+Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Default" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 373
+Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
+Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
+Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
     Info (12134): Parameter "address_aclr_a" = "NONE"
     Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
     Info (12134): Parameter "clock_enable_output_a" = "BYPASS"
@@ -2218,13 +2217,13 @@ Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Def
     Info (12134): Parameter "widthad_a" = "8"
     Info (12134): Parameter "width_a" = "9"
     Info (12134): Parameter "width_byteena_a" = "1"
-Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_9eh1.tdf
-    Info (12023): Found entity 1: altsyncram_9eh1 File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_9eh1.tdf Line: 27
-Info (12128): Elaborating entity "altsyncram_9eh1" for hierarchy "vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component|altsyncram_9eh1:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
-Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Walk" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 379
-Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/object_mem.v Line: 35
-Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/object_mem.v Line: 35
-Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component" with the following parameter: File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/object_mem.v Line: 35
+Warning (12125): Using design file db/altsyncram_9eh1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: altsyncram_9eh1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_9eh1.tdf Line: 28
+Info (12128): Elaborating entity "altsyncram_9eh1" for hierarchy "vga_display:v0|object:O1|object_mem:Default|altsyncram:altsyncram_component|altsyncram_9eh1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
+Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Walk" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 379
+Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
+Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
+Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
     Info (12134): Parameter "address_aclr_a" = "NONE"
     Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
     Info (12134): Parameter "clock_enable_output_a" = "BYPASS"
@@ -2239,13 +2238,13 @@ Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Wal
     Info (12134): Parameter "widthad_a" = "8"
     Info (12134): Parameter "width_a" = "9"
     Info (12134): Parameter "width_byteena_a" = "1"
-Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_e8h1.tdf
-    Info (12023): Found entity 1: altsyncram_e8h1 File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_e8h1.tdf Line: 27
-Info (12128): Elaborating entity "altsyncram_e8h1" for hierarchy "vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component|altsyncram_e8h1:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
-Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Jump" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 385
-Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/object_mem.v Line: 35
-Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/object_mem.v Line: 35
-Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component" with the following parameter: File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/object_mem.v Line: 35
+Warning (12125): Using design file db/altsyncram_e8h1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: altsyncram_e8h1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_e8h1.tdf Line: 28
+Info (12128): Elaborating entity "altsyncram_e8h1" for hierarchy "vga_display:v0|object:O1|object_mem:Walk|altsyncram:altsyncram_component|altsyncram_e8h1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
+Info (12128): Elaborating entity "object_mem" for hierarchy "vga_display:v0|object:O1|object_mem:Jump" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 385
+Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
+Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
+Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/object_mem.v Line: 35
     Info (12134): Parameter "address_aclr_a" = "NONE"
     Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
     Info (12134): Parameter "clock_enable_output_a" = "BYPASS"
@@ -2260,19 +2259,19 @@ Info (12133): Instantiated megafunction "vga_display:v0|object:O1|object_mem:Jum
     Info (12134): Parameter "widthad_a" = "8"
     Info (12134): Parameter "width_a" = "9"
     Info (12134): Parameter "width_byteena_a" = "1"
-Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_05h1.tdf
-    Info (12023): Found entity 1: altsyncram_05h1 File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_05h1.tdf Line: 27
-Info (12128): Elaborating entity "altsyncram_05h1" for hierarchy "vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component|altsyncram_05h1:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
-Info (12128): Elaborating entity "regn" for hierarchy "vga_display:v0|object:O1|regn:U7" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 427
-Info (12128): Elaborating entity "regn" for hierarchy "vga_display:v0|object:O1|regn:U9" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 434
-Info (12128): Elaborating entity "background_mem" for hierarchy "vga_display:v0|object:O1|background_mem:b0" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 472
-Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/background_mem.v Line: 35
-Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/background_mem.v Line: 35
-Info (12133): Instantiated megafunction "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component" with the following parameter: File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/background_mem.v Line: 35
+Warning (12125): Using design file db/altsyncram_05h1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: altsyncram_05h1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_05h1.tdf Line: 28
+Info (12128): Elaborating entity "altsyncram_05h1" for hierarchy "vga_display:v0|object:O1|object_mem:Jump|altsyncram:altsyncram_component|altsyncram_05h1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
+Info (12128): Elaborating entity "regn" for hierarchy "vga_display:v0|object:O1|regn:U7" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 427
+Info (12128): Elaborating entity "regn" for hierarchy "vga_display:v0|object:O1|regn:U9" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 434
+Info (12128): Elaborating entity "background_mem" for hierarchy "vga_display:v0|object:O1|background_mem:b0" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 472
+Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/background_mem.v Line: 35
+Info (12130): Elaborated megafunction instantiation "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/background_mem.v Line: 35
+Info (12133): Instantiated megafunction "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/background_mem.v Line: 35
     Info (12134): Parameter "address_aclr_a" = "NONE"
     Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
     Info (12134): Parameter "clock_enable_output_a" = "BYPASS"
-    Info (12134): Parameter "init_file" = "./MIF/night_bg.mif"
+    Info (12134): Parameter "init_file" = "./MIF/forest_bg.mif"
     Info (12134): Parameter "intended_device_family" = "Cyclone V"
     Info (12134): Parameter "lpm_hint" = "ENABLE_RUNTIME_MOD=NO"
     Info (12134): Parameter "lpm_type" = "altsyncram"
@@ -2283,20 +2282,22 @@ Info (12133): Instantiated megafunction "vga_display:v0|object:O1|background_mem
     Info (12134): Parameter "widthad_a" = "17"
     Info (12134): Parameter "width_a" = "9"
     Info (12134): Parameter "width_byteena_a" = "1"
-Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_8ug1.tdf
-    Info (12023): Found entity 1: altsyncram_8ug1 File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_8ug1.tdf Line: 31
-Info (12128): Elaborating entity "altsyncram_8ug1" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_8ug1:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
-Info (12021): Found 1 design units, including 1 entities, in source file db/decode_g2a.tdf
-    Info (12023): Found entity 1: decode_g2a File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/decode_g2a.tdf Line: 22
-Info (12128): Elaborating entity "decode_g2a" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_8ug1:auto_generated|decode_g2a:rden_decode" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_8ug1.tdf Line: 39
-Info (12021): Found 1 design units, including 1 entities, in source file db/mux_8hb.tdf
-    Info (12023): Found entity 1: mux_8hb File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/mux_8hb.tdf Line: 22
-Info (12128): Elaborating entity "mux_8hb" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_8ug1:auto_generated|mux_8hb:mux2" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_8ug1.tdf Line: 40
-Info (12128): Elaborating entity "vga_adapter" for hierarchy "vga_display:v0|vga_adapter:VGA" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_display.v Line: 92
-Info (12128): Elaborating entity "vga_address_translator" for hierarchy "vga_display:v0|vga_adapter:VGA|vga_address_translator:user_input_translator" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_adapter.v Line: 129
-Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_adapter.v Line: 152
-Info (12130): Elaborated megafunction instantiation "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_adapter.v Line: 152
-Info (12133): Instantiated megafunction "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory" with the following parameter: File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_adapter.v Line: 152
+Warning (12125): Using design file db/altsyncram_12h1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: altsyncram_12h1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_12h1.tdf Line: 32
+Info (12128): Elaborating entity "altsyncram_12h1" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_12h1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
+Warning (113028): 4800 out of 76800 addresses are uninitialized. The Quartus Prime software will initialize them to "0". There are 1 warnings found, and 1 warnings are reported. File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/MIF/forest_bg.mif Line: 1
+    Warning (113027): Addresses ranging from 0 to 4799 are not initialized File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/MIF/forest_bg.mif Line: 1
+Warning (12125): Using design file db/decode_g2a.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: decode_g2a File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/decode_g2a.tdf Line: 23
+Info (12128): Elaborating entity "decode_g2a" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_12h1:auto_generated|decode_g2a:rden_decode" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_12h1.tdf Line: 40
+Warning (12125): Using design file db/mux_8hb.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: mux_8hb File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/mux_8hb.tdf Line: 23
+Info (12128): Elaborating entity "mux_8hb" for hierarchy "vga_display:v0|object:O1|background_mem:b0|altsyncram:altsyncram_component|altsyncram_12h1:auto_generated|mux_8hb:mux2" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_12h1.tdf Line: 41
+Info (12128): Elaborating entity "vga_adapter" for hierarchy "vga_display:v0|vga_adapter:VGA" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_display.v Line: 92
+Info (12128): Elaborating entity "vga_address_translator" for hierarchy "vga_display:v0|vga_adapter:VGA|vga_address_translator:user_input_translator" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_adapter.v Line: 129
+Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_adapter.v Line: 152
+Info (12130): Elaborated megafunction instantiation "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_adapter.v Line: 152
+Info (12133): Instantiated megafunction "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_adapter.v Line: 152
     Info (12134): Parameter "width_a" = "9"
     Info (12134): Parameter "width_b" = "9"
     Info (12134): Parameter "intended_device_family" = "Cyclone V"
@@ -2311,17 +2312,17 @@ Info (12133): Instantiated megafunction "vga_display:v0|vga_adapter:VGA|altsyncr
     Info (12134): Parameter "clock_enable_input_b" = "BYPASS"
     Info (12134): Parameter "clock_enable_output_b" = "BYPASS"
     Info (12134): Parameter "power_up_uninitialized" = "FALSE"
-    Info (12134): Parameter "init_file" = "./MIF/night_bg.mif"
-Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_50n1.tdf
-    Info (12023): Found entity 1: altsyncram_50n1 File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_50n1.tdf Line: 33
-Info (12128): Elaborating entity "altsyncram_50n1" for hierarchy "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_50n1:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 791
-Info (12021): Found 1 design units, including 1 entities, in source file db/decode_nma.tdf
-    Info (12023): Found entity 1: decode_nma File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/decode_nma.tdf Line: 22
-Info (12128): Elaborating entity "decode_nma" for hierarchy "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_50n1:auto_generated|decode_nma:decode2" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_50n1.tdf Line: 46
-Info (12128): Elaborating entity "vga_pll" for hierarchy "vga_display:v0|vga_adapter:VGA|vga_pll:mypll" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_adapter.v Line: 174
-Info (12128): Elaborating entity "altpll" for hierarchy "vga_display:v0|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_pll.v Line: 53
-Info (12130): Elaborated megafunction instantiation "vga_display:v0|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_pll.v Line: 53
-Info (12133): Instantiated megafunction "vga_display:v0|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component" with the following parameter: File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_pll.v Line: 53
+    Info (12134): Parameter "init_file" = "./MIF/forest_bg.mif"
+Warning (12125): Using design file db/altsyncram_u3n1.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: altsyncram_u3n1 File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_u3n1.tdf Line: 34
+Info (12128): Elaborating entity "altsyncram_u3n1" for hierarchy "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
+Warning (12125): Using design file db/decode_nma.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: decode_nma File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/decode_nma.tdf Line: 23
+Info (12128): Elaborating entity "decode_nma" for hierarchy "vga_display:v0|vga_adapter:VGA|altsyncram:VideoMemory|altsyncram_u3n1:auto_generated|decode_nma:decode2" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_u3n1.tdf Line: 47
+Info (12128): Elaborating entity "vga_pll" for hierarchy "vga_display:v0|vga_adapter:VGA|vga_pll:mypll" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_adapter.v Line: 174
+Info (12128): Elaborating entity "altpll" for hierarchy "vga_display:v0|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_pll.v Line: 53
+Info (12130): Elaborated megafunction instantiation "vga_display:v0|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_pll.v Line: 53
+Info (12133): Instantiated megafunction "vga_display:v0|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component" with the following parameter: File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_pll.v Line: 53
     Info (12134): Parameter "operation_mode" = "NORMAL"
     Info (12134): Parameter "intended_device_family" = "Cyclone II"
     Info (12134): Parameter "lpm_type" = "altpll"
@@ -2333,26 +2334,26 @@ Info (12133): Instantiated megafunction "vga_display:v0|vga_adapter:VGA|vga_pll:
     Info (12134): Parameter "clk0_divide_by" = "2"
     Info (12134): Parameter "clk0_multiply_by" = "1"
     Info (12134): Parameter "clk0_duty_cycle" = "50"
-Info (12021): Found 1 design units, including 1 entities, in source file db/altpll_80u.tdf
-    Info (12023): Found entity 1: altpll_80u File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altpll_80u.tdf Line: 25
-Info (12128): Elaborating entity "altpll_80u" for hierarchy "vga_display:v0|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component|altpll_80u:auto_generated" File: c:/intelfpga_lite/18.1/quartus/libraries/megafunctions/altpll.tdf Line: 897
-Info (12128): Elaborating entity "vga_controller" for hierarchy "vga_display:v0|vga_adapter:VGA|vga_controller:controller" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/vga_adapter/vga_adapter.v Line: 190
-Info (12128): Elaborating entity "sync_vblank" for hierarchy "sync_vblank:svb" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 86
+Warning (12125): Using design file db/altpll_80u.tdf, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: altpll_80u File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altpll_80u.tdf Line: 26
+Info (12128): Elaborating entity "altpll_80u" for hierarchy "vga_display:v0|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component|altpll_80u:auto_generated" File: c:/intelfpga/quartus_prime_lite_23.1/quartus/libraries/megafunctions/altpll.tdf Line: 898
+Info (12128): Elaborating entity "vga_controller" for hierarchy "vga_display:v0|vga_adapter:VGA|vga_controller:controller" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/vga_adapter/vga_adapter.v Line: 190
+Info (12128): Elaborating entity "sync_vblank" for hierarchy "sync_vblank:svb" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 86
 Warning (12241): 2 hierarchies have connectivity warnings - see the Connectivity Checks report folder
 Warning (13024): Output pins are stuck at VCC or GND
-    Warning (13410): Pin "LEDR[6]" is stuck at GND File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 24
-    Warning (13410): Pin "LEDR[8]" is stuck at GND File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 24
-    Warning (13410): Pin "LEDR[9]" is stuck at GND File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 24
-    Warning (13410): Pin "VGA_R[0]" is stuck at GND File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 25
-    Warning (13410): Pin "VGA_R[1]" is stuck at GND File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 25
-    Warning (13410): Pin "VGA_G[0]" is stuck at GND File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 25
-    Warning (13410): Pin "VGA_G[1]" is stuck at GND File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 25
-    Warning (13410): Pin "VGA_B[0]" is stuck at GND File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 25
-    Warning (13410): Pin "VGA_B[1]" is stuck at GND File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 25
-    Warning (13410): Pin "VGA_SYNC_N" is stuck at VCC File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 26
+    Warning (13410): Pin "LEDR[6]" is stuck at GND File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 24
+    Warning (13410): Pin "LEDR[8]" is stuck at GND File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 24
+    Warning (13410): Pin "LEDR[9]" is stuck at GND File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 24
+    Warning (13410): Pin "VGA_R[0]" is stuck at GND File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 25
+    Warning (13410): Pin "VGA_R[1]" is stuck at GND File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 25
+    Warning (13410): Pin "VGA_G[0]" is stuck at GND File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 25
+    Warning (13410): Pin "VGA_G[1]" is stuck at GND File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 25
+    Warning (13410): Pin "VGA_B[0]" is stuck at GND File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 25
+    Warning (13410): Pin "VGA_B[1]" is stuck at GND File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 25
+    Warning (13410): Pin "VGA_SYNC_N" is stuck at VCC File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 26
 Info (286030): Timing-Driven Synthesis is running
 Info (17049): 29 registers lost all their fanouts during netlist optimizations.
-Info (17036): Removed 1 MSB VCC or GND address nodes from RAM block "tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component|altsyncram_eba2:auto_generated|ALTSYNCRAM" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altsyncram_eba2.tdf Line: 34
+Info (17036): Removed 1 MSB VCC or GND address nodes from RAM block "tile_map:t0|rom1024x4:rom|altsyncram:altsyncram_component|altsyncram_eba2:auto_generated|ALTSYNCRAM" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altsyncram_eba2.tdf Line: 35
 Warning (20013): Ignored 571 assignments for entity "DE1_SoC" -- entity does not exist in design
     Warning (20014): Assignment for entity set_instance_assignment -name PACKAGE_SKEW_COMPENSATION OFF -to HPS_DDR3_ADDR[0] -entity DE1_SoC was ignored
     Warning (20014): Assignment for entity set_instance_assignment -name PACKAGE_SKEW_COMPENSATION OFF -to HPS_DDR3_ADDR[10] -entity DE1_SoC was ignored
@@ -2925,25 +2926,25 @@ Warning (20013): Ignored 571 assignments for entity "DE1_SoC" -- entity does not
     Warning (20014): Assignment for entity set_instance_assignment -name OUTPUT_TERMINATION "SERIES 50 OHM WITH CALIBRATION" -to HPS_DDR3_DQ[9] -entity DE1_SoC was ignored
     Warning (20014): Assignment for entity set_instance_assignment -name D5_DELAY 2 -to HPS_DDR3_CK_N -entity DE1_SoC was ignored
     Warning (20014): Assignment for entity set_instance_assignment -name D5_DELAY 2 -to HPS_DDR3_CK_P -entity DE1_SoC was ignored
-Info (144001): Generated suppressed messages file C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/output_files/visual_display.map.smsg
+Info (144001): Generated suppressed messages file //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/output_files/visual_display.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 5 node(s), including 0 DDIO, 1 PLL, 0 transceiver and 0 LCELL
-Warning: RST port on the PLL is not properly connected on instance vga_display:v0|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component|altpll_80u:auto_generated|generic_pll1. The reset port on the PLL should be connected. If the PLL loses lock for any reason, you might need to manually reset the PLL in order to re-establish lock to the reference clock. File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/db/altpll_80u.tdf Line: 33
+Warning: RST port on the PLL is not properly connected on instance vga_display:v0|vga_adapter:VGA|vga_pll:mypll|altpll:altpll_component|altpll_80u:auto_generated|generic_pll1. The reset port on the PLL should be connected. If the PLL loses lock for any reason, you might need to manually reset the PLL in order to re-establish lock to the reference clock. File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/db/altpll_80u.tdf Line: 34
     Info: Must be connected
 Warning (21074): Design contains 13 input pin(s) that do not drive logic
-    Warning (15610): No output dependent on input pin "SW[0]" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 17
-    Warning (15610): No output dependent on input pin "SW[1]" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 17
-    Warning (15610): No output dependent on input pin "SW[2]" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 17
-    Warning (15610): No output dependent on input pin "SW[3]" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 17
-    Warning (15610): No output dependent on input pin "SW[4]" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 17
-    Warning (15610): No output dependent on input pin "SW[5]" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 17
-    Warning (15610): No output dependent on input pin "SW[6]" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 17
-    Warning (15610): No output dependent on input pin "SW[7]" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 17
-    Warning (15610): No output dependent on input pin "SW[8]" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 17
-    Warning (15610): No output dependent on input pin "SW[9]" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 17
-    Warning (15610): No output dependent on input pin "KEY[1]" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 18
-    Warning (15610): No output dependent on input pin "KEY[2]" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 18
-    Warning (15610): No output dependent on input pin "KEY[3]" File: C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/top.v Line: 18
+    Warning (15610): No output dependent on input pin "SW[0]" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 17
+    Warning (15610): No output dependent on input pin "SW[1]" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 17
+    Warning (15610): No output dependent on input pin "SW[2]" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 17
+    Warning (15610): No output dependent on input pin "SW[3]" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 17
+    Warning (15610): No output dependent on input pin "SW[4]" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 17
+    Warning (15610): No output dependent on input pin "SW[5]" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 17
+    Warning (15610): No output dependent on input pin "SW[6]" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 17
+    Warning (15610): No output dependent on input pin "SW[7]" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 17
+    Warning (15610): No output dependent on input pin "SW[8]" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 17
+    Warning (15610): No output dependent on input pin "SW[9]" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 17
+    Warning (15610): No output dependent on input pin "KEY[1]" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 18
+    Warning (15610): No output dependent on input pin "KEY[2]" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 18
+    Warning (15610): No output dependent on input pin "KEY[3]" File: //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/top.v Line: 18
 Info (21057): Implemented 1029 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 15 input pins
     Info (21059): Implemented 81 output pins
@@ -2951,16 +2952,16 @@ Info (21057): Implemented 1029 device resources after synthesis - the final reso
     Info (21061): Implemented 710 logic cells
     Info (21064): Implemented 220 RAM segments
     Info (21065): Implemented 1 PLLs
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 609 warnings
-    Info: Peak virtual memory: 4955 megabytes
-    Info: Processing ended: Wed Dec 02 17:00:13 2026
-    Info: Elapsed time: 00:01:29
-    Info: Total CPU time (on all processors): 00:01:13
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 622 warnings
+    Info: Peak virtual memory: 4947 megabytes
+    Info: Processing ended: Thu Dec  3 18:41:07 2026
+    Info: Elapsed time: 00:00:49
+    Info: Total CPU time (on all processors): 00:00:22
 
 
 +------------------------------------------+
 ; Analysis & Synthesis Suppressed Messages ;
 +------------------------------------------+
-The suppressed messages can be found in C:/Users/sabri/UofT/second_year/ece241/ece241-final-project/output_files/visual_display.map.smsg.
+The suppressed messages can be found in //VSRV2/D.Homes$/pansabr2/Desktop/ece241-project/output_files/visual_display.map.smsg.
 
 
